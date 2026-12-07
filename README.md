@@ -29,7 +29,7 @@ regeneran desde la app, son herramienta del código).
 | Trabajo | Leer |
 |---|---|
 | Nueva plataforma | `plataforma/README.md`, `plataforma/CURRENT-STATE.md`, `plataforma/DECISIONS.md` |
-| Legacy, cualquier rama | `legacy/README.md`, `legacy/CURRENT-STATE.md`, `legacy/ramas.md`, `clientes/<rama actual>.md` |
+| Legacy, cualquier rama | `legacy/README.md`, `legacy/CURRENT-STATE.md`, `legacy/ramas.md`, `clientes/<rama actual>.md`, `legacy/ESTANDAR-UI-MODALES.md` (si se tocan modales o confirmaciones) |
 | Portar algo de `main` a un cliente | además `legacy/portes/` (porte previo como modelo) |
 | Reglas de negocio / comportamiento | `negocio/BUSINESS-RULES.md`, `negocio/flujos/workflow.md`, `negocio/flujos/orders.md` |
 | Migrar un cliente a la plataforma | `migracion/PENDIENTES-MIGRACION.md`, `migracion/clientes-olas.md`, `clientes/<cliente>.md` |

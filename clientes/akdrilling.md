@@ -37,3 +37,4 @@ No aparece en PLAN-MULTICLIENTE ni en PENDIENTES-MIGRACION (es posterior). Le fa
 | 2026-11-10 | Relación del material (DU-04) sincronizada (`ec3685d`, sin push) |
 | 2026-11-16 | Campo `NroParte` en Material (máx. 100): migración `Material_AgregarNroParte` + script SQL; commit `6751607` (sin push); sin probar en navegador ni aplicar en servidor |
 | 2026-11-16 | Vista previa del comportamiento del plan (paginada, sólo posiciones con ejecución, «Veces en el ciclo», sugerencia de divisor común) = main: cherry-pick de `0d9fb5a` → `f0d07b5` (sin push). Compila; sin prueba en navegador |
+| 2026-12-07 | **Estándar de botones en modales** (`legacy/ESTANDAR-UI-MODALES.md`), local **sin push**: `3b9f084` (cherry-pick limpio). Pie [Guardar/Aceptar] [Cancelar] a la derecha, Cancelar `btn-secondary`, solo lectura [Cerrar], Enter no guarda, Aceptar deshabilitado sin selección, `confirm()` → `helper.confirmar`. Compila; sin prueba en navegador |

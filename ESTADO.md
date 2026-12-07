@@ -1,6 +1,6 @@
 # Estado de los frentes
 
-Última actualización: 2026-11-19 (limpieza de empresas en caja_arequipa)
+Última actualización: 2026-12-07 (estándar de botones en modales)
 
 | Frente | Estado | Detalle |
 |---|---|---|
@@ -13,4 +13,5 @@
 | Plan de mantenimiento | **Unificado con main en las 9 ramas** (2026-10-31; itc y rentanor borradas), con mejoras; commits locales **sin push** | `legacy/analisis/plan-mantenimiento-por-cliente.md` |
 | Administración unificada / BD de catálogos | **Parte A terminada (2026-11-10, sin push)**: módulo de Administración idéntico a `main` en las 7 ramas (main `4a89abe`; agchavin `018b7d3`, akdrilling `ec3685d`, pyme `821b629`, eulen `7f3d139`, caja_arequipa `0c80a69`, oterra `48a44ab`). Scripts SQL por rama en `legacy/portes/sql/`. Pendientes: recorridos en navegador, aplicar scripts en servidores, confirmar DU-03, DU-05…DU-07 (Parte B) | `legacy/planes/PLAN-ADMINISTRACION-UNIFICADA-Y-BD-CATALOGOS.md`, `legacy/portes/PORTE-ADMINISTRACION-MAIN-*.md` |
 | Seguridad central (limpiar → ordenar → centralizar) | **Propuesta (2026-11-19)**. **S-2 aplicado en 10.2.1.2 (2026-11-19)**: caja_arequipa (sólo queda la 6) y eulen (borradas la copia de Caja y ALPHAMANUFACTURAS; quedan 7 empresas). oterra (borrada TEST-OTERRA y 2 usuarios duplicados). agchavin revisada: una sola empresa. Faltan S-0 en pyme, akdrilling y demo. Decisiones DS-C-01…05 abiertas | `legacy/planes/PLAN-SEGURIDAD-CENTRAL.md`, `legacy/analisis/sc-00-diagnostico-empresas.sql` |
+| Estándar de botones en modales (legacy) | **Aplicado el 2026-12-07 en las 7 ramas, local sin push** (main `02d7bc9`, akdrilling `3b9f084`, oterra `edd965b`, eulen `a7dd21b`, caja_arequipa `1d7402c`, pyme `d2821b7`, agchavin `4efb090`). Compila en todas; falta prueba en navegador, push y PR | `legacy/ESTANDAR-UI-MODALES.md`, bitácora de `clientes/<rama>.md` |
 | AMSYS-BRAIN | Creado el 2026-10-31; remoto privado `jsulca/AMSYS-BRAIN` (GitHub). Plan completo (2026-10-31) | `meta/PLAN-AMSYS-BRAIN.md` |
