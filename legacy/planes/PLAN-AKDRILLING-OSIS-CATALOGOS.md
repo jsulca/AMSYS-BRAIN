@@ -1,7 +1,7 @@
 # Plan: sincronización de catálogos de OSIS (akdrilling)
 
 > Creado el 2026-12-08. Rama legacy `akdrilling` (último commit `3b9f084`). **Sólo akdrilling.**
-> Estado: **implementado el 2026-12-09, sin commit** en la rama `akdrilling` (ver sección 8). Falta probar contra OSIS QA
+> Estado: **implementado el 2026-12-09, commit `43cdb06`** (rama `akdrilling`, sin push) (ver sección 8). Falta probar contra OSIS QA
 > (no se tiene la clave), aplicar en el servidor y probar Prioridad en el navegador.
 > Origen: prompt «sincronización de catálogos de OSIS en AMSYS» (API QA `apiqas.akdsysnet.com`).
 
@@ -80,7 +80,7 @@
 
 Crear/modificar OT en OSIS, tabla OT AMSYS ↔ OT OSIS (una OT AMSYS → varias OT OSIS), `tusersol`, `maquinasnivel`, `maquinas`, campo de causa de falla en OT, rotación de secretos existentes.
 
-## 8. Implementación (2026-12-09, rama `akdrilling`, sin commit)
+## 8. Implementación (2026-12-09, rama `akdrilling`, commit `43cdb06`, sin push)
 
 - Migración `20261209045946_Osis_Catalogos` (esquema `osis`, 3 tablas, índices, semilla de 11 definiciones con `ON CONFLICT DO NOTHING`, `prioridad.codigo`). Script idempotente `legacy/portes/sql/akdrilling-Osis_Catalogos.sql` (requiere `Material_AgregarNroParte`), probado dos veces seguidas sin error.
 - Código: `AMSYS.Entidades/Osis`, `AMSYS.Configuraciones/Osis`, `AMSYS.Repositorios/Osis` (SQL de upsert con `unnest`, desactivación, traspaso a tablas AMSYS, candado `pg_advisory_xact_lock` por catálogo), `AMSYS.Servicios/Osis`, `AMSYS.Logicas/Osis` (cliente HTTP tipado con caché de token, mapeador, protección, lógica, `AddOsis`), `AMSYS.Utilitarios/OsisSettings.cs`. Paquetes nuevos en Logicas: `Microsoft.Extensions.Http`, `Microsoft.Extensions.Options.ConfigurationExtensions` (8.x).
@@ -88,4 +88,4 @@ Crear/modificar OT en OSIS, tabla OT AMSYS ↔ OT OSIS (una OT AMSYS → varias 
 - Pruebas `AMSYS.Pruebas` (xUnit): 53 unitarias + 1 de integración con PostgreSQL (se activa con `AMSYS_PRUEBAS_PG`), las 54 en verde contra un PostgreSQL 16 desechable en Docker con las 98 migraciones aplicadas.
 - La clave **no** está en el repo: `Osis__Clave` (variable de entorno). `appsettings.json` de WebAdmin y de la consola llevan la sección `Osis` con la clave vacía y `EmpresaId: 0`.
 
-Pendientes: ejecutar contra OSIS QA (esperado 5 / 8 / 192), confirmar `EmpresaId`, aplicar el script en el servidor, publicar la consola y crear la tarea, prueba de Prioridad en el navegador, commit.
+Pendientes: ejecutar contra OSIS QA (esperado 5 / 8 / 192), confirmar `EmpresaId`, aplicar el script en el servidor, publicar la consola y crear la tarea, prueba de Prioridad en el navegador, push. La clave para probar en local está en user-secrets de `AMSYS.OsisSync` (nunca en `appsettings.json`).
