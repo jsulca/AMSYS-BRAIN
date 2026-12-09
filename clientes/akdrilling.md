@@ -21,6 +21,8 @@ Carga masiva de datos y ajuste de permisos (commits del 2026-10-15).
 
 **Material.NroParte** (2026-11-16): campo propio de akdrilling, texto opcional de máx. 100 (`material.nroparte varchar(100)`). En los modales Nuevo/Editar, en la lista (debajo de la descripción) y como filtro. Migración `20261116161935_Material_AgregarNroParte`; script `legacy/portes/sql/akdrilling-Material_AgregarNroParte.sql` (idempotente, sólo esta migración; antes debe estar aplicada `Administracion_Superconjunto`).
 
+**Integración con OSIS (ERP de AKD)** (2026-12-09): copia diaria de catálogos de OSIS en el esquema `osis` (tabla genérica `osis.catalogo_valor`) que además alimenta `prioridad`, `tipomantenimiento` y `centrocosto` de la empresa `Osis:EmpresaId`. Consola `AMSYS.OsisSync` para el Programador de tareas (02:00). `prioridad.codigo` nuevo (opcional). Clave en la variable de entorno `Osis__Clave`. Ver `legacy/planes/PLAN-AKDRILLING-OSIS-CATALOGOS.md`.
+
 **Plan de mantenimiento**: igual que `main` desde el 2026-10-31 (commit `2b4cef5`, sin push). Antes: variante A — ver `legacy/analisis/plan-mantenimiento-por-cliente.md` (revisado 2026-10-31).
 
 ## Pendientes
@@ -38,3 +40,4 @@ No aparece en PLAN-MULTICLIENTE ni en PENDIENTES-MIGRACION (es posterior). Le fa
 | 2026-11-16 | Campo `NroParte` en Material (máx. 100): migración `Material_AgregarNroParte` + script SQL; commit `6751607` (sin push); sin probar en navegador ni aplicar en servidor |
 | 2026-11-16 | Vista previa del comportamiento del plan (paginada, sólo posiciones con ejecución, «Veces en el ciclo», sugerencia de divisor común) = main: cherry-pick de `0d9fb5a` → `f0d07b5` (sin push). Compila; sin prueba en navegador |
 | 2026-12-07 | **Estándar de botones en modales** (`legacy/ESTANDAR-UI-MODALES.md`), local **sin push**: `3b9f084` (cherry-pick limpio). Pie [Guardar/Aceptar] [Cancelar] a la derecha, Cancelar `btn-secondary`, solo lectura [Cerrar], Enter no guarda, Aceptar deshabilitado sin selección, `confirm()` → `helper.confirmar`. Compila; sin prueba en navegador |
+| 2026-12-09 | **Catálogos de OSIS** (`legacy/planes/PLAN-AKDRILLING-OSIS-CATALOGOS.md`): esquema `osis`, servicio, consola `AMSYS.OsisSync`, pruebas `AMSYS.Pruebas` (54 en verde, incluida una con PostgreSQL real), `prioridad.codigo` opcional. Migración `Osis_Catalogos` + script `legacy/portes/sql/akdrilling-Osis_Catalogos.sql`. **Sin commit**; falta prueba contra OSIS QA (sin clave), confirmar `EmpresaId`, aplicar en servidor y tarea programada |
