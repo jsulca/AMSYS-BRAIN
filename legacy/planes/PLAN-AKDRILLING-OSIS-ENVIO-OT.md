@@ -1,90 +1,118 @@
-# Plan: enviar la orden de trabajo de AMSYS a OSIS (akdrilling)
+# Plan: pedidos de material de la OT de AMSYS a OSIS (akdrilling)
 
 > Creado el 2026-12-12. Rama legacy `akdrilling` (último commit `fb510bd`). **Sólo akdrilling.**
-> Estado: **decisiones tomadas el 2026-12-12** (D1 = a, D2 = a, D3 = a, D4 = a); falta verificar D2 y D3 en la BD; sin implementar. Sigue a `PLAN-AKDRILLING-OSIS-CATALOGOS.md` y `PLAN-AKDRILLING-OSIS-OT-CAMPOS.md`.
-> Referencia de la API: `legacy/integraciones/osis/README.md` (§ entre paréntesis abajo = sección de ese README).
+> Estado: **diseño cerrado el 2026-12-12** (D1–D8); falta verificar D2 y D3 en la BD (el usuario pidió no consultar todavía);
+> sin implementar. Sigue a `PLAN-AKDRILLING-OSIS-CATALOGOS.md` y `PLAN-AKDRILLING-OSIS-OT-CAMPOS.md`.
+> Referencia de la API: `legacy/integraciones/osis/README.md` (§ entre paréntesis = sección de ese README).
 
-## 1. Objetivo y flujo
+## 1. Modelo: una OT de AMSYS → N pedidos → N OT de OSIS
 
-Una OT de AMSYS con materiales (y servicios) genera una o más OT en OSIS; cada una termina en un pedido de material o en una
-solicitud de servicio (§1, §2):
+Cada vez que se necesitan materiales se hace un **pedido**: el usuario elige materiales **de la OT de AMSYS** y la cantidad, y AMSYS
+crea **una OT nueva en OSIS** con esos repuestos y genera en ella el **pedido de material**. Una OT de OSIS nace, recibe sus
+repuestos, genera su pedido y **no se vuelve a tocar**. Si luego hacen falta más materiales, se hace otro pedido = otra OT de OSIS.
 
-1. `POST mantto/orden-mantenimiento/crear` → guardar `Uuid` y `NumeroOrden` (§5.1).
-2. `POST mantto/orden-mantenimiento-repuestos/crear-masivo` con los materiales (todo o nada; §6.3).
-3. Registrar `AprobadoPor` — **bloqueado**: OSIS no ha dicho cómo (§13).
-4. `POST compras/pedido-material/generar-desde-ot` — **bloqueado** por 3 (§7).
-5. Servicios — **bloqueado**: OSIS no entregó el endpoint (§13).
+```
+OT AMSYS 0001 (materiales: A ×10, B ×2, C ×1)
+   ├─ Pedido 1: A ×4, B ×2  ──► OT OSIS 2026120004 ──► pedido de material
+   ├─ Pedido 2: C ×1        ──► OT OSIS 2026120011 ──► pedido de material
+   └─ Pedido 3: A ×6        ──► OT OSIS 2026120020 ──► pedido de material
+```
 
-Por eso el plan va en fases: la **fase 1** no depende de OSIS (pasos 1 y 2 + todo lo que los rodea).
+Consecuencias:
+- No se usan `modificar` de OT ni de repuestos: desaparecen los problemas de «no se puede quitar un repuesto» y del `Total` al
+  modificar (§6.4).
+- **`AprobadoPor` bloquea todo el flujo** (sin aprobador OSIS no genera el pedido, §7). Mientras OSIS no responda se construye y
+  prueba hasta «repuestos cargados»; el pedido queda esperando en ese estado.
 
-## 2. Hallazgos en el repo (rama `akdrilling`, 2026-12-12)
+## 2. Flujo de un pedido
 
-- `OsisCliente` (`AMSYS.Logicas/Osis/OsisCliente.cs`) sólo tiene `ObtenerAsync` (GET): login `flag: 0`, token cacheado
-  (`OsisTokenCache`), `Authorization` sin `Bearer`, reintentos ante timeout/5xx, relogin único ante 401. Falta POST/PUT y leer
-  `{ "message" }` de los 400/404.
-- OT (`ordentrabajo`): ya tiene `PrioridadId`, `TipoMantenimientoId`, `CentroCostoId` (alimentados desde OSIS por la sync, con
-  `codigo`) y 8 códigos OSIS opcionales (`OsisClaseOt`, `OsisCausaFalla`, …, `OsisAlmacen`) en `OrdenTrabajoOsis.Campos`.
-- Materiales de la OT: `OrdenTrabajoMaterial` (`MaterialId`, `Cantidad`, `SeccionId`). `Material` tiene `CodigoPersonalizado`,
-  `Descripcion`, `Precio`, `NroParte`, `UnidadMedidaId`. Servicios: `ProgramacionServicio` → `Servicio` (`CodigoPersonalizado`).
-- Estados OT: `EMITIDO`, `CIERRE_TECNICO`, `CIERRE_TOTAL`, `ANULADO`.
-- `tusersol` (5.272) y `maquinasnivel` (216) **no se copian** todavía (quedaron fuera de `PLAN-AKDRILLING-OSIS-CATALOGOS.md`).
+```
+[Pedir materiales a OSIS] (Ver/Editar OT, sólo empresa Osis:EmpresaId)
+ 1. Modal: materiales de la OT con Cantidad, Ya pedido, Pendiente y «A pedir» (≤ pendiente); observación del pedido.
+ 2. Validar en AMSYS: cabecera OSIS completa y en catálogos, equipo en maquinasnivel, cada material con CodigoPersonalizado,
+    cantidades > 0 y ≤ pendiente.                                      → osis.pedido estado BORRADOR
+ 3. POST mantto/orden-mantenimiento/crear                              → Uuid + NumeroOrden; estado OT_CREADA
+ 4. POST mantto/orden-mantenimiento-repuestos/crear-masivo (todo o nada) → ítems 00001…; estado REPUESTOS_CARGADOS
+ 5. AprobadoPor ◄── BLOQUEADO (pendiente con OSIS)
+ 6. POST compras/pedido-material/generar-desde-ot                      → estado PEDIDO_GENERADO
+```
 
-## 3. Correspondencia de campos (OT de OSIS ← AMSYS)
+- **Reintento**: continúa desde el último paso logrado con **la misma OT de OSIS** (si ya hay `NumeroOrden`, nunca se crea otra).
+  Un error deja el estado en que quedó + `mensaje_error` (texto de OSIS, p. ej. «Ítem 2: Material X no existe…»).
+- **Cancelar** un pedido sólo es posible en BORRADOR (nada en OSIS). Si ya hay OT en OSIS, queda registrada aunque no tenga pedido.
+- La cantidad reservada cuenta desde que el pedido sale de BORRADOR (evita pedir dos veces lo mismo mientras se reintenta).
 
-| OSIS (obligatorio) | De dónde sale en AMSYS | Estado |
-|---|---|---|
-| IdCia, Anio, Mes, FechaEmision | `Osis:IdCia`; fecha de envío (o `Registro` de la OT) | Resuelto |
-| Descripcion | `OrdenTrabajo.Descripcion` | Resuelto |
-| Prioridad | `Prioridad.Codigo` | Resuelto (ya alimentado por la sync) |
-| CentroCosto | `CentroCosto` (código) | Resuelto |
-| CausaFalla | `OsisCausaFalla` | Hoy opcional → obligatorio al enviar |
-| Almacen | `OsisAlmacen` | Hoy opcional → obligatorio al enviar |
-| FechaInicioEstimada / FechaInicioReal | `InicioProgramado` / `InicioEjecutado` (¿o `InicioProgramado` en ambas si aún no inicia?) | Por decidir (menor) |
-| **SolicitadoPor** | `OsisSolicitadoPor` nuevo en la OT, elegido con buscador sobre la copia local de `tusersol` | D1 = a |
-| **NivelMaquina** | `Equipo.Codigo` del equipo de la OT (validado contra la copia local de `maquinasnivel`) | D2 = a |
-| Opcionales (TipoMantenimiento, ClaseOrden, NaturalezaFalla, EquipoTrabajo, GrupoPlaneamiento, ClasificacionNivel, Ubicacion, Observacion) | `TipoMantenimiento.Codigo` y los `Osis*` de la OT | Resuelto |
+## 3. Correspondencia de campos
 
-Repuesto: `Material.CodigoPersonalizado` (D3 = a), `CantidadSolicitada` = `Cantidad`, `Descripcion` = `Material.Descripcion`,
-`NumeroParte` = `NroParte`, `CostoEstimado.Unitario` = `Material.Precio`, `Total` calculado por AMSYS.
+**Cabecera (OT de OSIS ← OT de AMSYS)** — igual en todos los pedidos de la misma OT (D6):
 
-## 4. Decisiones abiertas
+| OSIS | AMSYS |
+|---|---|
+| IdCia | `Osis:IdCia` (`01`) |
+| Anio, Mes, FechaEmision | Fecha del pedido |
+| **Descripcion** | `"{OrdenTrabajo.Codigo} - {OrdenTrabajo.Descripcion}"` (D8). Largo máximo en OSIS por confirmar: recortar si hace falta |
+| Prioridad, CentroCosto, TipoMantenimiento | `Prioridad.Codigo`, `CentroCosto` (código), `TipoMantenimiento.Codigo` |
+| CausaFalla, Almacen | `OsisCausaFalla`, `OsisAlmacen` (opcionales en la OT; **obligatorios para pedir**) |
+| SolicitadoPor | `OsisSolicitadoPor` (nuevo; buscador sobre la copia de `tusersol`) (D1) |
+| NivelMaquina | `Equipo.Codigo` (D2) |
+| FechaInicioEstimada / FechaInicioReal | `InicioProgramado` (si no hay, fecha del pedido) en ambas, sin hora. Menor; ajustar si OSIS indica otra cosa |
+| ClaseOrden, NaturalezaFalla, ClasificacionNivel, Ubicacion, EquipoTrabajo, GrupoPlaneamiento | Los `Osis*` opcionales de la OT |
 
-- **D1 — SolicitadoPor** (código de `tusersol`): a) campo en la OT con buscador sobre una copia local de `tusersol`;
-  b) código OSIS fijo por usuario/empleado de AMSYS; c) el usuario técnico.
-- **D2 — NivelMaquina** (`idMaqNivel` de `maquinasnivel`): a) `Equipo.Codigo` de AMSYS = código OSIS (verificar en la BD);
-  b) columna de correspondencia en `equipo`; c) se elige en la OT.
-- **D3 — Código OSIS del material**: a) `Material.CodigoPersonalizado`; b) columna nueva `material.codigoosis`, enlazada con
-  la búsqueda en línea de OSIS (§8).
-- **D4 — Cuándo se envía**: a) botón «Enviar a OSIS» en la OT (manual, reintentable); b) automático al guardar/liberar.
+**Repuesto (ítem ← material de la OT):** `Material.Codigo` = `Material.CodigoPersonalizado` (D3), `CantidadSolicitada` = «A pedir»,
+`Descripcion` = `Material.Descripcion`, `NumeroParte` = `NroParte`, `CostoEstimado.Unitario` = `Material.Precio`,
+`Total` = cantidad × unitario (calculado por AMSYS).
 
-### Decisiones tomadas (2026-12-12)
+**Pedido:** `OrdenMantenimiento { Anio, Mes, Numero = NumeroOrden }`, `FechaPedido` = fecha del pedido, `Observacion` del modal.
 
-- **D1 = a**: SolicitadoPor se elige en la OT. Columna `ordentrabajo.osissolicitadopor varchar(20)`; copia local `osis.usuario_solicitante`
-  (sin los `** NO USAR **`; con códigos repetidos se muestran todos los nombres con el código). Obligatorio sólo al enviar.
-- **D2 = a**: `Equipo.Codigo` = `idMaqNivel`. **Verificar antes de implementar** cuántos equipos de akdrilling coinciden con
-  `maquinasnivel` (ojo: hay niveles con y sin prefijo `10`, p. ej. `BC110` y `10BC110`). OT sin equipo, o equipo sin nivel en OSIS
-  → no se puede enviar (mensaje claro).
-- **D3 = a**: `Material.CodigoPersonalizado` es el código OSIS. **Verificar** que los materiales de akdrilling lo tengan lleno; si
-  falta, no se envía y se indica qué material. OSIS igual lo valida (`Ítem N: Material X no existe…`).
-- **D4 = a**: botón «Enviar a OSIS» en la OT (sólo empresa `Osis:EmpresaId`), con estado, error de OSIS y reintento.
+## 4. Decisiones (2026-12-12)
 
-## 5. Fases
+- **D1** SolicitadoPor se elige en la OT: `ordentrabajo.osissolicitadopor`; copia `osis.usuario_solicitante` (sin `** NO USAR **`;
+  códigos repetidos se muestran con todos sus nombres).
+- **D2** `Equipo.Codigo` = `idMaqNivel` de `maquinasnivel`. **Verificar** coincidencias (hay `BC110` y `10BC110`). OT sin equipo
+  o equipo sin nivel en OSIS → no se puede pedir.
+- **D3** `Material.CodigoPersonalizado` = código OSIS. **Verificar** que esté lleno; si falta, no se pide y se dice qué material.
+- **D4** Manual: botón «Pedir materiales a OSIS», se usa N veces.
+- **D5** Sólo se piden **materiales ya cargados en la OT** de AMSYS (`OrdenTrabajoMaterial`). Para pedir otro, primero se agrega a la OT.
+- **D6** Se puede pedir **una parte** de la cantidad. `Pendiente = OrdenTrabajoMaterial.Cantidad − Σ cantidades en pedidos que
+  salieron de BORRADOR`.
+- **D7** **Bloqueo de cabecera**: desde que la OT tiene su primera OT en OSIS (estado ≥ OT_CREADA), no se pueden cambiar en AMSYS
+  los campos que viajan a OSIS: Descripción, Equipo, Prioridad, Centro de costo, Tipo de mantenimiento, SolicitadoPor y los 8
+  `Osis*`. Se valida en el servidor (`OrdenTrabajoLogica.ActualizarAsync` / `OrdenTrabajoController.Validar`, y en la API móvil
+  de editar) y en la UI se muestran deshabilitados con un aviso. Las fechas de la OT no se bloquean (la reprogramación
+  sigue siendo libre); cada pedido envía las fechas vigentes al momento de pedir (§3).
+  Además: no se puede **quitar** un material de la OT ni **bajar su cantidad** por debajo de lo ya pedido.
+- **D8** Descripción de la OT de OSIS = `"{código AMSYS} - {descripción AMSYS}"`.
+
+Por definir (menores): en qué estados de la OT se permite pedir (propuesta: no en `ANULADO` ni `CIERRE_TOTAL`) y qué pasa al
+anular una OT con pedidos (propuesta: se permite, con aviso; en OSIS no se anula nada).
+
+## 5. Datos
+
+- `ordentrabajo.osissolicitadopor varchar(20) NULL`.
+- `osis.pedido`: `id`, `ordentrabajo_id`, `correlativo` (1, 2, 3… por OT), `uuid`, `anio`, `mes`, `numero_orden`, `observacion`,
+  `cabecera` (jsonb con lo enviado), `estado` (BORRADOR / OT_CREADA / REPUESTOS_CARGADOS / PEDIDO_GENERADO), `mensaje_error`,
+  `usuario_id`, `fecha_creacion`, `fecha_actualizacion`.
+- `osis.pedido_item`: `id`, `pedido_id`, `ordentrabajomaterial_id`, `material_id`, `codigo_osis`, `cantidad`, `unitario`, `total`,
+  `item_osis` (`00001`…).
+- Copias: `osis.usuario_solicitante` (`tusersol`) y `osis.maquina_nivel` (`maquinasnivel`), en la sync diaria.
+
+## 6. Fases
 
 **Fase 1 (sin bloqueos)**
-1. Copias locales `osis.usuario_solicitante` (`tusersol`, excluir `** NO USAR **`, códigos repetidos) y `osis.maquina_nivel`
-   (`maquinasnivel`, con sus referencias) en la sync diaria. Según D1/D2.
-2. `OsisCliente`: `EnviarAsync` (POST/PUT JSON), errores `{ message }` → `OsisException` con el texto de OSIS y el código HTTP.
-3. Tablas `osis.ot_documento` (OT AMSYS → OT OSIS: tipo MATERIAL/SERVICIO, `uuid`, `anio`, `mes`, `numero_orden`,
-   `estado_envio`, `mensaje_error`, fechas) y `osis.ot_documento_item` (ítem OSIS, material, cantidad, unitario, total).
-4. Servicio `OsisOrdenTrabajoServicio`: validar contra catálogos → crear OT → crear-masivo → guardar relación. Idempotente: si ya
-   tiene `NumeroOrden`, no vuelve a crear la OT (sólo reintenta lo que falló). DTO único de OT y de ítem (§11.5).
-5. Web: acción según D4 y pestaña/sección «OSIS» en Ver con estado, `NumeroOrden`, ítems y último error.
-6. Pruebas con `HttpMessageHandler` simulado y los fixtures de `legacy/integraciones/osis/fixtures/` (crear_ok, 400, masivo con error).
+1. Copias de `tusersol` y `maquinasnivel`; campo `OsisSolicitadoPor` en la OT (buscador).
+2. `OsisCliente.EnviarAsync` (POST JSON); errores `{ message }` → `OsisException` con texto y código HTTP.
+3. Tablas `osis.pedido` y `osis.pedido_item`; migración + script `legacy/portes/sql/akdrilling-Osis_Pedidos.sql`.
+4. `OsisPedidoServicio`: validar → crear OT → crear-masivo → (pedido) con estados y reintento idempotente.
+5. Bloqueos D7 (cabecera y materiales) en servidor y UI.
+6. Web: botón y modal «Pedir materiales a OSIS»; sección «Pedidos OSIS» en Ver (cada pedido con `NumeroOrden`, estado, ítems,
+   error, Reintentar); columnas Pedido/Pendiente en la lista de materiales de la OT.
+7. Pruebas con `HttpMessageHandler` simulado y los fixtures de `legacy/integraciones/osis/fixtures/`.
 
-**Fase 2 (cuando OSIS responda)**: `AprobadoPor`, `generar-desde-ot`, modificar OT/ítems (calcular `Total`), quitar repuestos.
+**Fase 2 (cuando OSIS responda)**: `AprobadoPor` y `generar-desde-ot` (paso 5–6); confirmar respuesta exitosa del pedido.
 
-**Fase 3**: servicios (solicitud de servicio), materiales nuevos desde la búsqueda de OSIS, stock bajo demanda.
+**Fase 3**: servicios (endpoint pendiente), «Actualizar desde OSIS» (situación y cantidades atendidas vía `mostrar-uuid` y
+listar repuestos), stock bajo demanda.
 
-## 6. Fuera de alcance
+## 7. Fuera de alcance
 
-Producción (sólo QA), listar OT de OSIS, API móvil, Aviso.
+Producción (sólo QA), modificar OT/ítems en OSIS, listar OT de OSIS, Aviso.
