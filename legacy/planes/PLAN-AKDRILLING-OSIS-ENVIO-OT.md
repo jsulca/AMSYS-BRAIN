@@ -3,7 +3,7 @@
 > Creado el 2026-12-12. Rama legacy `akdrilling` (último commit `fb510bd`). **Sólo akdrilling.**
 > Estado: **diseño cerrado el 2026-12-12** (D1–D9). **Flujo completo verificado en QA el 2026-12-12** (OT `2026120007` → pedido `2026120002`,
 > `legacy/integraciones/osis/fixtures/pedido/`). Falta verificar D2 y D3 en la BD (el usuario pidió no consultar todavía);
-> sin implementar. Sigue a `PLAN-AKDRILLING-OSIS-CATALOGOS.md` y `PLAN-AKDRILLING-OSIS-OT-CAMPOS.md`.
+> **fase 1 en curso** (base hecha, falta la interfaz, ver §8). Sigue a `PLAN-AKDRILLING-OSIS-CATALOGOS.md` y `PLAN-AKDRILLING-OSIS-OT-CAMPOS.md`.
 > Referencia de la API: `legacy/integraciones/osis/README.md` (§ entre paréntesis = sección de ese README).
 
 ## 1. Modelo: una OT de AMSYS → N pedidos → N OT de OSIS
@@ -124,3 +124,34 @@ anular una OT con pedidos (propuesta: se permite, con aviso; en OSIS no se anula
 ## 7. Fuera de alcance
 
 Producción (sólo QA), modificar OT/ítems en OSIS, listar OT de OSIS, Aviso.
+
+## 8. Implementación (2026-12-12, rama `akdrilling`, commit `164829b`, sin push)
+
+**Hecho (sin tocar la BD; compila, 78 pruebas en verde + 1 omitida de PostgreSQL):**
+- **Catálogos** `USUARIO_SOLICITANTE` (`tusersol`) y `MAQUINA_NIVEL` (`maquinasnivel`) sobre la copia genérica
+  `osis.catalogo_valor` (no tablas propias: caben en código + descripción + `datos` jsonb). Habilitados por la migración.
+  `OsisMapeador`: códigos repetidos juntan sus nombres con « / »; descripción con «NO USAR» → no seleccionable.
+- **OT**: `OsisSolicitadoPor`, `OsisAprobadoPor` (`varchar(50)`), en `OrdenTrabajoOsis.Campos` con `Buscable = true`
+  → validación, guardado, copia, lista, Excel y filtros salen solos. UI: select2 con AJAX a `OrdenTrabajo/BuscarOsis`
+  (mín. 2 letras, 30 resultados) en `_CamposOsis.cshtml` y en los filtros de `Index.cshtml`.
+- **Cliente**: `OsisCliente.EnviarAsync` (PascalCase sin nulos, `OpcionesEnvio`); **un solo intento** (reintentar un
+  crear podría duplicar en OSIS); relogin único ante 401; sin respuesta → `OsisSinRespuestaException` («revise en OSIS»).
+- **Datos**: `osis.pedido` (con `procesando_desde` para evitar envíos dobles) y `osis.pedido_item`. Migración
+  `20261212224435_Osis_Pedidos`; script `legacy/portes/sql/akdrilling-Osis_Pedidos.sql` (idempotente, requiere `OsisAlmacen`).
+- **Lógica** (`AMSYS.Logicas/Osis/`): `OsisPedidoReglas` (puras: validar, pendientes, cabecera, repuestos, D7),
+  `OsisPedidoDtos` (cuerpos y lectura de respuestas), `OsisPedidoLogica` (`IOsisPedidoServicio`: `PedirAsync`,
+  `ReintentarAsync`, `ListarAsync`, `PedidoPorMaterialAsync`, `ValidarEdicionAsync`). Reintentos seguros: antes de
+  recargar repuestos o regenerar el pedido mira en OSIS si ya estaban (listar repuestos, `CantidadPedida`).
+- **D7** conectado en `OrdenTrabajoController.ValidarOsisAsync` (Editar web).
+
+**Falta (siguiente sesión):**
+1. **Interfaz de pedido**: botón «Pedir materiales a OSIS» + modal (materiales de la OT con En la OT / Ya pedido /
+   Pendiente / A pedir, observación) en Ver/Editar; acciones `PedirOsis` y `ReintentarPedidoOsis` en el controlador.
+2. **Sección «Pedidos OSIS» en Ver**: por pedido N.º OT OSIS, N.º pedido, estado, ítems, error, «Reintentar», «Ver PDF».
+3. **D7 en la UI** (campos deshabilitados con aviso) y en la **API móvil** de editar (`Api/Controllers/OrdenTrabajoController`).
+4. Aplicar `akdrilling-Osis_Pedidos.sql` en local, sincronizar `USUARIO_SOLICITANTE` y `MAQUINA_NIVEL`, probar en navegador.
+5. Verificar en la BD (cuando el usuario autorice): `Equipo.Codigo` vs `maquinasnivel`, `Material.CodigoPersonalizado` lleno.
+
+Riesgo conocido: si «crear OT» se corta sin respuesta, el reintento vuelve a crear (no hay cómo buscar la OT por un id
+de AMSYS). El mensaje pide revisar en OSIS antes de reintentar. Mitigación posible: buscar en `listar-paginado` por
+descripción `"{código AMSYS} - …"` antes de recrear.
