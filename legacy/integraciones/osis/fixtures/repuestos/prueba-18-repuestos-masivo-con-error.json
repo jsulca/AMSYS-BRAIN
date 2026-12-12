@@ -1,0 +1,41 @@
+{
+  "prueba": "18-repuestos-masivo-con-error",
+  "request": "POST mantto/orden-mantenimiento-repuestos/crear-masivo",
+  "body": {
+    "IdCia": "01",
+    "Anio": "2026",
+    "Mes": "12",
+    "NumeroOrden": "2026120004",
+    "Items": [
+      {
+        "Material": {
+          "Codigo": "21001685"
+        },
+        "CantidadSolicitada": 1,
+        "Descripcion": "LLAVE FRANCESA DE 12 pulg. STANLEY",
+        "NumeroParte": "",
+        "DescripcionAdicional": "Prueba error masivo (valido)",
+        "CostoEstimado": {
+          "Unitario": 0
+        }
+      },
+      {
+        "Material": {
+          "Codigo": "XXXXX"
+        },
+        "CantidadSolicitada": 1,
+        "Descripcion": "MATERIAL INEXISTENTE",
+        "NumeroParte": "",
+        "DescripcionAdicional": "Prueba error masivo (invalido)",
+        "CostoEstimado": {
+          "Unitario": 0
+        }
+      }
+    ]
+  },
+  "status": 400,
+  "ms": 542,
+  "response": {
+    "message": "Ítem 2: Material XXXXX no existe en el maestro de productos"
+  }
+}

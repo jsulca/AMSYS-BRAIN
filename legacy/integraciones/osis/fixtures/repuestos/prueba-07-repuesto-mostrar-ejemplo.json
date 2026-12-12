@@ -1,0 +1,40 @@
+{
+  "prueba": "07-repuesto-mostrar-ejemplo",
+  "request": "GET mantto/orden-mantenimiento-repuestos/mostrar/01/2017/10/2017100067/00006",
+  "body": null,
+  "status": 200,
+  "ms": 451,
+  "response": {
+    "IdCia": "01",
+    "Anio": "2017",
+    "Mes": "10",
+    "NumeroOrden": "2017100067",
+    "Item": "00006",
+    "Material": {
+      "Codigo": "21000263",
+      "Descripcion": "FILT AIR PR AF25544/02250021-238/P619372",
+      "UnidadMedida": "UND"
+    },
+    "Descripcion": "FILT AIR PR AF25544/02250021-238/P619372",
+    "NumeroParte": "",
+    "DescripcionAdicional": null,
+    "CantidadSolicitada": 2,
+    "CantidadAtendida": 1,
+    "CantidadPedida": 2,
+    "CantidadSolicitadaRequerimiento": null,
+    "CantidadReservada": 0,
+    "CantidadValorizada": null,
+    "NroSolServicio": null,
+    "CostoEstimado": {
+      "Unitario": 83.41,
+      "Total": 166.82
+    },
+    "CostoReal": {
+      "Unitario": 0,
+      "Total": 0
+    },
+    "Activo": true,
+    "UsuarioModificacion": "usucliente1",
+    "FechaModificacion": "2026-12-10T12:54:49.37Z"
+  }
+}

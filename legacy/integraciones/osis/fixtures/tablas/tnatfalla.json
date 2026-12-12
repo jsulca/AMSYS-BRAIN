@@ -1,0 +1,27 @@
+[
+  {
+    "idTnatfalla": "001",
+    "descriTnatfallaES": "MAL DISEÑO",
+    "descriTnatfallaEN": "BAD DESIGN"
+  },
+  {
+    "idTnatfalla": "002",
+    "descriTnatfallaES": "MALA FABRICACION",
+    "descriTnatfallaEN": "BAD MANUFACTURE"
+  },
+  {
+    "idTnatfalla": "003",
+    "descriTnatfallaES": "ERROR EN EL MONTAJE",
+    "descriTnatfallaEN": "MISTAKE IN ASSEMBLING"
+  },
+  {
+    "idTnatfalla": "004",
+    "descriTnatfallaES": "MAL CONTROL DE CALIDAD",
+    "descriTnatfallaEN": "POOR QUALITY CONTROL"
+  },
+  {
+    "idTnatfalla": "005",
+    "descriTnatfallaES": "FACTORES AMBIENTALES",
+    "descriTnatfallaEN": "ENVIRONMENTAL FACTORS"
+  }
+]

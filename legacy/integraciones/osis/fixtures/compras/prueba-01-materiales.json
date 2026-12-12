@@ -1,0 +1,64 @@
+{
+  "prueba": "01-materiales",
+  "request": "GET compras/material/listar-paginado/01/1/10",
+  "body": null,
+  "status": 200,
+  "ms": 681,
+  "response": {
+    "TotalRegistros": 33029,
+    "Pagina": 1,
+    "RegistrosPagina": 10,
+    "Registros": [
+      {
+        "Codigo": "10000001",
+        "Descripcion": "TUBERIA PVC 2\" SCH80 ASTM 480 RANURADO",
+        "GrupoArticulo": "Accesorio de Perforación Hidr Piezómetro"
+      },
+      {
+        "Codigo": "10000002",
+        "Descripcion": "TUBERIA PVC 2\" SCH80 ASTM480 CIEGO",
+        "GrupoArticulo": "Accesorio de Perforación Hidr Piezómetro"
+      },
+      {
+        "Codigo": "10000003",
+        "Descripcion": "TUBERIA PVC 4\" SCH40 ASTM480 RANURA",
+        "GrupoArticulo": "Accesorio de Perforación Hidr Piezómetro"
+      },
+      {
+        "Codigo": "10000004",
+        "Descripcion": "TUBERIA PVC 4\" SCH40 ASTM480 CIEGO",
+        "GrupoArticulo": "Accesorio de Perforación Hidr Piezómetro"
+      },
+      {
+        "Codigo": "10000005",
+        "Descripcion": "TAPA CONICA 2\"",
+        "GrupoArticulo": "Accesorio de Perforación Hidr Piezómetro"
+      },
+      {
+        "Codigo": "10000006",
+        "Descripcion": "TAPA PRESION 2\"",
+        "GrupoArticulo": "Accesorio de Perforación Hidr Piezómetro"
+      },
+      {
+        "Codigo": "10000007",
+        "Descripcion": "TAPA CONICA 4\"",
+        "GrupoArticulo": "Accesorio de Perforación Hidr Piezómetro"
+      },
+      {
+        "Codigo": "10000008",
+        "Descripcion": "TAPA PRESION 4\"",
+        "GrupoArticulo": "Accesorio de Perforación Hidr Piezómetro"
+      },
+      {
+        "Codigo": "10000013",
+        "Descripcion": "TUBERIA PVC 1-1/2\"X5M SCH-80 C/R CIEGO",
+        "GrupoArticulo": "Accesorio de Perforación Hidr Piezómetro"
+      },
+      {
+        "Codigo": "10000016",
+        "Descripcion": "TUBERIA PVC 1-1/2\"X5M SCH-80 C/R RANURAD",
+        "GrupoArticulo": "Accesorio de Perforación Hidr Piezómetro"
+      }
+    ]
+  }
+}

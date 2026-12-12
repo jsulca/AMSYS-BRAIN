@@ -1,0 +1,11 @@
+{
+  "token": "<JWT recortado>",
+  "user": {
+    "idUser": 4201,
+    "desUser": "Uusuario Amsys - Desarrollo",
+    "emaAdi": "<correo>",
+    "usuOsis": "",
+    "idioma": "ES",
+    "idRol": 3
+  }
+}

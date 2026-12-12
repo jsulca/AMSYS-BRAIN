@@ -1,0 +1,497 @@
+[
+    {
+        "idUbicacion": "022",
+        "descriUbicacionES": "ALMACEN CENTRAL - LIMA",
+        "descriUbicacionEN": "ALMACEN CENTRAL - LIMA"
+    },
+    {
+        "idUbicacion": "079",
+        "descriUbicacionES": "ALTA VICTORIA CAPPEX - JUNIN",
+        "descriUbicacionEN": "ALTA VICTORIA CAPPEX - JUNIN"
+    },
+    {
+        "idUbicacion": "002",
+        "descriUbicacionES": "ALTO CHICAMA - BARRICK",
+        "descriUbicacionEN": "ALTO CHICAMA - BARRICK"
+    },
+    {
+        "idUbicacion": "012",
+        "descriUbicacionES": "AMELIA - VENEZUELA",
+        "descriUbicacionEN": "AMELIA - VENEZUELA"
+    },
+    {
+        "idUbicacion": "078",
+        "descriUbicacionES": "ANTANORTE REGULUS - CAJAMARCA",
+        "descriUbicacionEN": "ANTANORTE REGULUS - CAJAMARCA"
+    },
+    {
+        "idUbicacion": "092",
+        "descriUbicacionES": "ANTILLA",
+        "descriUbicacionEN": "ANTILLA"
+    },
+    {
+        "idUbicacion": "084",
+        "descriUbicacionES": "AYAWILCA - TINKA",
+        "descriUbicacionEN": "AYAWILCA - TINKA"
+    },
+    {
+        "idUbicacion": "096",
+        "descriUbicacionES": "BERENGUELA DD",
+        "descriUbicacionEN": "BERENGUELA DD"
+    },
+    {
+        "idUbicacion": "054",
+        "descriUbicacionES": "BERENGUELA JUNIN",
+        "descriUbicacionEN": "BERENGUELA JUNIN"
+    },
+    {
+        "idUbicacion": "047",
+        "descriUbicacionES": "BETHANIA - HUANCAYO",
+        "descriUbicacionEN": "BETHANIA - HUANCAYO"
+    },
+    {
+        "idUbicacion": "099",
+        "descriUbicacionES": "BOROO",
+        "descriUbicacionEN": "BOROO"
+    },
+    {
+        "idUbicacion": "003",
+        "descriUbicacionES": "BROCAL - CERRO DE PASCO",
+        "descriUbicacionEN": "BROCAL - CERRO DE PASCO"
+    },
+    {
+        "idUbicacion": "067",
+        "descriUbicacionES": "CALATOS",
+        "descriUbicacionEN": "CALATOS"
+    },
+    {
+        "idUbicacion": "036",
+        "descriUbicacionES": "CAMPAMENTO PARAGSHA",
+        "descriUbicacionEN": "CAMPAMENTO PARAGSHA"
+    },
+    {
+        "idUbicacion": "095",
+        "descriUbicacionES": "CANGALLO",
+        "descriUbicacionEN": "CANGALLO"
+    },
+    {
+        "idUbicacion": "001",
+        "descriUbicacionES": "CERRO CORONA - CAJAMARCA",
+        "descriUbicacionEN": "CERRO CORONA - CAJAMARCA"
+    },
+    {
+        "idUbicacion": "024",
+        "descriUbicacionES": "CERRO VERDE",
+        "descriUbicacionEN": "CERRO VERDE"
+    },
+    {
+        "idUbicacion": "085",
+        "descriUbicacionES": "CHAKANA RESOURCES DD",
+        "descriUbicacionEN": "CHAKANA RESOURCES DD"
+    },
+    {
+        "idUbicacion": "007",
+        "descriUbicacionES": "CHALHUAHUACHO -  APURIMAC",
+        "descriUbicacionEN": "CHALHUAHUACHO -  APURIMAC"
+    },
+    {
+        "idUbicacion": "055",
+        "descriUbicacionES": "CHUCAPACA - MOQUEGUA",
+        "descriUbicacionEN": "CHUCAPACA - MOQUEGUA"
+    },
+    {
+        "idUbicacion": "023",
+        "descriUbicacionES": "CHUMBIVILCA - CUZCO",
+        "descriUbicacionEN": "CHUMBIVILCA - CUZCO"
+    },
+    {
+        "idUbicacion": "081",
+        "descriUbicacionES": "CONSTANCIA  HUDBAY",
+        "descriUbicacionEN": "CONSTANCIA  HUDBAY"
+    },
+    {
+        "idUbicacion": "080",
+        "descriUbicacionES": "CONSTANCIA  HUDBAY",
+        "descriUbicacionEN": "CONSTANCIA  HUDBAY"
+    },
+    {
+        "idUbicacion": "060",
+        "descriUbicacionES": "CONSTANCIA -  NORSEMONT MINING",
+        "descriUbicacionEN": "CONSTANCIA -  NORSEMONT MINING"
+    },
+    {
+        "idUbicacion": "025",
+        "descriUbicacionES": "CORIHUARMI",
+        "descriUbicacionEN": "CORIHUARMI"
+    },
+    {
+        "idUbicacion": "066",
+        "descriUbicacionES": "CORIPUNO",
+        "descriUbicacionEN": "CORIPUNO"
+    },
+    {
+        "idUbicacion": "065",
+        "descriUbicacionES": "CUARTA FRONTERA - GUYANA",
+        "descriUbicacionEN": "CUARTA FRONTERA - GUYANA"
+    },
+    {
+        "idUbicacion": "091",
+        "descriUbicacionES": "ELIDA",
+        "descriUbicacionEN": "ELIDA"
+    },
+    {
+        "idUbicacion": "086",
+        "descriUbicacionES": "FLOR DE COBRE",
+        "descriUbicacionEN": "FLOR DE COBRE"
+    },
+    {
+        "idUbicacion": "076",
+        "descriUbicacionES": "FRESNILLO - CAUTIVAS",
+        "descriUbicacionEN": "FRESNILLO -CAUTIVAS"
+    },
+    {
+        "idUbicacion": "098",
+        "descriUbicacionES": "GARACUHUAMAN DD",
+        "descriUbicacionEN": "GARACUHUAMAN DD"
+    },
+    {
+        "idUbicacion": "008",
+        "descriUbicacionES": "GATITO - TECKCOMINCO",
+        "descriUbicacionEN": "GATITO - TECKCOMINCO"
+    },
+    {
+        "idUbicacion": "070",
+        "descriUbicacionES": "GOLD FIELDS EXPLORACIONES - ICHOCOLLO RC",
+        "descriUbicacionEN": "GOLD FIELDS EXPLORACIONES - ICHOCOLLO RC"
+    },
+    {
+        "idUbicacion": "013",
+        "descriUbicacionES": "GRAMALOTE - COLOMBIA",
+        "descriUbicacionEN": "GRAMALOTE - COLOMBIA"
+    },
+    {
+        "idUbicacion": "027",
+        "descriUbicacionES": "HAQUIRA - ANTARES",
+        "descriUbicacionEN": "HAQUIRA - ANTARES"
+    },
+    {
+        "idUbicacion": "038",
+        "descriUbicacionES": "ICHUÑA - MOQUEGUA",
+        "descriUbicacionEN": "ICHUÑA - MOQUEGUA"
+    },
+    {
+        "idUbicacion": "059",
+        "descriUbicacionES": "IGOR-SIENNA MINERALS S.A.C",
+        "descriUbicacionEN": "IGOR-SIENNA MINERALS S.A.C"
+    },
+    {
+        "idUbicacion": "093",
+        "descriUbicacionES": "ILO - ESTE",
+        "descriUbicacionEN": "ILO - ESTE"
+    },
+    {
+        "idUbicacion": "061",
+        "descriUbicacionES": "JAPUOCO - NEWMONT PERU SRL",
+        "descriUbicacionEN": "JAPUOCO - NEWMONT PERU SRL"
+    },
+    {
+        "idUbicacion": "044",
+        "descriUbicacionES": "KAPISH - AREQUIPA",
+        "descriUbicacionEN": "KAPISH - AREQUIPA"
+    },
+    {
+        "idUbicacion": "094",
+        "descriUbicacionES": "KHALESSY",
+        "descriUbicacionEN": "KHALESSY"
+    },
+    {
+        "idUbicacion": "082",
+        "descriUbicacionES": "LA ARENA - PAN AMERICAN SILVER",
+        "descriUbicacionEN": "LA ARENA - PAN AMERICAN SILVER"
+    },
+    {
+        "idUbicacion": "057",
+        "descriUbicacionES": "LA ARENA - RIO ALTO TRUJILLO",
+        "descriUbicacionEN": "LA ARENA - RIO ALTO TRUJILLO"
+    },
+    {
+        "idUbicacion": "015",
+        "descriUbicacionES": "LA CAPILLA MOQUEGUA - MINERA PAMPA COBRE",
+        "descriUbicacionEN": "LA CAPILLA MOQUEGUA - MINERA PAMPA COBRE"
+    },
+    {
+        "idUbicacion": "028",
+        "descriUbicacionES": "LA CIMA",
+        "descriUbicacionEN": "LA CIMA"
+    },
+    {
+        "idUbicacion": "035",
+        "descriUbicacionES": "LA MORADA",
+        "descriUbicacionEN": "LA MORADA"
+    },
+    {
+        "idUbicacion": "045",
+        "descriUbicacionES": "LAGUNAS NORTE - BARRICK - TRUJILLO",
+        "descriUbicacionEN": "LAGUNAS NORTE - BARRICK - TRUJILLO"
+    },
+    {
+        "idUbicacion": "016",
+        "descriUbicacionES": "LAGUNAS SUR - BARRICK - TRUJILLO",
+        "descriUbicacionEN": "LAGUNAS SUR - BARRICK - TRUJILLO"
+    },
+    {
+        "idUbicacion": "033",
+        "descriUbicacionES": "LAS BAMBAS",
+        "descriUbicacionEN": "LAS BAMBAS"
+    },
+    {
+        "idUbicacion": "049",
+        "descriUbicacionES": "LIDIA - ORION",
+        "descriUbicacionEN": "LIDIA - ORION"
+    },
+    {
+        "idUbicacion": "090",
+        "descriUbicacionES": "MAPSA - PUY PUY",
+        "descriUbicacionEN": "MAPSA - PUY PUY"
+    },
+    {
+        "idUbicacion": "005",
+        "descriUbicacionES": "MARCONA - MARCOBRE",
+        "descriUbicacionEN": "MARCONA - MARCOBRE"
+    },
+    {
+        "idUbicacion": "051",
+        "descriUbicacionES": "MARIA REYNA",
+        "descriUbicacionEN": "MARIA REYNA"
+    },
+    {
+        "idUbicacion": "052",
+        "descriUbicacionES": "MATALAQUE",
+        "descriUbicacionEN": "MATALAQUE"
+    },
+    {
+        "idUbicacion": "040",
+        "descriUbicacionES": "MICHIQUILLAY - CAJAMARCA",
+        "descriUbicacionEN": "MICHIQUILLAY - CAJAMARCA"
+    },
+    {
+        "idUbicacion": "004",
+        "descriUbicacionES": "MILPO - AREQUIPA",
+        "descriUbicacionEN": "MILPO - AREQUIPA"
+    },
+    {
+        "idUbicacion": "034",
+        "descriUbicacionES": "MINASPAMPA",
+        "descriUbicacionEN": "MINASPAMPA"
+    },
+    {
+        "idUbicacion": "068",
+        "descriUbicacionES": "MINERA BATEAS - MARIO",
+        "descriUbicacionEN": "MINERA BATEAS - MARIO"
+    },
+    {
+        "idUbicacion": "032",
+        "descriUbicacionES": "MOROCOCHA - JUNIN",
+        "descriUbicacionEN": "MOROCOCHA - JUNIN"
+    },
+    {
+        "idUbicacion": "006",
+        "descriUbicacionES": "NORSEMONT MINING - CUZCO",
+        "descriUbicacionEN": "NORSEMONT MINING - CUZCO"
+    },
+    {
+        "idUbicacion": "073",
+        "descriUbicacionES": "OCUCAJE - PALPA",
+        "descriUbicacionEN": "OCUCAJE - PALPA"
+    },
+    {
+        "idUbicacion": "048",
+        "descriUbicacionES": "PAMPA DE PONGO - BELLA UNION",
+        "descriUbicacionEN": "PAMPA DE PONGO - BELLA UNION"
+    },
+    {
+        "idUbicacion": "074",
+        "descriUbicacionES": "PANAMERICANA SOLAR",
+        "descriUbicacionEN": "PANAMERICANA SOLAR"
+    },
+    {
+        "idUbicacion": "062",
+        "descriUbicacionES": "PERUVIAN LATIN RESOURCES SAC",
+        "descriUbicacionEN": "PERUVIAN LATIN RESOURCES SAC"
+    },
+    {
+        "idUbicacion": "029",
+        "descriUbicacionES": "PIERINA - BARRICK",
+        "descriUbicacionEN": "PIERINA - BARRICK"
+    },
+    {
+        "idUbicacion": "017",
+        "descriUbicacionES": "PISONAY - APURIMAC FERRUM",
+        "descriUbicacionEN": "PISONAY - APURIMAC FERRUM"
+    },
+    {
+        "idUbicacion": "010",
+        "descriUbicacionES": "PMG - VENEZUELA",
+        "descriUbicacionEN": "PMG - VENEZUELA"
+    },
+    {
+        "idUbicacion": "077",
+        "descriUbicacionES": "PROYECTO LA VIRGEN - EL DORADO",
+        "descriUbicacionEN": "PROYECTO LA VIRGEN - EL DORADO"
+    },
+    {
+        "idUbicacion": "088",
+        "descriUbicacionES": "PROYECTO PARAG DD",
+        "descriUbicacionEN": "PROYECTO PARAG DD"
+    },
+    {
+        "idUbicacion": "056",
+        "descriUbicacionES": "PROYECTO PV",
+        "descriUbicacionEN": "PROYECTO PV"
+    },
+    {
+        "idUbicacion": "097",
+        "descriUbicacionES": "PUCARINI DD",
+        "descriUbicacionEN": "PUCARINI DD"
+    },
+    {
+        "idUbicacion": "030",
+        "descriUbicacionES": "PUNTA LOBITOS",
+        "descriUbicacionEN": "PUNTA LOBITOS"
+    },
+    {
+        "idUbicacion": "026",
+        "descriUbicacionES": "QUECHUA",
+        "descriUbicacionEN": "QUECHUA"
+    },
+    {
+        "idUbicacion": "021",
+        "descriUbicacionES": "QUELLAVECO - MOQUEGUA",
+        "descriUbicacionEN": "QUELLAVECO - MOQUEGUA"
+    },
+    {
+        "idUbicacion": "087",
+        "descriUbicacionES": "QUESTDOR - CERRO FIERRO RC",
+        "descriUbicacionEN": "QUESTDOR - CERRO FIERRO RC"
+    },
+    {
+        "idUbicacion": "083",
+        "descriUbicacionES": "QUESTDOR - LOS OTROS",
+        "descriUbicacionEN": "QUESTDOR - LOS OTROS"
+    },
+    {
+        "idUbicacion": "041",
+        "descriUbicacionES": "RIO SECO - TRUJILLO",
+        "descriUbicacionEN": "RIO SECO - TRUJILLO"
+    },
+    {
+        "idUbicacion": "075",
+        "descriUbicacionES": "ROMERILLO",
+        "descriUbicacionEN": "ROMERILLO"
+    },
+    {
+        "idUbicacion": "014",
+        "descriUbicacionES": "SAN MARCOS - ANTAMINA",
+        "descriUbicacionEN": "SAN MARCOS - ANTAMINA"
+    },
+    {
+        "idUbicacion": "058",
+        "descriUbicacionES": "SANTA BARBARA RESOURCES PERU S.A.C.",
+        "descriUbicacionEN": "SANTA BARBARA RESOURCES PERU S.A.C."
+    },
+    {
+        "idUbicacion": "046",
+        "descriUbicacionES": "SHAHUINDO",
+        "descriUbicacionEN": "SHAHUINDO"
+    },
+    {
+        "idUbicacion": "039",
+        "descriUbicacionES": "SHOUGANG - MARCONA",
+        "descriUbicacionEN": "SHOUGANG - MARCONA"
+    },
+    {
+        "idUbicacion": "037",
+        "descriUbicacionES": "SOLITARIO - HUANUCO",
+        "descriUbicacionEN": "SOLITARIO - HUANUCO"
+    },
+    {
+        "idUbicacion": "089",
+        "descriUbicacionES": "SOMBRERO DD",
+        "descriUbicacionEN": "SOMBRERO DD"
+    },
+    {
+        "idUbicacion": "031",
+        "descriUbicacionES": "SOUTHERN PERU - MOQUEGUA",
+        "descriUbicacionEN": "SOUTHERN PERU - MOQUEGUA"
+    },
+    {
+        "idUbicacion": "072",
+        "descriUbicacionES": "TALLER AREQUIPA (MANTENIMIENTO)",
+        "descriUbicacionEN": "MAINTENANCE AREQUIPA (MANTTO)"
+    },
+    {
+        "idUbicacion": "020",
+        "descriUbicacionES": "TALLER LIMA (MANTENIMIENTO)",
+        "descriUbicacionEN": "TALLER LIMA (MANTENIMIENTO)"
+    },
+    {
+        "idUbicacion": "053",
+        "descriUbicacionES": "TANTAHUATAY - CAJAMARCA",
+        "descriUbicacionEN": "TANTAHUATAY - CAJAMARCA"
+    },
+    {
+        "idUbicacion": "050",
+        "descriUbicacionES": "TAURIPAMPA - ASIA",
+        "descriUbicacionEN": "TAURIPAMPA - ASIA"
+    },
+    {
+        "idUbicacion": "042",
+        "descriUbicacionES": "TIA MARIA - AREQUIPA",
+        "descriUbicacionEN": "TIA MARIA - AREQUIPA"
+    },
+    {
+        "idUbicacion": "011",
+        "descriUbicacionES": "TOMI - VENEZUELA",
+        "descriUbicacionEN": "TOMI - VENEZUELA"
+    },
+    {
+        "idUbicacion": "019",
+        "descriUbicacionES": "TRES RIOS (MINA LA VIRGEN) LA LIBERTAD",
+        "descriUbicacionEN": "TRES RIOS (MINA LA VIRGEN) LA LIBERTAD"
+    },
+    {
+        "idUbicacion": "069",
+        "descriUbicacionES": "VALE",
+        "descriUbicacionEN": "VALE"
+    },
+    {
+        "idUbicacion": "009",
+        "descriUbicacionES": "VALLE HONDO - VENEZUELA",
+        "descriUbicacionEN": "VALLE HONDO - VENEZUELA"
+    },
+    {
+        "idUbicacion": "071",
+        "descriUbicacionES": "VOLCAN - VOLCAN",
+        "descriUbicacionEN": "VOLCAN - VOLCAN"
+    },
+    {
+        "idUbicacion": "018",
+        "descriUbicacionES": "YANACOCHA - CAJAMARCA",
+        "descriUbicacionEN": "YANACOCHA - CAJAMARCA"
+    },
+    {
+        "idUbicacion": "064",
+        "descriUbicacionES": "YANACOCHA - CONGA",
+        "descriUbicacionEN": "YANACOCHA - CONGA"
+    },
+    {
+        "idUbicacion": "063",
+        "descriUbicacionES": "ZAFRANAL - CISERA",
+        "descriUbicacionEN": "ZAFRANAL - CISERA"
+    },
+    {
+        "idUbicacion": "043",
+        "descriUbicacionES": "ZAFRANAL - MAJES",
+        "descriUbicacionEN": "ZAFRANAL - MAJES"
+    }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "idTipomantto": "001",
+    "descriTipomanttoES": "PREVENTIVO",
+    "descriTipomanttoEN": "PREVENTIVE"
+  },
+  {
+    "idTipomantto": "002",
+    "descriTipomanttoES": "CORRECTIVO PROGRAMADO",
+    "descriTipomanttoEN": "CORRECTIVO PROGRAMADO"
+  },
+  {
+    "idTipomantto": "003",
+    "descriTipomanttoES": "ROTURA",
+    "descriTipomanttoEN": "BREAK DOWN"
+  },
+  {
+    "idTipomantto": "004",
+    "descriTipomanttoES": "SERVICIOS",
+    "descriTipomanttoEN": "SERVICES"
+  },
+  {
+    "idTipomantto": "005",
+    "descriTipomanttoES": "GARANTIA",
+    "descriTipomanttoEN": "WARRANTY"
+  },
+  {
+    "idTipomantto": "006",
+    "descriTipomanttoES": "MODIFICAR",
+    "descriTipomanttoEN": "MODIFICATION"
+  },
+  {
+    "idTipomantto": "007",
+    "descriTipomanttoES": "OTRO",
+    "descriTipomanttoEN": "OTHER"
+  },
+  {
+    "idTipomantto": "008",
+    "descriTipomanttoES": "CORRECTIVO NO PROGRAMADO",
+    "descriTipomanttoEN": "CORRECTIVO NO PROGRAMADO"
+  }
+]

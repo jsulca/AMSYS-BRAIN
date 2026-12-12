@@ -1,0 +1,64 @@
+{
+  "prueba": "02-materiales-solo-servicios",
+  "request": "GET compras/material/listar-paginado/01/1/10?SoloServicios=true",
+  "body": null,
+  "status": 200,
+  "ms": 711,
+  "response": {
+    "TotalRegistros": 141,
+    "Pagina": 1,
+    "RegistrosPagina": 10,
+    "Registros": [
+      {
+        "Codigo": "S0000001",
+        "Descripcion": "Capacitación de Personal - Operativo",
+        "GrupoArticulo": "Servicios de Compra"
+      },
+      {
+        "Codigo": "S0000002",
+        "Descripcion": "Recreación y Agasajos - Operativo",
+        "GrupoArticulo": "Servicios de Compra"
+      },
+      {
+        "Codigo": "S0000003",
+        "Descripcion": "Higiene y Limpieza de Oficinas - Operativo",
+        "GrupoArticulo": "Servicios de Compra"
+      },
+      {
+        "Codigo": "S0000004",
+        "Descripcion": "Lavanderia - Operativo",
+        "GrupoArticulo": "Servicios de Compra"
+      },
+      {
+        "Codigo": "S0000005",
+        "Descripcion": "Seguro Médico Vida OPEX",
+        "GrupoArticulo": "Servicios de Compra"
+      },
+      {
+        "Codigo": "S0000006",
+        "Descripcion": "Transportes Suministros de Operaciones - Operativo",
+        "GrupoArticulo": "Servicios de Compra"
+      },
+      {
+        "Codigo": "S0000007",
+        "Descripcion": "Transporte Maquinaria y Equipos - Operativo",
+        "GrupoArticulo": "Servicios de Compra"
+      },
+      {
+        "Codigo": "S0000008",
+        "Descripcion": "Movimiento de Carga - Operativo",
+        "GrupoArticulo": "Servicios de Compra"
+      },
+      {
+        "Codigo": "S0000009",
+        "Descripcion": "Transporte Comex - Operativo",
+        "GrupoArticulo": "Servicios de Compra"
+      },
+      {
+        "Codigo": "S0000010",
+        "Descripcion": "Transporte Muebles y Enseres - Operativo",
+        "GrupoArticulo": "Servicios de Compra"
+      }
+    ]
+  }
+}

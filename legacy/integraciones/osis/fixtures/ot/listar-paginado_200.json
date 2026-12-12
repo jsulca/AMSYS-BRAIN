@@ -1,0 +1,2467 @@
+{
+    "TotalRegistros": 922,
+    "Pagina": 1,
+    "RegistrosPagina": 20,
+    "Registros": [
+        {
+            "Uuid": "9c59e63d-2d9f-4849-a159-68eca1462150",
+            "IdCia": "01",
+            "Anio": "2026",
+            "Mes": "12",
+            "NumeroOrden": "2026120004",
+            "Descripcion": "Cambio de filtro de aire",
+            "Observacion": null,
+            "ComentarioCierre": null,
+            "Situacion": "1",
+            "Activo": true,
+            "OrdenPadre": null,
+            "EsOverhaul": false,
+            "PeriodoPresupuesto": null,
+            "MesDevengado": 0,
+            "Horometro": 0,
+            "TiempoEstimadoHoras": null,
+            "DiasParadaEstimada": null,
+            "DiasInactividadReal": null,
+            "DuracionActual": null,
+            "CodigoTipoImpacto": null,
+            "CodigoGrupoPlaneamientoTGT": null,
+            "CodigoTipoRemedio": null,
+            "CodigoTipoOrdenMantenimiento": null,
+            "CodigoTipoCompra": "1",
+            "NivelMaquina": {
+                "Codigo": "10AKD05",
+                "Descripcion": "PERFORADORA DE DD UDR - 200DLS"
+            },
+            "ClasificacionNivel": {
+                "Codigo": "001",
+                "Descripcion": "CIRCULACION REVERSA"
+            },
+            "Ubicacion": {
+                "Codigo": "033",
+                "Descripcion": "LAS BAMBAS"
+            },
+            "CentroCosto": {
+                "Codigo": "100100",
+                "Descripcion": ""
+            },
+            "TipoMantenimiento": {
+                "Codigo": "001",
+                "Descripcion": "PREVENTIVO"
+            },
+            "ClaseOrden": {
+                "Codigo": "001",
+                "Descripcion": "ELECTRICO"
+            },
+            "Prioridad": {
+                "Codigo": "001",
+                "Descripcion": "MAQUINA PARADA"
+            },
+            "EquipoTrabajo": {
+                "Codigo": "001",
+                "Descripcion": "A"
+            },
+            "GrupoPlaneamiento": {
+                "Codigo": "001",
+                "Descripcion": "MANTENIMIENTO"
+            },
+            "NaturalezaFalla": {
+                "Codigo": "001",
+                "Descripcion": "MAL DISEÑO"
+            },
+            "CausaFalla": {
+                "Codigo": "001",
+                "Descripcion": "FATIGA DE MATERIAL"
+            },
+            "Almacen": {
+                "Codigo": "0001",
+                "Descripcion": "ALMACEN PRINCIPAL LIMA"
+            },
+            "Moneda": {
+                "Codigo": "DO",
+                "Descripcion": "USD"
+            },
+            "SolicitadoPor": {
+                "Codigo": "00002915",
+                "Descripcion": "CARRION GAMERO, JUAN CARLOS"
+            },
+            "AprobadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CompletadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CerradoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "FechaEmision": "2026-12-04",
+            "FechaRequerida": "2026-12-05",
+            "FechaFalla": null,
+            "FechaPlaneada": null,
+            "FechaInicioEstimada": "2026-12-05",
+            "FechaInicioReal": "2026-12-05",
+            "FechaCierre": null,
+            "HoraInicio": null,
+            "HoraFin": null,
+            "CostoEstimado": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "CostoReal": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "UsuarioModificacion": "amsysqas",
+            "FechaModificacion": "2026-12-05T15:42:38.867"
+        },
+        {
+            "Uuid": "2c0b0a04-3e14-4aa8-a960-b05a51d52f11",
+            "IdCia": "01",
+            "Anio": "2026",
+            "Mes": "12",
+            "NumeroOrden": "2026120003",
+            "Descripcion": "Cambio de filtro de aire",
+            "Observacion": null,
+            "ComentarioCierre": null,
+            "Situacion": "1",
+            "Activo": true,
+            "OrdenPadre": null,
+            "EsOverhaul": false,
+            "PeriodoPresupuesto": null,
+            "MesDevengado": 0,
+            "Horometro": 0,
+            "TiempoEstimadoHoras": null,
+            "DiasParadaEstimada": null,
+            "DiasInactividadReal": null,
+            "DuracionActual": null,
+            "CodigoTipoImpacto": null,
+            "CodigoGrupoPlaneamientoTGT": null,
+            "CodigoTipoRemedio": null,
+            "CodigoTipoOrdenMantenimiento": null,
+            "CodigoTipoCompra": "1",
+            "NivelMaquina": {
+                "Codigo": "10AKD05",
+                "Descripcion": "PERFORADORA DE DD UDR - 200DLS"
+            },
+            "ClasificacionNivel": {
+                "Codigo": "001",
+                "Descripcion": "CIRCULACION REVERSA"
+            },
+            "Ubicacion": {
+                "Codigo": "033",
+                "Descripcion": "LAS BAMBAS"
+            },
+            "CentroCosto": {
+                "Codigo": "100100",
+                "Descripcion": ""
+            },
+            "TipoMantenimiento": {
+                "Codigo": "001",
+                "Descripcion": "PREVENTIVO"
+            },
+            "ClaseOrden": {
+                "Codigo": "001",
+                "Descripcion": "ELECTRICO"
+            },
+            "Prioridad": {
+                "Codigo": "001",
+                "Descripcion": "MAQUINA PARADA"
+            },
+            "EquipoTrabajo": {
+                "Codigo": "001",
+                "Descripcion": "A"
+            },
+            "GrupoPlaneamiento": {
+                "Codigo": "001",
+                "Descripcion": "MANTENIMIENTO"
+            },
+            "NaturalezaFalla": {
+                "Codigo": "001",
+                "Descripcion": "MAL DISEÑO"
+            },
+            "CausaFalla": {
+                "Codigo": "001",
+                "Descripcion": "FATIGA DE MATERIAL"
+            },
+            "Almacen": {
+                "Codigo": "0001",
+                "Descripcion": "ALMACEN PRINCIPAL LIMA"
+            },
+            "Moneda": {
+                "Codigo": "DO",
+                "Descripcion": "USD"
+            },
+            "SolicitadoPor": {
+                "Codigo": "00002915",
+                "Descripcion": "CARRION GAMERO, JUAN CARLOS"
+            },
+            "AprobadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CompletadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CerradoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "FechaEmision": "2026-12-04",
+            "FechaRequerida": "2026-12-02",
+            "FechaFalla": null,
+            "FechaPlaneada": null,
+            "FechaInicioEstimada": "2026-12-05",
+            "FechaInicioReal": "2026-12-05",
+            "FechaCierre": null,
+            "HoraInicio": null,
+            "HoraFin": null,
+            "CostoEstimado": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "CostoReal": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "UsuarioModificacion": "amsysqas",
+            "FechaModificacion": "2026-12-02T17:24:42.923"
+        },
+        {
+            "Uuid": "e468da66-1187-4b55-99e4-335b8be853e1",
+            "IdCia": "01",
+            "Anio": "2026",
+            "Mes": "12",
+            "NumeroOrden": "2026120002",
+            "Descripcion": "Cambio de filtro de aire",
+            "Observacion": "Modifica con Adapters",
+            "ComentarioCierre": null,
+            "Situacion": "1",
+            "Activo": true,
+            "OrdenPadre": null,
+            "EsOverhaul": false,
+            "PeriodoPresupuesto": null,
+            "MesDevengado": 0,
+            "Horometro": 0,
+            "TiempoEstimadoHoras": null,
+            "DiasParadaEstimada": null,
+            "DiasInactividadReal": null,
+            "DuracionActual": null,
+            "CodigoTipoImpacto": null,
+            "CodigoGrupoPlaneamientoTGT": null,
+            "CodigoTipoRemedio": null,
+            "CodigoTipoOrdenMantenimiento": null,
+            "CodigoTipoCompra": "1",
+            "NivelMaquina": {
+                "Codigo": "10AKD05",
+                "Descripcion": "PERFORADORA DE DD UDR - 200DLS"
+            },
+            "ClasificacionNivel": {
+                "Codigo": "001",
+                "Descripcion": "CIRCULACION REVERSA"
+            },
+            "Ubicacion": {
+                "Codigo": "033",
+                "Descripcion": "LAS BAMBAS"
+            },
+            "CentroCosto": {
+                "Codigo": "100100",
+                "Descripcion": ""
+            },
+            "TipoMantenimiento": {
+                "Codigo": "001",
+                "Descripcion": "PREVENTIVO"
+            },
+            "ClaseOrden": {
+                "Codigo": "001",
+                "Descripcion": "ELECTRICO"
+            },
+            "Prioridad": {
+                "Codigo": "001",
+                "Descripcion": "MAQUINA PARADA"
+            },
+            "EquipoTrabajo": {
+                "Codigo": "001",
+                "Descripcion": "A"
+            },
+            "GrupoPlaneamiento": {
+                "Codigo": "001",
+                "Descripcion": "MANTENIMIENTO"
+            },
+            "NaturalezaFalla": {
+                "Codigo": "001",
+                "Descripcion": "MAL DISEÑO"
+            },
+            "CausaFalla": {
+                "Codigo": "001",
+                "Descripcion": "FATIGA DE MATERIAL"
+            },
+            "Almacen": {
+                "Codigo": "0001",
+                "Descripcion": "ALMACEN PRINCIPAL LIMA"
+            },
+            "Moneda": {
+                "Codigo": "DO",
+                "Descripcion": "USD"
+            },
+            "SolicitadoPor": {
+                "Codigo": "00002915",
+                "Descripcion": "CARRION GAMERO, JUAN CARLOS"
+            },
+            "AprobadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CompletadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CerradoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "FechaEmision": "2026-12-04",
+            "FechaRequerida": "2026-12-01",
+            "FechaFalla": null,
+            "FechaPlaneada": null,
+            "FechaInicioEstimada": "2026-12-05",
+            "FechaInicioReal": "2026-12-05",
+            "FechaCierre": null,
+            "HoraInicio": null,
+            "HoraFin": null,
+            "CostoEstimado": {
+                "ManoObra": 1,
+                "OtraManoObra": 1,
+                "Materiales": 1,
+                "Terceros": 1,
+                "Otros": 1,
+                "Varios": 1,
+                "Total": 1
+            },
+            "CostoReal": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "UsuarioModificacion": "usucliente1",
+            "FechaModificacion": "2026-12-01T13:35:25.163"
+        },
+        {
+            "Uuid": "4d835850-d910-4ed8-a8b3-336f9650ef51",
+            "IdCia": "01",
+            "Anio": "2026",
+            "Mes": "12",
+            "NumeroOrden": "2026120001",
+            "Descripcion": "Cambio de filtro de aire",
+            "Observacion": null,
+            "ComentarioCierre": null,
+            "Situacion": "1",
+            "Activo": true,
+            "OrdenPadre": null,
+            "EsOverhaul": false,
+            "PeriodoPresupuesto": null,
+            "MesDevengado": 0,
+            "Horometro": 0,
+            "TiempoEstimadoHoras": null,
+            "DiasParadaEstimada": null,
+            "DiasInactividadReal": null,
+            "DuracionActual": null,
+            "CodigoTipoImpacto": null,
+            "CodigoGrupoPlaneamientoTGT": null,
+            "CodigoTipoRemedio": null,
+            "CodigoTipoOrdenMantenimiento": null,
+            "CodigoTipoCompra": "1",
+            "NivelMaquina": {
+                "Codigo": "10AKD05",
+                "Descripcion": "PERFORADORA DE DD UDR - 200DLS"
+            },
+            "ClasificacionNivel": {
+                "Codigo": "001",
+                "Descripcion": "CIRCULACION REVERSA"
+            },
+            "Ubicacion": {
+                "Codigo": "033",
+                "Descripcion": "LAS BAMBAS"
+            },
+            "CentroCosto": {
+                "Codigo": "100100",
+                "Descripcion": ""
+            },
+            "TipoMantenimiento": {
+                "Codigo": "001",
+                "Descripcion": "PREVENTIVO"
+            },
+            "ClaseOrden": {
+                "Codigo": "001",
+                "Descripcion": "ELECTRICO"
+            },
+            "Prioridad": {
+                "Codigo": "001",
+                "Descripcion": "MAQUINA PARADA"
+            },
+            "EquipoTrabajo": {
+                "Codigo": "001",
+                "Descripcion": "A"
+            },
+            "GrupoPlaneamiento": {
+                "Codigo": "001",
+                "Descripcion": "MANTENIMIENTO"
+            },
+            "NaturalezaFalla": {
+                "Codigo": "001",
+                "Descripcion": "MAL DISEÑO"
+            },
+            "CausaFalla": {
+                "Codigo": "001",
+                "Descripcion": "FATIGA DE MATERIAL"
+            },
+            "Almacen": {
+                "Codigo": "0001",
+                "Descripcion": "ALMACEN PRINCIPAL LIMA"
+            },
+            "Moneda": {
+                "Codigo": "DO",
+                "Descripcion": "USD"
+            },
+            "SolicitadoPor": {
+                "Codigo": "JPEREZ",
+                "Descripcion": ""
+            },
+            "AprobadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CompletadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CerradoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "FechaEmision": "2026-12-04",
+            "FechaRequerida": "2026-12-01",
+            "FechaFalla": null,
+            "FechaPlaneada": null,
+            "FechaInicioEstimada": "2026-12-05",
+            "FechaInicioReal": "2026-12-05",
+            "FechaCierre": null,
+            "HoraInicio": null,
+            "HoraFin": null,
+            "CostoEstimado": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "CostoReal": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "UsuarioModificacion": "usucliente1",
+            "FechaModificacion": "2026-12-01T12:39:42.657"
+        },
+        {
+            "Uuid": "9ccfe54c-72b3-405a-9435-e17a9863abeb",
+            "IdCia": "01",
+            "Anio": "2026",
+            "Mes": "06",
+            "NumeroOrden": "2026060010",
+            "Descripcion": "MANTENIMIENTO CORRECTIVO DE DE CHUCK",
+            "Observacion": "REALIZAR EL CAMBIO DE SELLOS CABEZAL",
+            "ComentarioCierre": null,
+            "Situacion": "1",
+            "Activo": true,
+            "OrdenPadre": null,
+            "EsOverhaul": false,
+            "PeriodoPresupuesto": null,
+            "MesDevengado": 0,
+            "Horometro": 0,
+            "TiempoEstimadoHoras": null,
+            "DiasParadaEstimada": null,
+            "DiasInactividadReal": null,
+            "DuracionActual": null,
+            "CodigoTipoImpacto": null,
+            "CodigoGrupoPlaneamientoTGT": null,
+            "CodigoTipoRemedio": null,
+            "CodigoTipoOrdenMantenimiento": null,
+            "CodigoTipoCompra": "1",
+            "NivelMaquina": {
+                "Codigo": "10AKD17",
+                "Descripcion": "PERFORADORA DE DD SANDVIK DE710"
+            },
+            "ClasificacionNivel": {
+                "Codigo": "002",
+                "Descripcion": "PERFORACION DIAMANTINA"
+            },
+            "Ubicacion": {
+                "Codigo": "094",
+                "Descripcion": "KHALESSY"
+            },
+            "CentroCosto": {
+                "Codigo": "10MM6D1700",
+                "Descripcion": "AK-D17 MANTENIMIENTO"
+            },
+            "TipoMantenimiento": {
+                "Codigo": "002",
+                "Descripcion": "CORRECTIVO PROGRAMADO"
+            },
+            "ClaseOrden": {
+                "Codigo": "002",
+                "Descripcion": "MECANICO"
+            },
+            "Prioridad": {
+                "Codigo": "001",
+                "Descripcion": "MAQUINA PARADA"
+            },
+            "EquipoTrabajo": {
+                "Codigo": "003",
+                "Descripcion": "C"
+            },
+            "GrupoPlaneamiento": {
+                "Codigo": "001",
+                "Descripcion": "MANTENIMIENTO"
+            },
+            "NaturalezaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CausaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "Almacen": {
+                "Codigo": "3047",
+                "Descripcion": "KHALEESI DD"
+            },
+            "Moneda": {
+                "Codigo": "DO",
+                "Descripcion": "USD"
+            },
+            "SolicitadoPor": {
+                "Codigo": "00003441",
+                "Descripcion": "ESTELA DOMINGUEZ, JULIO CESAR"
+            },
+            "AprobadoPor": {
+                "Codigo": "00001121",
+                "Descripcion": "TORRES OJEDA, PERCY EFRAIN"
+            },
+            "CompletadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CerradoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "FechaEmision": "2026-05-17",
+            "FechaRequerida": null,
+            "FechaFalla": null,
+            "FechaPlaneada": null,
+            "FechaInicioEstimada": "2026-05-17",
+            "FechaInicioReal": "2026-05-17",
+            "FechaCierre": null,
+            "HoraInicio": null,
+            "HoraFin": null,
+            "CostoEstimado": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": 3542.12,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "CostoReal": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "UsuarioModificacion": "jestela",
+            "FechaModificacion": "2026-06-01T16:08:37"
+        },
+        {
+            "Uuid": "09945650-863e-49e8-ba1d-f96fd65af28c",
+            "IdCia": "01",
+            "Anio": "2026",
+            "Mes": "06",
+            "NumeroOrden": "2026060009",
+            "Descripcion": "MANTENIMIENTO DEL SISTEMA ELECTRICO",
+            "Observacion": "CAMBIO DE BATERIA",
+            "ComentarioCierre": null,
+            "Situacion": "1",
+            "Activo": true,
+            "OrdenPadre": null,
+            "EsOverhaul": false,
+            "PeriodoPresupuesto": null,
+            "MesDevengado": 0,
+            "Horometro": 0,
+            "TiempoEstimadoHoras": null,
+            "DiasParadaEstimada": null,
+            "DiasInactividadReal": null,
+            "DuracionActual": null,
+            "CodigoTipoImpacto": null,
+            "CodigoGrupoPlaneamientoTGT": null,
+            "CodigoTipoRemedio": null,
+            "CodigoTipoOrdenMantenimiento": null,
+            "CodigoTipoCompra": "1",
+            "NivelMaquina": {
+                "Codigo": "10AKM03",
+                "Descripcion": "VEHICULO DE APOYO ORUGAS Morooka-1500"
+            },
+            "ClasificacionNivel": {
+                "Codigo": "004",
+                "Descripcion": "VEHICULO DE APOYO DE PERFORACION DIAMANTINA"
+            },
+            "Ubicacion": {
+                "Codigo": "094",
+                "Descripcion": "KHALESSY"
+            },
+            "CentroCosto": {
+                "Codigo": "10MM6AKM03",
+                "Descripcion": "AK-M03 MANTENIMIENTO MOROOKA"
+            },
+            "TipoMantenimiento": {
+                "Codigo": "002",
+                "Descripcion": "CORRECTIVO PROGRAMADO"
+            },
+            "ClaseOrden": {
+                "Codigo": "001",
+                "Descripcion": "ELECTRICO"
+            },
+            "Prioridad": {
+                "Codigo": "001",
+                "Descripcion": "MAQUINA PARADA"
+            },
+            "EquipoTrabajo": {
+                "Codigo": "003",
+                "Descripcion": "C"
+            },
+            "GrupoPlaneamiento": {
+                "Codigo": "001",
+                "Descripcion": "MANTENIMIENTO"
+            },
+            "NaturalezaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CausaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "Almacen": {
+                "Codigo": "3047",
+                "Descripcion": "KHALEESI DD"
+            },
+            "Moneda": {
+                "Codigo": "DO",
+                "Descripcion": "USD"
+            },
+            "SolicitadoPor": {
+                "Codigo": "00003441",
+                "Descripcion": "ESTELA DOMINGUEZ, JULIO CESAR"
+            },
+            "AprobadoPor": {
+                "Codigo": "00001121",
+                "Descripcion": "TORRES OJEDA, PERCY EFRAIN"
+            },
+            "CompletadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CerradoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "FechaEmision": "2026-05-10",
+            "FechaRequerida": null,
+            "FechaFalla": null,
+            "FechaPlaneada": null,
+            "FechaInicioEstimada": "2026-05-10",
+            "FechaInicioReal": "2026-05-10",
+            "FechaCierre": null,
+            "HoraInicio": null,
+            "HoraFin": null,
+            "CostoEstimado": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": 1473.34,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "CostoReal": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "UsuarioModificacion": "jestela",
+            "FechaModificacion": "2026-06-01T16:04:28"
+        },
+        {
+            "Uuid": "78af905a-2d56-4b3f-af52-4754cfde706b",
+            "IdCia": "01",
+            "Anio": "2026",
+            "Mes": "06",
+            "NumeroOrden": "2026060008",
+            "Descripcion": "MANTENIMIENTO CORRECTIVO DE SISTEMA HIDRAULICO",
+            "Observacion": "CAMBIO DE MOTOR HIDRAULICO, SELLO DE CABEZAL,",
+            "ComentarioCierre": null,
+            "Situacion": "1",
+            "Activo": true,
+            "OrdenPadre": null,
+            "EsOverhaul": false,
+            "PeriodoPresupuesto": null,
+            "MesDevengado": 0,
+            "Horometro": 0,
+            "TiempoEstimadoHoras": null,
+            "DiasParadaEstimada": null,
+            "DiasInactividadReal": null,
+            "DuracionActual": null,
+            "CodigoTipoImpacto": null,
+            "CodigoGrupoPlaneamientoTGT": null,
+            "CodigoTipoRemedio": null,
+            "CodigoTipoOrdenMantenimiento": null,
+            "CodigoTipoCompra": "1",
+            "NivelMaquina": {
+                "Codigo": "10AKD17",
+                "Descripcion": "PERFORADORA DE DD SANDVIK DE710"
+            },
+            "ClasificacionNivel": {
+                "Codigo": "002",
+                "Descripcion": "PERFORACION DIAMANTINA"
+            },
+            "Ubicacion": {
+                "Codigo": "094",
+                "Descripcion": "KHALESSY"
+            },
+            "CentroCosto": {
+                "Codigo": "10MM6D1700",
+                "Descripcion": "AK-D17 MANTENIMIENTO"
+            },
+            "TipoMantenimiento": {
+                "Codigo": "002",
+                "Descripcion": "CORRECTIVO PROGRAMADO"
+            },
+            "ClaseOrden": {
+                "Codigo": "003",
+                "Descripcion": "HIDRAULICO"
+            },
+            "Prioridad": {
+                "Codigo": "004",
+                "Descripcion": "PROXIMA PARADA"
+            },
+            "EquipoTrabajo": {
+                "Codigo": "003",
+                "Descripcion": "C"
+            },
+            "GrupoPlaneamiento": {
+                "Codigo": "001",
+                "Descripcion": "MANTENIMIENTO"
+            },
+            "NaturalezaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CausaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "Almacen": {
+                "Codigo": "3047",
+                "Descripcion": "KHALEESI DD"
+            },
+            "Moneda": {
+                "Codigo": "DO",
+                "Descripcion": "USD"
+            },
+            "SolicitadoPor": {
+                "Codigo": "00003441",
+                "Descripcion": "ESTELA DOMINGUEZ, JULIO CESAR"
+            },
+            "AprobadoPor": {
+                "Codigo": "00001121",
+                "Descripcion": "TORRES OJEDA, PERCY EFRAIN"
+            },
+            "CompletadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CerradoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "FechaEmision": "2026-05-05",
+            "FechaRequerida": null,
+            "FechaFalla": null,
+            "FechaPlaneada": null,
+            "FechaInicioEstimada": "2026-05-05",
+            "FechaInicioReal": "2026-05-05",
+            "FechaCierre": null,
+            "HoraInicio": null,
+            "HoraFin": null,
+            "CostoEstimado": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": 3529.35,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "CostoReal": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "UsuarioModificacion": "jestela",
+            "FechaModificacion": "2026-06-01T15:13:52"
+        },
+        {
+            "Uuid": "65483c56-34bd-4b21-bb56-c833f9561a53",
+            "IdCia": "01",
+            "Anio": "2026",
+            "Mes": "06",
+            "NumeroOrden": "2026060007",
+            "Descripcion": "CAMBIO DE SELLO DE CABEZAL",
+            "Observacion": "REALIZAR EL CAMBIO DE SELLO DEL CABEZAL",
+            "ComentarioCierre": null,
+            "Situacion": "1",
+            "Activo": true,
+            "OrdenPadre": null,
+            "EsOverhaul": false,
+            "PeriodoPresupuesto": null,
+            "MesDevengado": 0,
+            "Horometro": 0,
+            "TiempoEstimadoHoras": null,
+            "DiasParadaEstimada": null,
+            "DiasInactividadReal": null,
+            "DuracionActual": null,
+            "CodigoTipoImpacto": null,
+            "CodigoGrupoPlaneamientoTGT": null,
+            "CodigoTipoRemedio": null,
+            "CodigoTipoOrdenMantenimiento": null,
+            "CodigoTipoCompra": "1",
+            "NivelMaquina": {
+                "Codigo": "10AKD32",
+                "Descripcion": "PERFORADORA DE DD SANDVIK DE710 N/S DE710-450-12"
+            },
+            "ClasificacionNivel": {
+                "Codigo": "002",
+                "Descripcion": "PERFORACION DIAMANTINA"
+            },
+            "Ubicacion": {
+                "Codigo": "094",
+                "Descripcion": "KHALESSY"
+            },
+            "CentroCosto": {
+                "Codigo": "10MM6D3200",
+                "Descripcion": "AK-D32 MANTENIMIENTO"
+            },
+            "TipoMantenimiento": {
+                "Codigo": "002",
+                "Descripcion": "CORRECTIVO PROGRAMADO"
+            },
+            "ClaseOrden": {
+                "Codigo": "002",
+                "Descripcion": "MECANICO"
+            },
+            "Prioridad": {
+                "Codigo": "001",
+                "Descripcion": "MAQUINA PARADA"
+            },
+            "EquipoTrabajo": {
+                "Codigo": "003",
+                "Descripcion": "C"
+            },
+            "GrupoPlaneamiento": {
+                "Codigo": "001",
+                "Descripcion": "MANTENIMIENTO"
+            },
+            "NaturalezaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CausaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "Almacen": {
+                "Codigo": "3047",
+                "Descripcion": "KHALEESI DD"
+            },
+            "Moneda": {
+                "Codigo": "DO",
+                "Descripcion": "USD"
+            },
+            "SolicitadoPor": {
+                "Codigo": "00003562",
+                "Descripcion": "CRISPIN TAIPE, LEONCIO JULIAN"
+            },
+            "AprobadoPor": {
+                "Codigo": "00001121",
+                "Descripcion": "TORRES OJEDA, PERCY EFRAIN"
+            },
+            "CompletadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CerradoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "FechaEmision": "2026-05-11",
+            "FechaRequerida": null,
+            "FechaFalla": null,
+            "FechaPlaneada": null,
+            "FechaInicioEstimada": "2026-05-11",
+            "FechaInicioReal": "2026-05-11",
+            "FechaCierre": null,
+            "HoraInicio": null,
+            "HoraFin": null,
+            "CostoEstimado": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": 1733.4,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "CostoReal": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "UsuarioModificacion": "jestela",
+            "FechaModificacion": "2026-06-01T15:02:56"
+        },
+        {
+            "Uuid": "206c471f-f307-42ef-a5c7-e8c77b3faac0",
+            "IdCia": "01",
+            "Anio": "2026",
+            "Mes": "06",
+            "NumeroOrden": "2026060006",
+            "Descripcion": "MANTENIMIENTO CORRECTIVO COT:1204\r\nATLAS HIDRAULICS",
+            "Observacion": "CAMBIO DE ABRAZADERA",
+            "ComentarioCierre": null,
+            "Situacion": "1",
+            "Activo": true,
+            "OrdenPadre": null,
+            "EsOverhaul": false,
+            "PeriodoPresupuesto": "202606",
+            "MesDevengado": 0,
+            "Horometro": 0,
+            "TiempoEstimadoHoras": null,
+            "DiasParadaEstimada": null,
+            "DiasInactividadReal": null,
+            "DuracionActual": null,
+            "CodigoTipoImpacto": null,
+            "CodigoGrupoPlaneamientoTGT": null,
+            "CodigoTipoRemedio": null,
+            "CodigoTipoOrdenMantenimiento": null,
+            "CodigoTipoCompra": "4",
+            "NivelMaquina": {
+                "Codigo": "10AKW02",
+                "Descripcion": "PERFORADORA DE WW Foremost Dual Rotary DR12/26P-80/24HD-900"
+            },
+            "ClasificacionNivel": {
+                "Codigo": "001",
+                "Descripcion": "CIRCULACION REVERSA"
+            },
+            "Ubicacion": {
+                "Codigo": "014",
+                "Descripcion": "SAN MARCOS - ANTAMINA"
+            },
+            "CentroCosto": {
+                "Codigo": "10MM6W0200",
+                "Descripcion": "AK-W02 MANTENIMIENTO"
+            },
+            "TipoMantenimiento": {
+                "Codigo": "002",
+                "Descripcion": "CORRECTIVO PROGRAMADO"
+            },
+            "ClaseOrden": {
+                "Codigo": "003",
+                "Descripcion": "HIDRAULICO"
+            },
+            "Prioridad": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "EquipoTrabajo": {
+                "Codigo": "001",
+                "Descripcion": "A"
+            },
+            "GrupoPlaneamiento": {
+                "Codigo": "001",
+                "Descripcion": "MANTENIMIENTO"
+            },
+            "NaturalezaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CausaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "Almacen": {
+                "Codigo": "1015",
+                "Descripcion": "Antamina WW"
+            },
+            "Moneda": {
+                "Codigo": "DO",
+                "Descripcion": "USD"
+            },
+            "SolicitadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "AprobadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CompletadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CerradoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "FechaEmision": "2026-06-01",
+            "FechaRequerida": null,
+            "FechaFalla": null,
+            "FechaPlaneada": null,
+            "FechaInicioEstimada": "2026-06-02",
+            "FechaInicioReal": "2026-06-02",
+            "FechaCierre": null,
+            "HoraInicio": null,
+            "HoraFin": null,
+            "CostoEstimado": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": 74,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "CostoReal": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "UsuarioModificacion": "jalarcon",
+            "FechaModificacion": "2026-06-01T14:54:36"
+        },
+        {
+            "Uuid": "a5705bd3-79c8-489a-9737-1f923df5c150",
+            "IdCia": "01",
+            "Anio": "2026",
+            "Mes": "06",
+            "NumeroOrden": "2026060005",
+            "Descripcion": "MANTENIMIENTO 2000 h AKD40",
+            "Observacion": "MANTENIMIENTO 2000 h AKD40",
+            "ComentarioCierre": null,
+            "Situacion": "1",
+            "Activo": true,
+            "OrdenPadre": null,
+            "EsOverhaul": false,
+            "PeriodoPresupuesto": null,
+            "MesDevengado": 0,
+            "Horometro": 0,
+            "TiempoEstimadoHoras": null,
+            "DiasParadaEstimada": null,
+            "DiasInactividadReal": null,
+            "DuracionActual": null,
+            "CodigoTipoImpacto": null,
+            "CodigoGrupoPlaneamientoTGT": null,
+            "CodigoTipoRemedio": null,
+            "CodigoTipoOrdenMantenimiento": null,
+            "CodigoTipoCompra": "1",
+            "NivelMaquina": {
+                "Codigo": "10AKD40",
+                "Descripcion": "PERFORADORA EMH 720-HD"
+            },
+            "ClasificacionNivel": {
+                "Codigo": "002",
+                "Descripcion": "PERFORACION DIAMANTINA"
+            },
+            "Ubicacion": {
+                "Codigo": "091",
+                "Descripcion": "ELIDA"
+            },
+            "CentroCosto": {
+                "Codigo": "10MM6D4000",
+                "Descripcion": "AK-D40 MANTENIMIENTO"
+            },
+            "TipoMantenimiento": {
+                "Codigo": "002",
+                "Descripcion": "CORRECTIVO PROGRAMADO"
+            },
+            "ClaseOrden": {
+                "Codigo": "002",
+                "Descripcion": "MECANICO"
+            },
+            "Prioridad": {
+                "Codigo": "001",
+                "Descripcion": "MAQUINA PARADA"
+            },
+            "EquipoTrabajo": {
+                "Codigo": "001",
+                "Descripcion": "A"
+            },
+            "GrupoPlaneamiento": {
+                "Codigo": "001",
+                "Descripcion": "MANTENIMIENTO"
+            },
+            "NaturalezaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CausaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "Almacen": {
+                "Codigo": "0001",
+                "Descripcion": "ALMACEN PRINCIPAL LIMA"
+            },
+            "Moneda": {
+                "Codigo": "SO",
+                "Descripcion": "PEN"
+            },
+            "SolicitadoPor": {
+                "Codigo": "00003856",
+                "Descripcion": "BRUNO VILLENA, RONNY ANDERSON"
+            },
+            "AprobadoPor": {
+                "Codigo": "00001121",
+                "Descripcion": "TORRES OJEDA, PERCY EFRAIN"
+            },
+            "CompletadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CerradoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "FechaEmision": "2026-06-01",
+            "FechaRequerida": null,
+            "FechaFalla": null,
+            "FechaPlaneada": null,
+            "FechaInicioEstimada": "2026-06-01",
+            "FechaInicioReal": null,
+            "FechaCierre": null,
+            "HoraInicio": null,
+            "HoraFin": null,
+            "CostoEstimado": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": 1025.99,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "CostoReal": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "UsuarioModificacion": "rbruno",
+            "FechaModificacion": "2026-06-01T14:46:21"
+        },
+        {
+            "Uuid": "96c31fb6-ec67-4a96-9f00-ce17fd212052",
+            "IdCia": "01",
+            "Anio": "2026",
+            "Mes": "06",
+            "NumeroOrden": "2026060004",
+            "Descripcion": "CAMBIO DE ADAPTADORES POR FUGAS",
+            "Observacion": "REALIZAR EL CAMBIO DE ADAPTADORES POR FUGAS",
+            "ComentarioCierre": null,
+            "Situacion": "1",
+            "Activo": true,
+            "OrdenPadre": null,
+            "EsOverhaul": false,
+            "PeriodoPresupuesto": null,
+            "MesDevengado": 0,
+            "Horometro": 0,
+            "TiempoEstimadoHoras": null,
+            "DiasParadaEstimada": null,
+            "DiasInactividadReal": null,
+            "DuracionActual": null,
+            "CodigoTipoImpacto": null,
+            "CodigoGrupoPlaneamientoTGT": null,
+            "CodigoTipoRemedio": null,
+            "CodigoTipoOrdenMantenimiento": null,
+            "CodigoTipoCompra": "4",
+            "NivelMaquina": {
+                "Codigo": "10AKD36",
+                "Descripcion": "PERFORADORA DE DD DURALITE T800N N/S DL202003"
+            },
+            "ClasificacionNivel": {
+                "Codigo": "002",
+                "Descripcion": "PERFORACION DIAMANTINA"
+            },
+            "Ubicacion": {
+                "Codigo": "092",
+                "Descripcion": "ANTILLA"
+            },
+            "CentroCosto": {
+                "Codigo": "10MM6D3600",
+                "Descripcion": "AK-D36 MANTENIMIENTO"
+            },
+            "TipoMantenimiento": {
+                "Codigo": "002",
+                "Descripcion": "CORRECTIVO PROGRAMADO"
+            },
+            "ClaseOrden": {
+                "Codigo": "003",
+                "Descripcion": "HIDRAULICO"
+            },
+            "Prioridad": {
+                "Codigo": "001",
+                "Descripcion": "MAQUINA PARADA"
+            },
+            "EquipoTrabajo": {
+                "Codigo": "003",
+                "Descripcion": "C"
+            },
+            "GrupoPlaneamiento": {
+                "Codigo": "001",
+                "Descripcion": "MANTENIMIENTO"
+            },
+            "NaturalezaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CausaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "Almacen": {
+                "Codigo": "1018",
+                "Descripcion": "ANTAMINA DD - PDN"
+            },
+            "Moneda": {
+                "Codigo": "DO",
+                "Descripcion": "USD"
+            },
+            "SolicitadoPor": {
+                "Codigo": "00003441",
+                "Descripcion": "ESTELA DOMINGUEZ, JULIO CESAR"
+            },
+            "AprobadoPor": {
+                "Codigo": "00001121",
+                "Descripcion": "TORRES OJEDA, PERCY EFRAIN"
+            },
+            "CompletadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CerradoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "FechaEmision": "2026-06-01",
+            "FechaRequerida": null,
+            "FechaFalla": null,
+            "FechaPlaneada": null,
+            "FechaInicioEstimada": "2026-06-01",
+            "FechaInicioReal": "2026-06-01",
+            "FechaCierre": null,
+            "HoraInicio": null,
+            "HoraFin": null,
+            "CostoEstimado": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": 84.5,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "CostoReal": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "UsuarioModificacion": "jestela",
+            "FechaModificacion": "2026-06-01T12:08:12"
+        },
+        {
+            "Uuid": "c922d04a-6c60-4eeb-9f0c-73f8d7f5d07f",
+            "IdCia": "01",
+            "Anio": "2026",
+            "Mes": "06",
+            "NumeroOrden": "2026060003",
+            "Descripcion": "MANTENIMIENTO CORRECTIVO",
+            "Observacion": "Se purga tanque de compresor.\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\r\nSe purga filtro coalesens.\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\r\nSe cambia O.ring a motor HYD del Ventilador del enfriador.\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\r\nSe agrego 2 baldes de aceite de compresor.\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\r\nSe agrego 1 baldes de aceite HYD.",
+            "ComentarioCierre": null,
+            "Situacion": "1",
+            "Activo": true,
+            "OrdenPadre": null,
+            "EsOverhaul": false,
+            "PeriodoPresupuesto": "202605",
+            "MesDevengado": 0,
+            "Horometro": 1019,
+            "TiempoEstimadoHoras": null,
+            "DiasParadaEstimada": null,
+            "DiasInactividadReal": null,
+            "DuracionActual": null,
+            "CodigoTipoImpacto": null,
+            "CodigoGrupoPlaneamientoTGT": null,
+            "CodigoTipoRemedio": null,
+            "CodigoTipoOrdenMantenimiento": null,
+            "CodigoTipoCompra": "1",
+            "NivelMaquina": {
+                "Codigo": "10AKS10",
+                "Descripcion": "PERFORADORA RC NEUMATICA 660 HD TRUCK MOUNT S/N J22-3463"
+            },
+            "ClasificacionNivel": {
+                "Codigo": "001",
+                "Descripcion": "CIRCULACION REVERSA"
+            },
+            "Ubicacion": {
+                "Codigo": "095",
+                "Descripcion": "CANGALLO"
+            },
+            "CentroCosto": {
+                "Codigo": "10MM6S1000",
+                "Descripcion": "AK-S10 MANTENIMIENTO"
+            },
+            "TipoMantenimiento": {
+                "Codigo": "008",
+                "Descripcion": "CORRECTIVO NO PROGRAMADO"
+            },
+            "ClaseOrden": {
+                "Codigo": "003",
+                "Descripcion": "HIDRAULICO"
+            },
+            "Prioridad": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "EquipoTrabajo": {
+                "Codigo": "001",
+                "Descripcion": "A"
+            },
+            "GrupoPlaneamiento": {
+                "Codigo": "001",
+                "Descripcion": "MANTENIMIENTO"
+            },
+            "NaturalezaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CausaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "Almacen": {
+                "Codigo": "3032",
+                "Descripcion": "QUESTDOR RC"
+            },
+            "Moneda": {
+                "Codigo": "DO",
+                "Descripcion": "USD"
+            },
+            "SolicitadoPor": {
+                "Codigo": "00000833",
+                "Descripcion": "GUTIERREZ RIOS, DELFIN MANUEL"
+            },
+            "AprobadoPor": {
+                "Codigo": "00001121",
+                "Descripcion": "TORRES OJEDA, PERCY EFRAIN"
+            },
+            "CompletadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CerradoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "FechaEmision": "2026-06-01",
+            "FechaRequerida": null,
+            "FechaFalla": null,
+            "FechaPlaneada": null,
+            "FechaInicioEstimada": "2026-05-26",
+            "FechaInicioReal": "2026-05-26",
+            "FechaCierre": null,
+            "HoraInicio": null,
+            "HoraFin": null,
+            "CostoEstimado": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": 628,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "CostoReal": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "UsuarioModificacion": "jalarcon",
+            "FechaModificacion": "2026-06-01T11:19:34"
+        },
+        {
+            "Uuid": "3d2c2f80-9327-47cf-86db-46ce79de7578",
+            "IdCia": "01",
+            "Anio": "2026",
+            "Mes": "06",
+            "NumeroOrden": "2026060002",
+            "Descripcion": "MANTENIMIENTO PREVENTIVO 1000H",
+            "Observacion": "ENGRASE DEL EQUIPO, CAMBIO DE ACEITE Y FILTROS",
+            "ComentarioCierre": null,
+            "Situacion": "1",
+            "Activo": true,
+            "OrdenPadre": null,
+            "EsOverhaul": false,
+            "PeriodoPresupuesto": "202605",
+            "MesDevengado": 0,
+            "Horometro": 1019,
+            "TiempoEstimadoHoras": null,
+            "DiasParadaEstimada": null,
+            "DiasInactividadReal": null,
+            "DuracionActual": null,
+            "CodigoTipoImpacto": null,
+            "CodigoGrupoPlaneamientoTGT": null,
+            "CodigoTipoRemedio": null,
+            "CodigoTipoOrdenMantenimiento": null,
+            "CodigoTipoCompra": "1",
+            "NivelMaquina": {
+                "Codigo": "10AKS10",
+                "Descripcion": "PERFORADORA RC NEUMATICA 660 HD TRUCK MOUNT S/N J22-3463"
+            },
+            "ClasificacionNivel": {
+                "Codigo": "001",
+                "Descripcion": "CIRCULACION REVERSA"
+            },
+            "Ubicacion": {
+                "Codigo": "095",
+                "Descripcion": "CANGALLO"
+            },
+            "CentroCosto": {
+                "Codigo": "10MM6S1000",
+                "Descripcion": "AK-S10 MANTENIMIENTO"
+            },
+            "TipoMantenimiento": {
+                "Codigo": "001",
+                "Descripcion": "PREVENTIVO"
+            },
+            "ClaseOrden": {
+                "Codigo": "010",
+                "Descripcion": "MANTENIMIENTO PREVENTIVO"
+            },
+            "Prioridad": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "EquipoTrabajo": {
+                "Codigo": "001",
+                "Descripcion": "A"
+            },
+            "GrupoPlaneamiento": {
+                "Codigo": "001",
+                "Descripcion": "MANTENIMIENTO"
+            },
+            "NaturalezaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CausaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "Almacen": {
+                "Codigo": "3032",
+                "Descripcion": "QUESTDOR RC"
+            },
+            "Moneda": {
+                "Codigo": "DO",
+                "Descripcion": "USD"
+            },
+            "SolicitadoPor": {
+                "Codigo": "00000833",
+                "Descripcion": "GUTIERREZ RIOS, DELFIN MANUEL"
+            },
+            "AprobadoPor": {
+                "Codigo": "00001121",
+                "Descripcion": "TORRES OJEDA, PERCY EFRAIN"
+            },
+            "CompletadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CerradoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "FechaEmision": "2026-06-01",
+            "FechaRequerida": null,
+            "FechaFalla": null,
+            "FechaPlaneada": null,
+            "FechaInicioEstimada": "2026-05-25",
+            "FechaInicioReal": "2026-05-25",
+            "FechaCierre": null,
+            "HoraInicio": null,
+            "HoraFin": null,
+            "CostoEstimado": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": 549.61,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "CostoReal": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "UsuarioModificacion": "jalarcon",
+            "FechaModificacion": "2026-06-01T11:11:14"
+        },
+        {
+            "Uuid": "819b15d3-9a10-4d57-b626-763338a243fa",
+            "IdCia": "01",
+            "Anio": "2026",
+            "Mes": "06",
+            "NumeroOrden": "2026060001",
+            "Descripcion": "MANTENIMIENTO DE TRANSPORTADOR MOROOKA AKM07",
+            "Observacion": "MANTENIMIENTO DE TRANSPORTADOR MOROOKA AKM07",
+            "ComentarioCierre": null,
+            "Situacion": "1",
+            "Activo": true,
+            "OrdenPadre": null,
+            "EsOverhaul": false,
+            "PeriodoPresupuesto": null,
+            "MesDevengado": 0,
+            "Horometro": 0,
+            "TiempoEstimadoHoras": null,
+            "DiasParadaEstimada": null,
+            "DiasInactividadReal": null,
+            "DuracionActual": null,
+            "CodigoTipoImpacto": null,
+            "CodigoGrupoPlaneamientoTGT": null,
+            "CodigoTipoRemedio": null,
+            "CodigoTipoOrdenMantenimiento": null,
+            "CodigoTipoCompra": "1",
+            "NivelMaquina": {
+                "Codigo": "10AKM07",
+                "Descripcion": "VEHICULO DE APOYO ORUGAS Morooka-800"
+            },
+            "ClasificacionNivel": {
+                "Codigo": "004",
+                "Descripcion": "VEHICULO DE APOYO DE PERFORACION DIAMANTINA"
+            },
+            "Ubicacion": {
+                "Codigo": "091",
+                "Descripcion": "ELIDA"
+            },
+            "CentroCosto": {
+                "Codigo": "10MM6AKM07",
+                "Descripcion": "AK-M07 MANTENIMIENTO MOROOKA"
+            },
+            "TipoMantenimiento": {
+                "Codigo": "002",
+                "Descripcion": "CORRECTIVO PROGRAMADO"
+            },
+            "ClaseOrden": {
+                "Codigo": "002",
+                "Descripcion": "MECANICO"
+            },
+            "Prioridad": {
+                "Codigo": "001",
+                "Descripcion": "MAQUINA PARADA"
+            },
+            "EquipoTrabajo": {
+                "Codigo": "001",
+                "Descripcion": "A"
+            },
+            "GrupoPlaneamiento": {
+                "Codigo": "001",
+                "Descripcion": "MANTENIMIENTO"
+            },
+            "NaturalezaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CausaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "Almacen": {
+                "Codigo": "0001",
+                "Descripcion": "ALMACEN PRINCIPAL LIMA"
+            },
+            "Moneda": {
+                "Codigo": "SO",
+                "Descripcion": "PEN"
+            },
+            "SolicitadoPor": {
+                "Codigo": "00003856",
+                "Descripcion": "BRUNO VILLENA, RONNY ANDERSON"
+            },
+            "AprobadoPor": {
+                "Codigo": "00001121",
+                "Descripcion": "TORRES OJEDA, PERCY EFRAIN"
+            },
+            "CompletadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CerradoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "FechaEmision": "2026-06-01",
+            "FechaRequerida": null,
+            "FechaFalla": null,
+            "FechaPlaneada": null,
+            "FechaInicioEstimada": "2026-06-01",
+            "FechaInicioReal": null,
+            "FechaCierre": null,
+            "HoraInicio": null,
+            "HoraFin": null,
+            "CostoEstimado": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "CostoReal": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "UsuarioModificacion": "rbruno",
+            "FechaModificacion": "2026-06-01T10:31:53"
+        },
+        {
+            "Uuid": "f0783296-d7a1-4ad0-8216-87e582511739",
+            "IdCia": "01",
+            "Anio": "2026",
+            "Mes": "05",
+            "NumeroOrden": "2026050172",
+            "Descripcion": "MANTENIMIENTO PREVENTIVO 1000H",
+            "Observacion": "ENGRASE DE EQUIPO, CAMBIO DE FILTROS Y ACEITE",
+            "ComentarioCierre": "PREVENTIVO                              \u0003\u0000\u0000\u0003å*\u0016\u0000Ð¶X\b(õX\b\u0000\u0000\u0000\u0000èJ",
+            "Situacion": "1",
+            "Activo": true,
+            "OrdenPadre": null,
+            "EsOverhaul": false,
+            "PeriodoPresupuesto": "202605",
+            "MesDevengado": 0,
+            "Horometro": 1019,
+            "TiempoEstimadoHoras": null,
+            "DiasParadaEstimada": null,
+            "DiasInactividadReal": null,
+            "DuracionActual": null,
+            "CodigoTipoImpacto": null,
+            "CodigoGrupoPlaneamientoTGT": null,
+            "CodigoTipoRemedio": null,
+            "CodigoTipoOrdenMantenimiento": null,
+            "CodigoTipoCompra": "1",
+            "NivelMaquina": {
+                "Codigo": "10AKS10",
+                "Descripcion": "PERFORADORA RC NEUMATICA 660 HD TRUCK MOUNT S/N J22-3463"
+            },
+            "ClasificacionNivel": {
+                "Codigo": "001",
+                "Descripcion": "CIRCULACION REVERSA"
+            },
+            "Ubicacion": {
+                "Codigo": "095",
+                "Descripcion": "CANGALLO"
+            },
+            "CentroCosto": {
+                "Codigo": "10MM6S1000",
+                "Descripcion": "AK-S10 MANTENIMIENTO"
+            },
+            "TipoMantenimiento": {
+                "Codigo": "001",
+                "Descripcion": "PREVENTIVO"
+            },
+            "ClaseOrden": {
+                "Codigo": "010",
+                "Descripcion": "MANTENIMIENTO PREVENTIVO"
+            },
+            "Prioridad": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "EquipoTrabajo": {
+                "Codigo": "001",
+                "Descripcion": "A"
+            },
+            "GrupoPlaneamiento": {
+                "Codigo": "001",
+                "Descripcion": "MANTENIMIENTO"
+            },
+            "NaturalezaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CausaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "Almacen": {
+                "Codigo": "3032",
+                "Descripcion": "QUESTDOR RC"
+            },
+            "Moneda": {
+                "Codigo": "DO",
+                "Descripcion": "USD"
+            },
+            "SolicitadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "AprobadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CompletadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CerradoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "FechaEmision": "2026-06-01",
+            "FechaRequerida": null,
+            "FechaFalla": null,
+            "FechaPlaneada": null,
+            "FechaInicioEstimada": "2026-05-25",
+            "FechaInicioReal": "2026-05-25",
+            "FechaCierre": null,
+            "HoraInicio": null,
+            "HoraFin": null,
+            "CostoEstimado": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": 549.61,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "CostoReal": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "UsuarioModificacion": "jalarcon",
+            "FechaModificacion": "2026-06-01T15:14:46"
+        },
+        {
+            "Uuid": "ba2439ce-18f7-44f8-9aef-0be308c52fd3",
+            "IdCia": "01",
+            "Anio": "2026",
+            "Mes": "05",
+            "NumeroOrden": "2026050171",
+            "Descripcion": "MANTENIMIENTO CORRECTIVO",
+            "Observacion": "Se purga tanque de compresor.\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\r\nSe purga filtro coalesens.\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\r\nSe cambia O.ring a motor HYD del Ventilador del enfriador.\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\r\nSe agrego 2 baldes de aceite de compresor.\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\r\nSe agrego 1 baldes de aceite HYD.",
+            "ComentarioCierre": "tro coalesens.\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\r\nSe cambia O.ring a motor",
+            "Situacion": "1",
+            "Activo": true,
+            "OrdenPadre": null,
+            "EsOverhaul": false,
+            "PeriodoPresupuesto": "202605",
+            "MesDevengado": 0,
+            "Horometro": 1019,
+            "TiempoEstimadoHoras": null,
+            "DiasParadaEstimada": null,
+            "DiasInactividadReal": null,
+            "DuracionActual": null,
+            "CodigoTipoImpacto": null,
+            "CodigoGrupoPlaneamientoTGT": null,
+            "CodigoTipoRemedio": null,
+            "CodigoTipoOrdenMantenimiento": null,
+            "CodigoTipoCompra": "1",
+            "NivelMaquina": {
+                "Codigo": "10AKS10",
+                "Descripcion": "PERFORADORA RC NEUMATICA 660 HD TRUCK MOUNT S/N J22-3463"
+            },
+            "ClasificacionNivel": {
+                "Codigo": "001",
+                "Descripcion": "CIRCULACION REVERSA"
+            },
+            "Ubicacion": {
+                "Codigo": "095",
+                "Descripcion": "CANGALLO"
+            },
+            "CentroCosto": {
+                "Codigo": "10MM6S1000",
+                "Descripcion": "AK-S10 MANTENIMIENTO"
+            },
+            "TipoMantenimiento": {
+                "Codigo": "008",
+                "Descripcion": "CORRECTIVO NO PROGRAMADO"
+            },
+            "ClaseOrden": {
+                "Codigo": "003",
+                "Descripcion": "HIDRAULICO"
+            },
+            "Prioridad": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "EquipoTrabajo": {
+                "Codigo": "003",
+                "Descripcion": "C"
+            },
+            "GrupoPlaneamiento": {
+                "Codigo": "001",
+                "Descripcion": "MANTENIMIENTO"
+            },
+            "NaturalezaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CausaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "Almacen": {
+                "Codigo": "3032",
+                "Descripcion": "QUESTDOR RC"
+            },
+            "Moneda": {
+                "Codigo": "DO",
+                "Descripcion": "USD"
+            },
+            "SolicitadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "AprobadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CompletadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CerradoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "FechaEmision": "2026-06-01",
+            "FechaRequerida": null,
+            "FechaFalla": null,
+            "FechaPlaneada": null,
+            "FechaInicioEstimada": "2026-05-26",
+            "FechaInicioReal": "2026-05-26",
+            "FechaCierre": null,
+            "HoraInicio": null,
+            "HoraFin": null,
+            "CostoEstimado": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": 628,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "CostoReal": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "UsuarioModificacion": "jalarcon",
+            "FechaModificacion": "2026-06-01T15:05:13"
+        },
+        {
+            "Uuid": "12b41892-9635-43e0-9471-30483838c0dc",
+            "IdCia": "01",
+            "Anio": "2026",
+            "Mes": "05",
+            "NumeroOrden": "2026050170",
+            "Descripcion": "MANTENIMIENTO CORRECTIVO RELLENADO DE ACEITE HIDRAULICO",
+            "Observacion": "RELLENAR EL ACEITE HIDRAULICO",
+            "ComentarioCierre": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000",
+            "Situacion": "1",
+            "Activo": true,
+            "OrdenPadre": null,
+            "EsOverhaul": false,
+            "PeriodoPresupuesto": null,
+            "MesDevengado": 0,
+            "Horometro": 3622,
+            "TiempoEstimadoHoras": null,
+            "DiasParadaEstimada": null,
+            "DiasInactividadReal": null,
+            "DuracionActual": null,
+            "CodigoTipoImpacto": null,
+            "CodigoGrupoPlaneamientoTGT": null,
+            "CodigoTipoRemedio": null,
+            "CodigoTipoOrdenMantenimiento": null,
+            "CodigoTipoCompra": "1",
+            "NivelMaquina": {
+                "Codigo": "10AKD02",
+                "Descripcion": "PERFORADORA DE DD UDR - 200DLS"
+            },
+            "ClasificacionNivel": {
+                "Codigo": "002",
+                "Descripcion": "PERFORACION DIAMANTINA"
+            },
+            "Ubicacion": {
+                "Codigo": "014",
+                "Descripcion": "SAN MARCOS - ANTAMINA"
+            },
+            "CentroCosto": {
+                "Codigo": "10MM6D0200",
+                "Descripcion": "AK-D02 MANTENIMIENTO"
+            },
+            "TipoMantenimiento": {
+                "Codigo": "002",
+                "Descripcion": "CORRECTIVO PROGRAMADO"
+            },
+            "ClaseOrden": {
+                "Codigo": "003",
+                "Descripcion": "HIDRAULICO"
+            },
+            "Prioridad": {
+                "Codigo": "001",
+                "Descripcion": "MAQUINA PARADA"
+            },
+            "EquipoTrabajo": {
+                "Codigo": "003",
+                "Descripcion": "C"
+            },
+            "GrupoPlaneamiento": {
+                "Codigo": "001",
+                "Descripcion": "MANTENIMIENTO"
+            },
+            "NaturalezaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CausaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "Almacen": {
+                "Codigo": "1018",
+                "Descripcion": "ANTAMINA DD - PDN"
+            },
+            "Moneda": {
+                "Codigo": "DO",
+                "Descripcion": "USD"
+            },
+            "SolicitadoPor": {
+                "Codigo": "00002666",
+                "Descripcion": "CUELLAR ROJAS, JOEL ESAU"
+            },
+            "AprobadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CompletadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CerradoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "FechaEmision": "2026-05-30",
+            "FechaRequerida": null,
+            "FechaFalla": null,
+            "FechaPlaneada": null,
+            "FechaInicioEstimada": "2026-05-30",
+            "FechaInicioReal": "2026-05-30",
+            "FechaCierre": null,
+            "HoraInicio": null,
+            "HoraFin": null,
+            "CostoEstimado": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": 468.62,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "CostoReal": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "UsuarioModificacion": "jestela",
+            "FechaModificacion": "2026-06-01T11:26:17"
+        },
+        {
+            "Uuid": "a3b2ff88-e738-43dd-99dd-49c5a5f01fae",
+            "IdCia": "01",
+            "Anio": "2026",
+            "Mes": "05",
+            "NumeroOrden": "2026050169",
+            "Descripcion": "MANTENIMIENTO PREVENTIVO DE 1000 H",
+            "Observacion": "REALIZAR EL MANTENIMIENTO DE 1000 H DE ACUERDO AL PROGRAMA DE MANTENIMIENTO",
+            "ComentarioCierre": "REALIZAR EL MANTENIMIENTO DE 1000 H DE ACUERDO AL PROGRAMA DE",
+            "Situacion": "1",
+            "Activo": true,
+            "OrdenPadre": null,
+            "EsOverhaul": false,
+            "PeriodoPresupuesto": null,
+            "MesDevengado": 0,
+            "Horometro": 14231,
+            "TiempoEstimadoHoras": null,
+            "DiasParadaEstimada": null,
+            "DiasInactividadReal": null,
+            "DuracionActual": null,
+            "CodigoTipoImpacto": null,
+            "CodigoGrupoPlaneamientoTGT": null,
+            "CodigoTipoRemedio": null,
+            "CodigoTipoOrdenMantenimiento": null,
+            "CodigoTipoCompra": "1",
+            "NivelMaquina": {
+                "Codigo": "10AKD13",
+                "Descripcion": "PERFORADORA DE DD SANDVIK DE740"
+            },
+            "ClasificacionNivel": {
+                "Codigo": "002",
+                "Descripcion": "PERFORACION DIAMANTINA"
+            },
+            "Ubicacion": {
+                "Codigo": "014",
+                "Descripcion": "SAN MARCOS - ANTAMINA"
+            },
+            "CentroCosto": {
+                "Codigo": "10MM6D1300",
+                "Descripcion": "AK-D13 MANTENIMIENTO"
+            },
+            "TipoMantenimiento": {
+                "Codigo": "001",
+                "Descripcion": "PREVENTIVO"
+            },
+            "ClaseOrden": {
+                "Codigo": "010",
+                "Descripcion": "MANTENIMIENTO PREVENTIVO"
+            },
+            "Prioridad": {
+                "Codigo": "001",
+                "Descripcion": "MAQUINA PARADA"
+            },
+            "EquipoTrabajo": {
+                "Codigo": "001",
+                "Descripcion": "A"
+            },
+            "GrupoPlaneamiento": {
+                "Codigo": "001",
+                "Descripcion": "MANTENIMIENTO"
+            },
+            "NaturalezaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CausaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "Almacen": {
+                "Codigo": "1018",
+                "Descripcion": "ANTAMINA DD - PDN"
+            },
+            "Moneda": {
+                "Codigo": "DO",
+                "Descripcion": "USD"
+            },
+            "SolicitadoPor": {
+                "Codigo": "00002666",
+                "Descripcion": "CUELLAR ROJAS, JOEL ESAU"
+            },
+            "AprobadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CompletadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CerradoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "FechaEmision": "2026-05-30",
+            "FechaRequerida": null,
+            "FechaFalla": null,
+            "FechaPlaneada": null,
+            "FechaInicioEstimada": "2026-05-30",
+            "FechaInicioReal": "2026-05-30",
+            "FechaCierre": null,
+            "HoraInicio": null,
+            "HoraFin": null,
+            "CostoEstimado": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": 640.22,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "CostoReal": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "UsuarioModificacion": "jestela",
+            "FechaModificacion": "2026-06-01T11:05:00"
+        },
+        {
+            "Uuid": "8eb2f1cb-fab6-4c6d-94b2-98051852e587",
+            "IdCia": "01",
+            "Anio": "2026",
+            "Mes": "05",
+            "NumeroOrden": "2026050168",
+            "Descripcion": "MANTENIMIENTO CORRECTIVO DE LA UNIDAD DE ROTACIÓN",
+            "Observacion": "REALIZAR EL CAMBIO DEL BOWL",
+            "ComentarioCierre": "",
+            "Situacion": "1",
+            "Activo": true,
+            "OrdenPadre": null,
+            "EsOverhaul": false,
+            "PeriodoPresupuesto": null,
+            "MesDevengado": 0,
+            "Horometro": 0,
+            "TiempoEstimadoHoras": null,
+            "DiasParadaEstimada": null,
+            "DiasInactividadReal": null,
+            "DuracionActual": null,
+            "CodigoTipoImpacto": null,
+            "CodigoGrupoPlaneamientoTGT": null,
+            "CodigoTipoRemedio": null,
+            "CodigoTipoOrdenMantenimiento": null,
+            "CodigoTipoCompra": "1",
+            "NivelMaquina": {
+                "Codigo": "10AKD13",
+                "Descripcion": "PERFORADORA DE DD SANDVIK DE740"
+            },
+            "ClasificacionNivel": {
+                "Codigo": "002",
+                "Descripcion": "PERFORACION DIAMANTINA"
+            },
+            "Ubicacion": {
+                "Codigo": "014",
+                "Descripcion": "SAN MARCOS - ANTAMINA"
+            },
+            "CentroCosto": {
+                "Codigo": "10MM6D1300",
+                "Descripcion": "AK-D13 MANTENIMIENTO"
+            },
+            "TipoMantenimiento": {
+                "Codigo": "002",
+                "Descripcion": "CORRECTIVO PROGRAMADO"
+            },
+            "ClaseOrden": {
+                "Codigo": "002",
+                "Descripcion": "MECANICO"
+            },
+            "Prioridad": {
+                "Codigo": "001",
+                "Descripcion": "MAQUINA PARADA"
+            },
+            "EquipoTrabajo": {
+                "Codigo": "003",
+                "Descripcion": "C"
+            },
+            "GrupoPlaneamiento": {
+                "Codigo": "001",
+                "Descripcion": "MANTENIMIENTO"
+            },
+            "NaturalezaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CausaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "Almacen": {
+                "Codigo": "1018",
+                "Descripcion": "ANTAMINA DD - PDN"
+            },
+            "Moneda": {
+                "Codigo": "DO",
+                "Descripcion": "USD"
+            },
+            "SolicitadoPor": {
+                "Codigo": "00002555",
+                "Descripcion": "MESTANZA ACOSTA, ROYER"
+            },
+            "AprobadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CompletadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CerradoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "FechaEmision": "2026-06-01",
+            "FechaRequerida": null,
+            "FechaFalla": null,
+            "FechaPlaneada": null,
+            "FechaInicioEstimada": "2026-05-28",
+            "FechaInicioReal": "2026-05-28",
+            "FechaCierre": null,
+            "HoraInicio": null,
+            "HoraFin": null,
+            "CostoEstimado": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": 1489.29,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "CostoReal": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "UsuarioModificacion": "jestela",
+            "FechaModificacion": "2026-06-01T11:00:59"
+        },
+        {
+            "Uuid": "e3e111ad-778b-4c7e-b28f-cf225a5171e4",
+            "IdCia": "01",
+            "Anio": "2026",
+            "Mes": "05",
+            "NumeroOrden": "2026050167",
+            "Descripcion": "MANTENIMIENTO CORRECTIVO CAMBIO DE CONTROL DE BOMBA PRIMARIA",
+            "Observacion": "REALIZAR EL CAMBIO DE CONTROL DE LA BOMBA PRIMARIA",
+            "ComentarioCierre": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000",
+            "Situacion": "1",
+            "Activo": true,
+            "OrdenPadre": null,
+            "EsOverhaul": false,
+            "PeriodoPresupuesto": null,
+            "MesDevengado": 0,
+            "Horometro": 1971,
+            "TiempoEstimadoHoras": null,
+            "DiasParadaEstimada": null,
+            "DiasInactividadReal": null,
+            "DuracionActual": null,
+            "CodigoTipoImpacto": null,
+            "CodigoGrupoPlaneamientoTGT": null,
+            "CodigoTipoRemedio": null,
+            "CodigoTipoOrdenMantenimiento": null,
+            "CodigoTipoCompra": "1",
+            "NivelMaquina": {
+                "Codigo": "10AKD44",
+                "Descripcion": "PERFORADORA DIAMANTINA  BOART LONGYEAR LF230 N/S 2024-490"
+            },
+            "ClasificacionNivel": {
+                "Codigo": "002",
+                "Descripcion": "PERFORACION DIAMANTINA"
+            },
+            "Ubicacion": {
+                "Codigo": "014",
+                "Descripcion": "SAN MARCOS - ANTAMINA"
+            },
+            "CentroCosto": {
+                "Codigo": "10MM6D4400",
+                "Descripcion": "AK-D44 MANTENIMIENTO"
+            },
+            "TipoMantenimiento": {
+                "Codigo": "002",
+                "Descripcion": "CORRECTIVO PROGRAMADO"
+            },
+            "ClaseOrden": {
+                "Codigo": "002",
+                "Descripcion": "MECANICO"
+            },
+            "Prioridad": {
+                "Codigo": "001",
+                "Descripcion": "MAQUINA PARADA"
+            },
+            "EquipoTrabajo": {
+                "Codigo": "003",
+                "Descripcion": "C"
+            },
+            "GrupoPlaneamiento": {
+                "Codigo": "001",
+                "Descripcion": "MANTENIMIENTO"
+            },
+            "NaturalezaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CausaFalla": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "Almacen": {
+                "Codigo": "1018",
+                "Descripcion": "ANTAMINA DD - PDN"
+            },
+            "Moneda": {
+                "Codigo": "DO",
+                "Descripcion": "USD"
+            },
+            "SolicitadoPor": {
+                "Codigo": "00003007",
+                "Descripcion": "PAREDES RAMOS, SAUL BARTOLOME"
+            },
+            "AprobadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CompletadoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "CerradoPor": {
+                "Codigo": null,
+                "Descripcion": ""
+            },
+            "FechaEmision": "2026-05-28",
+            "FechaRequerida": null,
+            "FechaFalla": null,
+            "FechaPlaneada": null,
+            "FechaInicioEstimada": "2026-05-28",
+            "FechaInicioReal": "2026-05-28",
+            "FechaCierre": null,
+            "HoraInicio": null,
+            "HoraFin": null,
+            "CostoEstimado": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": 931.04,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "CostoReal": {
+                "ManoObra": null,
+                "OtraManoObra": null,
+                "Materiales": null,
+                "Terceros": null,
+                "Otros": null,
+                "Varios": null,
+                "Total": null
+            },
+            "UsuarioModificacion": "jestela",
+            "FechaModificacion": "2026-06-01T10:58:33"
+        }
+    ]
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "idGrupoplaneamiento": "001",
+    "descriGrupoplaneamientoES": "MANTENIMIENTO",
+    "descriGrupoplaneamientoEN": "MAINTENANCE"
+  },
+  {
+    "idGrupoplaneamiento": "002",
+    "descriGrupoplaneamientoES": "TRANSPORTE",
+    "descriGrupoplaneamientoEN": "TRANSPORT"
+  }
+]

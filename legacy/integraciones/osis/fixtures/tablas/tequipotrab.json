@@ -1,0 +1,22 @@
+[
+  {
+    "idEquipotrabajo": "001",
+    "descriEquipotrabajoES": "A",
+    "descriEquipotrabajoEN": "A"
+  },
+  {
+    "idEquipotrabajo": "002",
+    "descriEquipotrabajoES": "B",
+    "descriEquipotrabajoEN": "B"
+  },
+  {
+    "idEquipotrabajo": "003",
+    "descriEquipotrabajoES": "C",
+    "descriEquipotrabajoEN": "C"
+  },
+  {
+    "idEquipotrabajo": "004",
+    "descriEquipotrabajoES": "D",
+    "descriEquipotrabajoEN": "D"
+  }
+]

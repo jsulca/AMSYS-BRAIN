@@ -1,0 +1,123 @@
+{
+  "Uuid": "9c59e63d-2d9f-4849-a159-68eca1462150",
+  "IdCia": "01",
+  "Anio": "2026",
+  "Mes": "12",
+  "NumeroOrden": "2026120004",
+  "Descripcion": "Cambio de filtro de aire",
+  "Observacion": null,
+  "ComentarioCierre": null,
+  "Situacion": "1",
+  "Activo": true,
+  "OrdenPadre": null,
+  "EsOverhaul": false,
+  "PeriodoPresupuesto": null,
+  "MesDevengado": 0,
+  "Horometro": 0,
+  "TiempoEstimadoHoras": null,
+  "DiasParadaEstimada": null,
+  "DiasInactividadReal": null,
+  "DuracionActual": null,
+  "CodigoTipoImpacto": null,
+  "CodigoGrupoPlaneamientoTGT": null,
+  "CodigoTipoRemedio": null,
+  "CodigoTipoOrdenMantenimiento": null,
+  "CodigoTipoCompra": "1",
+  "NivelMaquina": {
+    "Codigo": "10AKD05",
+    "Descripcion": "PERFORADORA DE DD UDR - 200DLS"
+  },
+  "ClasificacionNivel": {
+    "Codigo": "001",
+    "Descripcion": "CIRCULACION REVERSA"
+  },
+  "Ubicacion": {
+    "Codigo": "033",
+    "Descripcion": "LAS BAMBAS"
+  },
+  "CentroCosto": {
+    "Codigo": "100100",
+    "Descripcion": ""
+  },
+  "TipoMantenimiento": {
+    "Codigo": "001",
+    "Descripcion": "PREVENTIVO"
+  },
+  "ClaseOrden": {
+    "Codigo": "001",
+    "Descripcion": "ELECTRICO"
+  },
+  "Prioridad": {
+    "Codigo": "001",
+    "Descripcion": "MAQUINA PARADA"
+  },
+  "EquipoTrabajo": {
+    "Codigo": "001",
+    "Descripcion": "A"
+  },
+  "GrupoPlaneamiento": {
+    "Codigo": "001",
+    "Descripcion": "MANTENIMIENTO"
+  },
+  "NaturalezaFalla": {
+    "Codigo": "001",
+    "Descripcion": "MAL DISEÑO"
+  },
+  "CausaFalla": {
+    "Codigo": "001",
+    "Descripcion": "FATIGA DE MATERIAL"
+  },
+  "Almacen": {
+    "Codigo": "0001",
+    "Descripcion": "ALMACEN PRINCIPAL LIMA"
+  },
+  "Moneda": {
+    "Codigo": "DO",
+    "Descripcion": "USD"
+  },
+  "SolicitadoPor": {
+    "Codigo": "00002915",
+    "Descripcion": "CARRION GAMERO, JUAN CARLOS"
+  },
+  "AprobadoPor": {
+    "Codigo": null,
+    "Descripcion": ""
+  },
+  "CompletadoPor": {
+    "Codigo": null,
+    "Descripcion": ""
+  },
+  "CerradoPor": {
+    "Codigo": null,
+    "Descripcion": ""
+  },
+  "FechaEmision": "2026-12-04",
+  "FechaRequerida": "2026-12-05",
+  "FechaFalla": null,
+  "FechaPlaneada": null,
+  "FechaInicioEstimada": "2026-12-05",
+  "FechaInicioReal": "2026-12-05",
+  "FechaCierre": null,
+  "HoraInicio": null,
+  "HoraFin": null,
+  "CostoEstimado": {
+    "ManoObra": null,
+    "OtraManoObra": null,
+    "Materiales": null,
+    "Terceros": null,
+    "Otros": null,
+    "Varios": null,
+    "Total": null
+  },
+  "CostoReal": {
+    "ManoObra": null,
+    "OtraManoObra": null,
+    "Materiales": null,
+    "Terceros": null,
+    "Otros": null,
+    "Varios": null,
+    "Total": null
+  },
+  "UsuarioModificacion": "amsysqas",
+  "FechaModificacion": "2026-12-05T15:42:38.867Z"
+}

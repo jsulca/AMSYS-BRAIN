@@ -1,0 +1,72 @@
+[
+  {
+    "idTcaufalla": "001",
+    "descriTcaufallaES": "FATIGA DE MATERIAL",
+    "descriTcaufallaEN": "FATIGUE MATERIAL"
+  },
+  {
+    "idTcaufalla": "002",
+    "descriTcaufallaES": "DESGASTE NORMAL",
+    "descriTcaufallaEN": "WEAR"
+  },
+  {
+    "idTcaufalla": "003",
+    "descriTcaufallaES": "DESGASTE PREMATURO",
+    "descriTcaufallaEN": "BREAKAGE"
+  },
+  {
+    "idTcaufalla": "004",
+    "descriTcaufallaES": "DEFORMACION",
+    "descriTcaufallaEN": "DEFORMATION"
+  },
+  {
+    "idTcaufalla": "005",
+    "descriTcaufallaES": "CORTO CIRCUITO",
+    "descriTcaufallaEN": "CORTO CIRCUITO"
+  },
+  {
+    "idTcaufalla": "006",
+    "descriTcaufallaES": "MONTAJE INADECUADO",
+    "descriTcaufallaEN": "MONTAJE INADECUADO"
+  },
+  {
+    "idTcaufalla": "007",
+    "descriTcaufallaES": "MALA OPERACION",
+    "descriTcaufallaEN": "MALA OPERACION"
+  },
+  {
+    "idTcaufalla": "008",
+    "descriTcaufallaES": "FALTA LUBRICACION",
+    "descriTcaufallaEN": "FALTA LUBRICACION"
+  },
+  {
+    "idTcaufalla": "009",
+    "descriTcaufallaES": "REPUESTO DE MALA CALIDAD",
+    "descriTcaufallaEN": "REPUESTO DE MALA CALIDAD"
+  },
+  {
+    "idTcaufalla": "010",
+    "descriTcaufallaES": "FALTA DE MANTENIMIENTO",
+    "descriTcaufallaEN": "FALTA DE MANTENIMIENTO"
+  },
+  {
+    "idTcaufalla": "011",
+    "descriTcaufallaES": "TRASLADO INADECUADO DE EQUIPO",
+    "descriTcaufallaEN": "TRASLADO INADECUADO DE EQUIPO"
+  },
+  {
+    "idTcaufalla": "012",
+    "descriTcaufallaES": "FALTA DE IMPLEMENTACION",
+    "descriTcaufallaEN": "FALTA DE IMPLEMENTACION"
+  },
+  {
+    "idTcaufalla": "013",
+    "descriTcaufallaES": "ALMACENAMIENTO INADECUADO",
+    "descriTcaufallaEN": "ALMACENAMIENTO INADECUADO"
+  },
+  {
+    "idTcaufalla": "014",
+    "descriTcaufallaES": "CONTAMINACION",
+    "descriTcaufallaEN": "CONTAMINACION"
+  }
+]

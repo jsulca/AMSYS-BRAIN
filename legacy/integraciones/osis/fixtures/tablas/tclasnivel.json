@@ -1,0 +1,82 @@
+[
+  {
+    "idClasnivel": "001",
+    "descriClasnivelES": "CIRCULACION REVERSA",
+    "descriClasnivelEN": "REVERSE CIRCULATION"
+  },
+  {
+    "idClasnivel": "002",
+    "descriClasnivelES": "PERFORACION DIAMANTINA",
+    "descriClasnivelEN": "DIAMOND DRILLING"
+  },
+  {
+    "idClasnivel": "003",
+    "descriClasnivelES": "VEHICULO DE APOYO DE CIRCULACION REVERSA",
+    "descriClasnivelEN": "SUPPORT REVERSE CIRCULATION VEHICLE"
+  },
+  {
+    "idClasnivel": "004",
+    "descriClasnivelES": "VEHICULO DE APOYO DE PERFORACION DIAMANTINA",
+    "descriClasnivelEN": "SUPPORT DIAMOND DRILLING VEHICLE"
+  },
+  {
+    "idClasnivel": "005",
+    "descriClasnivelES": "VEHICULO LIGERO",
+    "descriClasnivelEN": "LIGTH VEHICLE"
+  },
+  {
+    "idClasnivel": "006",
+    "descriClasnivelES": "WATER BORING",
+    "descriClasnivelEN": "WATER BORING"
+  },
+  {
+    "idClasnivel": "007",
+    "descriClasnivelES": "MANTENIMIENTO",
+    "descriClasnivelEN": "MAINTENANCE"
+  },
+  {
+    "idClasnivel": "008",
+    "descriClasnivelES": "ALMACEN",
+    "descriClasnivelEN": "WAREHOSE"
+  },
+  {
+    "idClasnivel": "009",
+    "descriClasnivelES": "COMPRESOR",
+    "descriClasnivelEN": "COMPRESSOR"
+  },
+  {
+    "idClasnivel": "010",
+    "descriClasnivelES": "BOOSTER",
+    "descriClasnivelEN": "BOOSTER"
+  },
+  {
+    "idClasnivel": "011",
+    "descriClasnivelES": "GENERADOR",
+    "descriClasnivelEN": "GENERATOR"
+  },
+  {
+    "idClasnivel": "012",
+    "descriClasnivelES": "LUMINARIA",
+    "descriClasnivelEN": "LIGHTING"
+  },
+  {
+    "idClasnivel": "013",
+    "descriClasnivelES": "ADMINISTRACION",
+    "descriClasnivelEN": "ADMINISTRATION"
+  },
+  {
+    "idClasnivel": "014",
+    "descriClasnivelES": "VEHICULO PESADO",
+    "descriClasnivelEN": "HEAVY HAULAGE"
+  },
+  {
+    "idClasnivel": "015",
+    "descriClasnivelES": "EQUIPO AUXILIAR",
+    "descriClasnivelEN": "AUXILIARY EQUIPMENT"
+  },
+  {
+    "idClasnivel": "016",
+    "descriClasnivelES": "GRUPO ELECTROGENO",
+    "descriClasnivelEN": "GENSET"
+  }
+]

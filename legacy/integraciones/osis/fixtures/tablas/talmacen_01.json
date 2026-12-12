@@ -1,0 +1,422 @@
+[
+    {
+        "idAlmacen": "1002",
+        "descriAlmacen": "Cautivas"
+    },
+    {
+        "idAlmacen": "1003",
+        "descriAlmacen": "LA ARENA RC"
+    },
+    {
+        "idAlmacen": "1004",
+        "descriAlmacen": "Olga"
+    },
+    {
+        "idAlmacen": "1005",
+        "descriAlmacen": "MINASPAMPA DD"
+    },
+    {
+        "idAlmacen": "1006",
+        "descriAlmacen": "Yanacocha"
+    },
+    {
+        "idAlmacen": "1007",
+        "descriAlmacen": "La Arena WW"
+    },
+    {
+        "idAlmacen": "1008",
+        "descriAlmacen": "Lagunas Norte RC"
+    },
+    {
+        "idAlmacen": "1009",
+        "descriAlmacen": "Tantahuatay DD"
+    },
+    {
+        "idAlmacen": "1010",
+        "descriAlmacen": "San Luis DD"
+    },
+    {
+        "idAlmacen": "1011",
+        "descriAlmacen": "Antamina RC"
+    },
+    {
+        "idAlmacen": "1012",
+        "descriAlmacen": "Pachagon-Vale DD"
+    },
+    {
+        "idAlmacen": "1013",
+        "descriAlmacen": "Caupar"
+    },
+    {
+        "idAlmacen": "1014",
+        "descriAlmacen": "Huarmey \"\""
+    },
+    {
+        "idAlmacen": "1015",
+        "descriAlmacen": "Antamina WW"
+    },
+    {
+        "idAlmacen": "1016",
+        "descriAlmacen": "Los Portales WW"
+    },
+    {
+        "idAlmacen": "1017",
+        "descriAlmacen": "La Granja RC"
+    },
+    {
+        "idAlmacen": "1018",
+        "descriAlmacen": "ANTAMINA DD - PDN"
+    },
+    {
+        "idAlmacen": "1019",
+        "descriAlmacen": "Shauindo WW"
+    },
+    {
+        "idAlmacen": "1020",
+        "descriAlmacen": "SHAUINDO RC"
+    },
+    {
+        "idAlmacen": "1021",
+        "descriAlmacen": "SIENNA - IGOR DD"
+    },
+    {
+        "idAlmacen": "1022",
+        "descriAlmacen": "BACKUS - PLANTA MOTUPE WW"
+    },
+    {
+        "idAlmacen": "1023",
+        "descriAlmacen": "CAMINO RES - TANAKA RC"
+    },
+    {
+        "idAlmacen": "1024",
+        "descriAlmacen": "CHIMU AGROP - CHIMU WW"
+    },
+    {
+        "idAlmacen": "1025",
+        "descriAlmacen": "RIO TINTO - LA GRANJA DD"
+    },
+    {
+        "idAlmacen": "1027",
+        "descriAlmacen": "CERRO CORONA WW"
+    },
+    {
+        "idAlmacen": "1028",
+        "descriAlmacen": "ANTAMINA DD HIDROGEOLOGIA"
+    },
+    {
+        "idAlmacen": "1029",
+        "descriAlmacen": "PROYECTO LA VIRGEN DD- EL DORADO"
+    },
+    {
+        "idAlmacen": "1030",
+        "descriAlmacen": "PROYECTO LA VIRGEN WW - RC / EL DORADO"
+    },
+    {
+        "idAlmacen": "1031",
+        "descriAlmacen": "PROYECTO ANTA NORTE DD"
+    },
+    {
+        "idAlmacen": "1032",
+        "descriAlmacen": "MONTANÑITAS DD_MIN.PODEROSA"
+    },
+    {
+        "idAlmacen": "1033",
+        "descriAlmacen": "ANTAMINA HIDROGE PUMP WORK"
+    },
+    {
+        "idAlmacen": "1034",
+        "descriAlmacen": "CERRO CORONA DD"
+    },
+    {
+        "idAlmacen": "1035",
+        "descriAlmacen": "PROYECTO PARAG DD"
+    },
+    {
+        "idAlmacen": "1036",
+        "descriAlmacen": "ANTAMINA CODISPOSAL  DD"
+    },
+    {
+        "idAlmacen": "1037",
+        "descriAlmacen": "ANTAMINA VENTA PUMP WORK"
+    },
+    {
+        "idAlmacen": "1038",
+        "descriAlmacen": "ANTAMINA WW VENTA"
+    },
+    {
+        "idAlmacen": "1039",
+        "descriAlmacen": "ANTAMINA DD VALLE C"
+    },
+    {
+        "idAlmacen": "1040",
+        "descriAlmacen": "PROYECTO NUEVA ESPERANZA DD"
+    },
+    {
+        "idAlmacen": "2001",
+        "descriAlmacen": "Yllari DD"
+    },
+    {
+        "idAlmacen": "2002",
+        "descriAlmacen": "Pisacalla"
+    },
+    {
+        "idAlmacen": "2003",
+        "descriAlmacen": "VALE-CERRO ILUSION DD"
+    },
+    {
+        "idAlmacen": "2004",
+        "descriAlmacen": "NEWMONT-QORY"
+    },
+    {
+        "idAlmacen": "2005",
+        "descriAlmacen": "BACKUS - PLANTA ATE WW"
+    },
+    {
+        "idAlmacen": "2006",
+        "descriAlmacen": "TINKA - AYAVILCA DD"
+    },
+    {
+        "idAlmacen": "2007",
+        "descriAlmacen": "TREVALI - SANTANDER DD"
+    },
+    {
+        "idAlmacen": "2009",
+        "descriAlmacen": "MINERA ARES - CASMA RC"
+    },
+    {
+        "idAlmacen": "2010",
+        "descriAlmacen": "PROYECTO YURACMAYO DD"
+    },
+    {
+        "idAlmacen": "2011",
+        "descriAlmacen": "PROY CAPPEX-ALTA VICTORIA DD"
+    },
+    {
+        "idAlmacen": "2012",
+        "descriAlmacen": "PUCARA - PROY LOURDES RC"
+    },
+    {
+        "idAlmacen": "2013",
+        "descriAlmacen": "PUCARA -PROY LOURDES  DD"
+    },
+    {
+        "idAlmacen": "2014",
+        "descriAlmacen": "PROYECTO ELIDA DD"
+    },
+    {
+        "idAlmacen": "2015",
+        "descriAlmacen": "PROYECTO SOMBRERO DD"
+    },
+    {
+        "idAlmacen": "2016",
+        "descriAlmacen": "MAPSA DD -DAYLETT"
+    },
+    {
+        "idAlmacen": "2017",
+        "descriAlmacen": "MAPSA DD - PUY PUY"
+    },
+    {
+        "idAlmacen": "2018",
+        "descriAlmacen": "GARUCUHUAMAN DD"
+    },
+    {
+        "idAlmacen": "2019",
+        "descriAlmacen": "PROYECTO BORO DD"
+    },
+    {
+        "idAlmacen": "3001",
+        "descriAlmacen": "Constancia DD"
+    },
+    {
+        "idAlmacen": "3002",
+        "descriAlmacen": "Constancia RC"
+    },
+    {
+        "idAlmacen": "3003",
+        "descriAlmacen": "CONSTANCIA WW"
+    },
+    {
+        "idAlmacen": "3004",
+        "descriAlmacen": "Cerro Verde RC"
+    },
+    {
+        "idAlmacen": "3005",
+        "descriAlmacen": "Cerro Verde WW"
+    },
+    {
+        "idAlmacen": "3006",
+        "descriAlmacen": "Sancos RC"
+    },
+    {
+        "idAlmacen": "3007",
+        "descriAlmacen": "Chaparra"
+    },
+    {
+        "idAlmacen": "3008",
+        "descriAlmacen": "Paco Paco DD"
+    },
+    {
+        "idAlmacen": "3009",
+        "descriAlmacen": "Quenamari DD"
+    },
+    {
+        "idAlmacen": "3010",
+        "descriAlmacen": "Pilarica DD"
+    },
+    {
+        "idAlmacen": "3011",
+        "descriAlmacen": "Colquemayo DD"
+    },
+    {
+        "idAlmacen": "3012",
+        "descriAlmacen": "Quenamari RC"
+    },
+    {
+        "idAlmacen": "3013",
+        "descriAlmacen": "Tesoro RC"
+    },
+    {
+        "idAlmacen": "3014",
+        "descriAlmacen": "Santo Domingo DD"
+    },
+    {
+        "idAlmacen": "3015",
+        "descriAlmacen": "Zafranal DD"
+    },
+    {
+        "idAlmacen": "3016",
+        "descriAlmacen": "Estancococha"
+    },
+    {
+        "idAlmacen": "3017",
+        "descriAlmacen": "Zafranal RC"
+    },
+    {
+        "idAlmacen": "3018",
+        "descriAlmacen": "ZAFRANAL WW"
+    },
+    {
+        "idAlmacen": "3019",
+        "descriAlmacen": "RIO TINTO - SUYAWI DD"
+    },
+    {
+        "idAlmacen": "3020",
+        "descriAlmacen": "HAMPTON - LOS CALATOS RC"
+    },
+    {
+        "idAlmacen": "3021",
+        "descriAlmacen": "HAMPTON - LOS CALATOS DD"
+    },
+    {
+        "idAlmacen": "3023",
+        "descriAlmacen": "CORISUR DD - HUILACOLLO"
+    },
+    {
+        "idAlmacen": "3024",
+        "descriAlmacen": "LAS BAMBAS - CHALCOBAMBA RC"
+    },
+    {
+        "idAlmacen": "3025",
+        "descriAlmacen": "LAS BAMBAS - FERROBAMBA WW-RC"
+    },
+    {
+        "idAlmacen": "3026",
+        "descriAlmacen": "BERENGUELA DD -  SOC.MIN.BERENG"
+    },
+    {
+        "idAlmacen": "3027",
+        "descriAlmacen": "LAS BAMBAS - FERROBAMBA DD"
+    },
+    {
+        "idAlmacen": "3028",
+        "descriAlmacen": "PUNO GOLD - CERRO HERMOSO DD"
+    },
+    {
+        "idAlmacen": "3029",
+        "descriAlmacen": "KELLO KELLO - TECK DD"
+    },
+    {
+        "idAlmacen": "3030",
+        "descriAlmacen": "PROYECTO AMAUTA - LUNDIN MINIG"
+    },
+    {
+        "idAlmacen": "3031",
+        "descriAlmacen": "QUELLAVECO DD"
+    },
+    {
+        "idAlmacen": "3032",
+        "descriAlmacen": "QUESTDOR RC"
+    },
+    {
+        "idAlmacen": "3033",
+        "descriAlmacen": "QUELLAVECO WW"
+    },
+    {
+        "idAlmacen": "3034",
+        "descriAlmacen": "QUELLAVECO RC"
+    },
+    {
+        "idAlmacen": "3035",
+        "descriAlmacen": "KAISEN - PINAYA DD"
+    },
+    {
+        "idAlmacen": "3036",
+        "descriAlmacen": "CAMINO RES - CHAPITOS DD"
+    },
+    {
+        "idAlmacen": "3037",
+        "descriAlmacen": "KA-ORO JASPEROIDE DD"
+    },
+    {
+        "idAlmacen": "3038",
+        "descriAlmacen": "BRILLANDINO MINERALS_RIQUEZA DD"
+    },
+    {
+        "idAlmacen": "3039",
+        "descriAlmacen": "OZ MINERALS - PARAISO DD"
+    },
+    {
+        "idAlmacen": "3040",
+        "descriAlmacen": "PROYECTO FLOR DE COBRE DD"
+    },
+    {
+        "idAlmacen": "3041",
+        "descriAlmacen": "PROYECTO OASIS RC"
+    },
+    {
+        "idAlmacen": "3042",
+        "descriAlmacen": "CHANCHO AL PALO DD"
+    },
+    {
+        "idAlmacen": "3043",
+        "descriAlmacen": "PROYECTO ANTILLA DD"
+    },
+    {
+        "idAlmacen": "3044",
+        "descriAlmacen": "ILO ESTE DD"
+    },
+    {
+        "idAlmacen": "3045",
+        "descriAlmacen": "PUCARINI DD"
+    },
+    {
+        "idAlmacen": "3046",
+        "descriAlmacen": "CANGALLO DD"
+    },
+    {
+        "idAlmacen": "3047",
+        "descriAlmacen": "KHALEESI DD"
+    },
+    {
+        "idAlmacen": "3048",
+        "descriAlmacen": "PROYECTO CINTO DD"
+    },
+    {
+        "idAlmacen": "3049",
+        "descriAlmacen": "PROYECTO WAYRA DD"
+    },
+    {
+        "idAlmacen": "R003",
+        "descriAlmacen": "ALMACEN REPARADOS ANTAMINA WW"
+    }
+]

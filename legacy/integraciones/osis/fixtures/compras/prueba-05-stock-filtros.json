@@ -1,0 +1,204 @@
+{
+  "prueba": "05-stock-filtros",
+  "request": "GET almacenes/stock/consulta-paginado/01/01/2026/04/1/10?SoloConStock=true&Almacenes=3047",
+  "body": null,
+  "status": 200,
+  "ms": 13337,
+  "response": {
+    "TotalRegistros": 482,
+    "Pagina": 1,
+    "RegistrosPagina": 10,
+    "Registros": [
+      {
+        "Almacen": {
+          "Codigo": "3047",
+          "Descripcion": "KHALEESI DD"
+        },
+        "Producto": {
+          "Codigo": "11000215",
+          "Descripcion": "TRICONO SANDVIK 3 7/8 API 2 3/8  00991684 /368020DS",
+          "UnidadMedida": "UND"
+        },
+        "Lote": "0000000000",
+        "StockInicial": 1,
+        "Ingresos": 0,
+        "Salidas": 0,
+        "StockFinal": 1,
+        "CantidadReservada": 0,
+        "Fecha": "2026-04-30",
+        "StockALaFecha": 1
+      },
+      {
+        "Almacen": {
+          "Codigo": "3047",
+          "Descripcion": "KHALEESI DD"
+        },
+        "Producto": {
+          "Codigo": "11000223",
+          "Descripcion": "TRICONO SANDVIK 5 1/2 API 2 7/8",
+          "UnidadMedida": "UND"
+        },
+        "Lote": "0000000000",
+        "StockInicial": 1,
+        "Ingresos": 0,
+        "Salidas": 0,
+        "StockFinal": 1,
+        "CantidadReservada": 0,
+        "Fecha": "2026-04-30",
+        "StockALaFecha": 1
+      },
+      {
+        "Almacen": {
+          "Codigo": "3047",
+          "Descripcion": "KHALEESI DD"
+        },
+        "Producto": {
+          "Codigo": "11000276",
+          "Descripcion": "ASFALTO FORMADOR DE PARED (BLACK HOLE)",
+          "UnidadMedida": "BAL"
+        },
+        "Lote": "0000000000",
+        "StockInicial": 11,
+        "Ingresos": 0,
+        "Salidas": 3,
+        "StockFinal": 8,
+        "CantidadReservada": 0,
+        "Fecha": "2026-04-30",
+        "StockALaFecha": 8
+      },
+      {
+        "Almacen": {
+          "Codigo": "3047",
+          "Descripcion": "KHALEESI DD"
+        },
+        "Producto": {
+          "Codigo": "11000295",
+          "Descripcion": "ADAPTADOR NW PIN - HWT PIN (L=24 CM.)",
+          "UnidadMedida": "UND"
+        },
+        "Lote": "0000000000",
+        "StockInicial": 2,
+        "Ingresos": 0,
+        "Salidas": 0,
+        "StockFinal": 2,
+        "CantidadReservada": 0,
+        "Fecha": "2026-04-30",
+        "StockALaFecha": 2
+      },
+      {
+        "Almacen": {
+          "Codigo": "3047",
+          "Descripcion": "KHALEESI DD"
+        },
+        "Producto": {
+          "Codigo": "11000296",
+          "Descripcion": "ADAPTADOR NW PIN - NQ PIN (L=24 CM.)",
+          "UnidadMedida": "UND"
+        },
+        "Lote": "0000000000",
+        "StockInicial": 1,
+        "Ingresos": 0,
+        "Salidas": 0,
+        "StockFinal": 1,
+        "CantidadReservada": 0,
+        "Fecha": "2026-04-30",
+        "StockALaFecha": 1
+      },
+      {
+        "Almacen": {
+          "Codigo": "3047",
+          "Descripcion": "KHALEESI DD"
+        },
+        "Producto": {
+          "Codigo": "11000299",
+          "Descripcion": "ADAPTADOR BW PIN - NQ PIN",
+          "UnidadMedida": "UND"
+        },
+        "Lote": "0000000000",
+        "StockInicial": 0,
+        "Ingresos": 2,
+        "Salidas": 0,
+        "StockFinal": 2,
+        "CantidadReservada": 0,
+        "Fecha": "2026-04-30",
+        "StockALaFecha": 2
+      },
+      {
+        "Almacen": {
+          "Codigo": "3047",
+          "Descripcion": "KHALEESI DD"
+        },
+        "Producto": {
+          "Codigo": "11000300",
+          "Descripcion": "ADAPTADOR BW PIN - HQ PIN",
+          "UnidadMedida": "UND"
+        },
+        "Lote": "0000000000",
+        "StockInicial": 4,
+        "Ingresos": 0,
+        "Salidas": 0,
+        "StockFinal": 4,
+        "CantidadReservada": 0,
+        "Fecha": "2026-04-30",
+        "StockALaFecha": 4
+      },
+      {
+        "Almacen": {
+          "Codigo": "3047",
+          "Descripcion": "KHALEESI DD"
+        },
+        "Producto": {
+          "Codigo": "11000301",
+          "Descripcion": "ADAPTADOR BW PIN - HWT PIN",
+          "UnidadMedida": "UND"
+        },
+        "Lote": "0000000000",
+        "StockInicial": 1,
+        "Ingresos": 0,
+        "Salidas": 0,
+        "StockFinal": 1,
+        "CantidadReservada": 0,
+        "Fecha": "2026-04-30",
+        "StockALaFecha": 1
+      },
+      {
+        "Almacen": {
+          "Codigo": "3047",
+          "Descripcion": "KHALEESI DD"
+        },
+        "Producto": {
+          "Codigo": "11000316",
+          "Descripcion": "DRILLING PAPER LCM",
+          "UnidadMedida": "BOL"
+        },
+        "Lote": "0000000000",
+        "StockInicial": 4,
+        "Ingresos": 0,
+        "Salidas": 0,
+        "StockFinal": 4,
+        "CantidadReservada": 0,
+        "Fecha": "2026-04-30",
+        "StockALaFecha": 4
+      },
+      {
+        "Almacen": {
+          "Codigo": "3047",
+          "Descripcion": "KHALEESI DD"
+        },
+        "Producto": {
+          "Codigo": "11000395",
+          "Descripcion": "LOWER LATCH BODY HQ 104957",
+          "UnidadMedida": "UND"
+        },
+        "Lote": "0000000000",
+        "StockInicial": 4,
+        "Ingresos": 0,
+        "Salidas": 0,
+        "StockFinal": 4,
+        "CantidadReservada": 0,
+        "Fecha": "2026-04-30",
+        "StockALaFecha": 4
+      }
+    ]
+  }
+}

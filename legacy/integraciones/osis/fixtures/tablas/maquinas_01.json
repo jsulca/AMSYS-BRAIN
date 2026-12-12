@@ -1,0 +1,866 @@
+[
+    {
+        "idMaqpri": "10BC110",
+        "descriMaqpri": "10BC110 - 10BC110 1307 BOOSTER COMPRESSOR N/S MAQUINA 1307137 N/S MOTOR 6VF20298"
+    },
+    {
+        "idMaqpri": "10BC110",
+        "descriMaqpri": "10BC110 - BOOSTER ETZKI  (INDU)"
+    },
+    {
+        "idMaqpri": "10BC107",
+        "descriMaqpri": "10BC107 - BOOSTER Hurricane 1400/1000"
+    },
+    {
+        "idMaqpri": "BC109",
+        "descriMaqpri": "BC109 - BOOSTER HURRICANE 1400/1000"
+    },
+    {
+        "idMaqpri": "10BC109",
+        "descriMaqpri": "10BC109 - BOOSTER HURRICANE 1400/1000 - J/D"
+    },
+    {
+        "idMaqpri": "10BC101",
+        "descriMaqpri": "10BC101 - BOOSTER Hurricane 1400/1000 - J/D"
+    },
+    {
+        "idMaqpri": "10BC102",
+        "descriMaqpri": "10BC102 - BOOSTER Hurricane 1400/1000 - J/D"
+    },
+    {
+        "idMaqpri": "10BC103",
+        "descriMaqpri": "10BC103 - BOOSTER Hurricane 1400/1000 - J/D"
+    },
+    {
+        "idMaqpri": "10BC104",
+        "descriMaqpri": "10BC104 - BOOSTER Hurricane 1400/1000 - J/D"
+    },
+    {
+        "idMaqpri": "10BC106",
+        "descriMaqpri": "10BC106 - BOOSTER Hurricane 2400/1000 - CAT"
+    },
+    {
+        "idMaqpri": "10AT113",
+        "descriMaqpri": "10AT113 - CAMA BAJA"
+    },
+    {
+        "idMaqpri": "10AT108",
+        "descriMaqpri": "10AT108 - CAMA BAJA"
+    },
+    {
+        "idMaqpri": "10AT112",
+        "descriMaqpri": "10AT112 - CAMA BAJA A6S 970  CHASIS 1W8A11E38AS000240  MARCA WITZCO CHALLENGER B"
+    },
+    {
+        "idMaqpri": "10AT106",
+        "descriMaqpri": "10AT106 - CAMA BAJA B6D SERIE 13197 SEMI REMOLQUE MARCA LIASA"
+    },
+    {
+        "idMaqpri": "CSAK0001",
+        "descriMaqpri": "CSAK0001 - CAMARA SUMERGIBLE GEOVISION DE LUXE OI-4263"
+    },
+    {
+        "idMaqpri": "10AK113",
+        "descriMaqpri": "10AK113 - CAMION CISTERNA HINO FM26 6X4 PLACA-B1F-903"
+    },
+    {
+        "idMaqpri": "10AK119",
+        "descriMaqpri": "10AK119 - CAMION CISTERNA INTERNATIONAL 4300 SBA 4X2 PLACA BOC-855"
+    },
+    {
+        "idMaqpri": "10AK120",
+        "descriMaqpri": "10AK120 - CAMION CISTERNA INTERNATIONAL 4300 SBA 4X2 PLACA BOC-856"
+    },
+    {
+        "idMaqpri": "10AK114",
+        "descriMaqpri": "10AK114 - CAMION CISTERNA-VENDIDO"
+    },
+    {
+        "idMaqpri": "10AK115",
+        "descriMaqpri": "10AK115 - CAMION CISTERNA-VENDIDO"
+    },
+    {
+        "idMaqpri": "10AK116",
+        "descriMaqpri": "10AK116 - CAMION CISTERNA-VENDIDO"
+    },
+    {
+        "idMaqpri": "10AK117",
+        "descriMaqpri": "10AK117 - CAMION CISTERNA-VENDIDO"
+    },
+    {
+        "idMaqpri": "10AK112",
+        "descriMaqpri": "10AK112 - CAMION CISTERNA-VENDIDO"
+    },
+    {
+        "idMaqpri": "10AL116",
+        "descriMaqpri": "10AL116 - CAMION FURGON HYUNDAI C5O-806"
+    },
+    {
+        "idMaqpri": "10AK108",
+        "descriMaqpri": "10AK108 - CAMION GRUA"
+    },
+    {
+        "idMaqpri": "10AK128",
+        "descriMaqpri": "10AK128 - CAMION GRUA / D9D-829"
+    },
+    {
+        "idMaqpri": "10AK111",
+        "descriMaqpri": "10AK111 - CAMION GRUA INTERNATIONAL 7600 SBA 6X4 - A7E-813"
+    },
+    {
+        "idMaqpri": "10AK121",
+        "descriMaqpri": "10AK121 - CAMION GRUA INTERNATIONAL 7600 SBA 6X4 PLACA B0Q-870"
+    },
+    {
+        "idMaqpri": "10AK126",
+        "descriMaqpri": "10AK126 - CAMION GRUA INTERNATIONAL 7600 SBA 6X4 PLACA D6R-890"
+    },
+    {
+        "idMaqpri": "10AKD02",
+        "descriMaqpri": "10AKD02 - CAMION GRUA LT-8513 TANDEM VIN 2FZHAWDC06AV17449(PANAMA)"
+    },
+    {
+        "idMaqpri": "10AK132",
+        "descriMaqpri": "10AK132 - CAMION INTERNATIONAL. HV607 SBA 6X4 SER 3HAEKTAT6PL140248"
+    },
+    {
+        "idMaqpri": "10AK110",
+        "descriMaqpri": "10AK110 - CAMION PLATAFORMA"
+    },
+    {
+        "idMaqpri": "10AT103",
+        "descriMaqpri": "10AT103 - CAMION PLATAFORMA"
+    },
+    {
+        "idMaqpri": "10AK124",
+        "descriMaqpri": "10AK124 - CAMION PLATAFORMA / D6R-820"
+    },
+    {
+        "idMaqpri": "10AK122",
+        "descriMaqpri": "10AK122 - CAMION PLATAFORMA DODGE RAM 5500"
+    },
+    {
+        "idMaqpri": "10AK123",
+        "descriMaqpri": "10AK123 - CAMION PLATAFORMA DODGE RAM 5500 PLACA D4G-912"
+    },
+    {
+        "idMaqpri": "10AK131",
+        "descriMaqpri": "10AK131 - CAMION PLATAFORMA HINO DUTRO 4 FULL"
+    },
+    {
+        "idMaqpri": "10AK125",
+        "descriMaqpri": "10AK125 - CAMION PLATAFORMA INTER 4400 B3Y-797"
+    },
+    {
+        "idMaqpri": "10AK118",
+        "descriMaqpri": "10AK118 - CAMION PLATAFORMA INTERNATIONAL 4400 SBAX 6X4 - PLACA BOC-816"
+    },
+    {
+        "idMaqpri": "10AK133",
+        "descriMaqpri": "10AK133 - CAMION RÍGIDO VOLVO FMX 8X4 R MUELLES E5/ GR PALFINGER PK65002/CBD-760"
+    },
+    {
+        "idMaqpri": "10AL120",
+        "descriMaqpri": "10AL120 - CAMIONETA TOYOTA HILUX 4X4 DOBLE CABINA"
+    },
+    {
+        "idMaqpri": "10AL121",
+        "descriMaqpri": "10AL121 - CAMIONETA TOYOTA HILUX 4X4 DOBLE CABINA"
+    },
+    {
+        "idMaqpri": "10AC010",
+        "descriMaqpri": "10AC010 - COMPRESOR AUXILIAR SULLAIR  900XHHDTO  20/12 N/S 201111170129"
+    },
+    {
+        "idMaqpri": "10AC021",
+        "descriMaqpri": "10AC021 - COMPRESOR DE TORNILLO ELGI ( INDIO )"
+    },
+    {
+        "idMaqpri": "AC021",
+        "descriMaqpri": "AC021 - COMPRESOR ELGI 1200CFM/350PSI N/S MAQUINA BYFD232823"
+    },
+    {
+        "idMaqpri": "CM001",
+        "descriMaqpri": "CM001 - COMPRESOR SULLAIR MODELO 2012 / SERIE 201106210017"
+    },
+    {
+        "idMaqpri": "AC011",
+        "descriMaqpri": "AC011 - COMPRESORA DE AIRE 1300-1525 XH/A N/S 2016112200 (PANAMA)"
+    },
+    {
+        "idMaqpri": "10AC013",
+        "descriMaqpri": "10AC013 - COMPRESORA DE AIRE ATLAS COPCO N/S YA3-063370-70649069"
+    },
+    {
+        "idMaqpri": "10AC008",
+        "descriMaqpri": "10AC008 - COMPRESORA DE AIRE NCA-27-24-GSD  900/350 N/S 9222"
+    },
+    {
+        "idMaqpri": "10AC009",
+        "descriMaqpri": "10AC009 - COMPRESORA DE AIRE SULLAIR  1150 XH / 350 PSI N/S 201106300099"
+    },
+    {
+        "idMaqpri": "10AC001",
+        "descriMaqpri": "10AC001 - COMPRESORA DE AIRE SULLAIR  1150 XH / 350 PSI N/S 487493"
+    },
+    {
+        "idMaqpri": "10AC012",
+        "descriMaqpri": "10AC012 - COMPRESORA DE AIRE SULLAIR  900/1150CXHDTQ-CA3 N/S 200809040052"
+    },
+    {
+        "idMaqpri": "10AC014",
+        "descriMaqpri": "10AC014 - COMPRESORA DE AIRE SULLAIR 1150XHH/1350XHOF"
+    },
+    {
+        "idMaqpri": "10AC018",
+        "descriMaqpri": "10AC018 - COMPRESORA DE AIRE SULLAIR 1150XHH/1350XHOF / 200612270084"
+    },
+    {
+        "idMaqpri": "10AC005",
+        "descriMaqpri": "10AC005 - COMPRESORA DE AIRE SULLAIR 500 / 350-VENDIDO"
+    },
+    {
+        "idMaqpri": "10AC007",
+        "descriMaqpri": "10AC007 - COMPRESORA DE AIRE Sullair 900 / 350"
+    },
+    {
+        "idMaqpri": "10AC003",
+        "descriMaqpri": "10AC003 - COMPRESORA DE AIRE Sullair 900 / 350"
+    },
+    {
+        "idMaqpri": "10AC004",
+        "descriMaqpri": "10AC004 - COMPRESORA DE AIRE Sullair 900 / 350"
+    },
+    {
+        "idMaqpri": "10AC002",
+        "descriMaqpri": "10AC002 - COMPRESORA DE AIRE SULLAIR 900 / 350-VENDIDO"
+    },
+    {
+        "idMaqpri": "10AC017",
+        "descriMaqpri": "10AC017 - COMPRESORA DE AIRE SULLAIR MOD 1150XHH/1350XHOF S/N 200612280055"
+    },
+    {
+        "idMaqpri": "10AC020",
+        "descriMaqpri": "10AC020 - COMPRESORA DE AIRE SULLAIR MOD DC1350-500  S/N  201307120069"
+    },
+    {
+        "idMaqpri": "10AC019",
+        "descriMaqpri": "10AC019 - COMPRESORA DE AIRE SULLAIR MOD DC1350-500  S/N 201306190026"
+    },
+    {
+        "idMaqpri": "10AKD43",
+        "descriMaqpri": "10AKD43 - ERFORADORA DIAMANTINA BOART LONGYEAR LF 90D N/S 2024- 620"
+    },
+    {
+        "idMaqpri": "10GE005",
+        "descriMaqpri": "10GE005 - GENERADOR DIESEL INSONORO DHY6000SE HYUNDAI"
+    },
+    {
+        "idMaqpri": "10GE004",
+        "descriMaqpri": "10GE004 - GRUPO ELECTROGENO"
+    },
+    {
+        "idMaqpri": "10GE003",
+        "descriMaqpri": "10GE003 - GRUPO ELECTROGENO VOLVO LEROY SOMER MOD RVL76"
+    },
+    {
+        "idMaqpri": "10ND001",
+        "descriMaqpri": "10ND001 - MAQUINA DE SOLDAR PARA PROCESO MIG MAG ODELO: XMT 425 MARCA MILLER"
+    },
+    {
+        "idMaqpri": "10AKD37",
+        "descriMaqpri": "10AKD37 - MAQUINA DURALITE MODELO T800N SERIE DL202084 - AK-D37"
+    },
+    {
+        "idMaqpri": "10AT105",
+        "descriMaqpri": "10AT105 - MONTACARGA"
+    },
+    {
+        "idMaqpri": "10MW005",
+        "descriMaqpri": "10MW005 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW006",
+        "descriMaqpri": "10MW006 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW007",
+        "descriMaqpri": "10MW007 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW008",
+        "descriMaqpri": "10MW008 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW009",
+        "descriMaqpri": "10MW009 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW010",
+        "descriMaqpri": "10MW010 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW011",
+        "descriMaqpri": "10MW011 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW012",
+        "descriMaqpri": "10MW012 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW013",
+        "descriMaqpri": "10MW013 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW014",
+        "descriMaqpri": "10MW014 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW015",
+        "descriMaqpri": "10MW015 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW016",
+        "descriMaqpri": "10MW016 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW017",
+        "descriMaqpri": "10MW017 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW018",
+        "descriMaqpri": "10MW018 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW019",
+        "descriMaqpri": "10MW019 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW020",
+        "descriMaqpri": "10MW020 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW021",
+        "descriMaqpri": "10MW021 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW022",
+        "descriMaqpri": "10MW022 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW023",
+        "descriMaqpri": "10MW023 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW024",
+        "descriMaqpri": "10MW024 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW025",
+        "descriMaqpri": "10MW025 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW028",
+        "descriMaqpri": "10MW028 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW029",
+        "descriMaqpri": "10MW029 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW030",
+        "descriMaqpri": "10MW030 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW031",
+        "descriMaqpri": "10MW031 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW032",
+        "descriMaqpri": "10MW032 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW033",
+        "descriMaqpri": "10MW033 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW034",
+        "descriMaqpri": "10MW034 - MOTOSOLDADORA MILLER"
+    },
+    {
+        "idMaqpri": "10MW038",
+        "descriMaqpri": "10MW038 - MOTOSOLDADORA MILLER  BOB CAT 250 MH230452R"
+    },
+    {
+        "idMaqpri": "10MW040",
+        "descriMaqpri": "10MW040 - MOTOSOLDADORA MILLER BIG BLUE 400 CX CC  MH411525R"
+    },
+    {
+        "idMaqpri": "10MW039",
+        "descriMaqpri": "10MW039 - MOTOSOLDADORA MILLER BIG BLUE 400 CX CC  MJ020738R"
+    },
+    {
+        "idMaqpri": "10MW037",
+        "descriMaqpri": "10MW037 - MOTOSOLDADORA MILLER BIG BLUE 400 CX CC  N/S MH161199R"
+    },
+    {
+        "idMaqpri": "10MW041",
+        "descriMaqpri": "10MW041 - MOTOSOLDADORA MILLER BIG BLUE 400 XPRO G7P20175 MODELO C1.5"
+    },
+    {
+        "idMaqpri": "10MW035",
+        "descriMaqpri": "10MW035 - MOTOSOLDADORA MILLER N/S MC060301R"
+    },
+    {
+        "idMaqpri": "MW047",
+        "descriMaqpri": "MW047 - MOTOSOLDADORA SHINDAIWA DGW400DMK"
+    },
+    {
+        "idMaqpri": "MW050",
+        "descriMaqpri": "MW050 - MOTOSOLDADORA SHINDAIWA DGW400DMK N/S W02401 001594"
+    },
+    {
+        "idMaqpri": "MW051",
+        "descriMaqpri": "MW051 - MOTOSOLDADORA SHINDAIWA DGW400DMK N/S W02401 001595"
+    },
+    {
+        "idMaqpri": "MW046",
+        "descriMaqpri": "MW046 - MOTOSOLDADORA SHINDAIWA DGW400DMK N/S W02401-618"
+    },
+    {
+        "idMaqpri": "10MW044",
+        "descriMaqpri": "10MW044 - MOTOSOLDADORA SHINDAIWA DGW400DMK S/N W02401 / 000619"
+    },
+    {
+        "idMaqpri": "MW042",
+        "descriMaqpri": "MW042 - MOTOSOLDADORA SHINDAIWA DGW400DMK-S1 / W02401 000617"
+    },
+    {
+        "idMaqpri": "10MW048",
+        "descriMaqpri": "10MW048 - MOTOSOLDADORA SHINDAIWA DGW500DM"
+    },
+    {
+        "idMaqpri": "10AKD35",
+        "descriMaqpri": "10AKD35 - PERFORADORA DE DD DURALITE T800N N/S DL201503"
+    },
+    {
+        "idMaqpri": "10AKD30",
+        "descriMaqpri": "10AKD30 - PERFORADORA DE DD DURALITE T800N N/S DL201701"
+    },
+    {
+        "idMaqpri": "10AKD33",
+        "descriMaqpri": "10AKD33 - PERFORADORA DE DD DURALITE T800N N/S DL201701"
+    },
+    {
+        "idMaqpri": "10AKD36",
+        "descriMaqpri": "10AKD36 - PERFORADORA DE DD DURALITE T800N N/S DL202003"
+    },
+    {
+        "idMaqpri": "AK-D36",
+        "descriMaqpri": "AK-D36 - PERFORADORA DE DD DURALITE T800N N/S DL202003"
+    },
+    {
+        "idMaqpri": "10AKD27",
+        "descriMaqpri": "10AKD27 - PERFORADORA DE DD EDM 2000 EXPLORATION DRILL MASTERS"
+    },
+    {
+        "idMaqpri": "10AKD28",
+        "descriMaqpri": "10AKD28 - PERFORADORA DE DD EDM 2000 EXPLORATION DRILL MASTERS"
+    },
+    {
+        "idMaqpri": "10AKD38",
+        "descriMaqpri": "10AKD38 - PERFORADORA DE DD EMH 720"
+    },
+    {
+        "idMaqpri": "10AKD14",
+        "descriMaqpri": "10AKD14 - PERFORADORA DE DD SANDVIK DE710"
+    },
+    {
+        "idMaqpri": "10AKD15",
+        "descriMaqpri": "10AKD15 - PERFORADORA DE DD SANDVIK DE710"
+    },
+    {
+        "idMaqpri": "10AKD16",
+        "descriMaqpri": "10AKD16 - PERFORADORA DE DD SANDVIK DE710"
+    },
+    {
+        "idMaqpri": "10AKD17",
+        "descriMaqpri": "10AKD17 - PERFORADORA DE DD SANDVIK DE710"
+    },
+    {
+        "idMaqpri": "10AKD19",
+        "descriMaqpri": "10AKD19 - PERFORADORA DE DD SANDVIK DE710"
+    },
+    {
+        "idMaqpri": "10AKD20",
+        "descriMaqpri": "10AKD20 - PERFORADORA DE DD SANDVIK DE710"
+    },
+    {
+        "idMaqpri": "10AKD10",
+        "descriMaqpri": "10AKD10 - PERFORADORA DE DD SANDVIK DE710"
+    },
+    {
+        "idMaqpri": "10AKD11",
+        "descriMaqpri": "10AKD11 - PERFORADORA DE DD SANDVIK DE710"
+    },
+    {
+        "idMaqpri": "10AKD03",
+        "descriMaqpri": "10AKD03 - PERFORADORA DE DD SANDVIK DE710 N/S"
+    },
+    {
+        "idMaqpri": "10AKD32",
+        "descriMaqpri": "10AKD32 - PERFORADORA DE DD SANDVIK DE710 N/S DE710-450-12"
+    },
+    {
+        "idMaqpri": "10AKD04",
+        "descriMaqpri": "10AKD04 - PERFORADORA DE DD SANDVIK DE710 N/S DLS-8507"
+    },
+    {
+        "idMaqpri": "10AKD12",
+        "descriMaqpri": "10AKD12 - PERFORADORA DE DD SANDVIK DE740"
+    },
+    {
+        "idMaqpri": "10AKD13",
+        "descriMaqpri": "10AKD13 - PERFORADORA DE DD SANDVIK DE740"
+    },
+    {
+        "idMaqpri": "10AKD31",
+        "descriMaqpri": "10AKD31 - PERFORADORA DE DD SANDVIK DE740"
+    },
+    {
+        "idMaqpri": "10AKD21",
+        "descriMaqpri": "10AKD21 - PERFORADORA DE DD SANDVIK DE740"
+    },
+    {
+        "idMaqpri": "10AKD22",
+        "descriMaqpri": "10AKD22 - PERFORADORA DE DD SANDVIK DE740"
+    },
+    {
+        "idMaqpri": "10AKD02",
+        "descriMaqpri": "10AKD02 - PERFORADORA DE DD UDR - 200DLS"
+    },
+    {
+        "idMaqpri": "10AKD05",
+        "descriMaqpri": "10AKD05 - PERFORADORA DE DD UDR - 200DLS"
+    },
+    {
+        "idMaqpri": "10AKD06",
+        "descriMaqpri": "10AKD06 - PERFORADORA DE DD UDR - 200DLS"
+    },
+    {
+        "idMaqpri": "10AKD07",
+        "descriMaqpri": "10AKD07 - PERFORADORA DE DD UDR - 200DLS"
+    },
+    {
+        "idMaqpri": "10AKD39",
+        "descriMaqpri": "10AKD39 - PERFORADORA DE DD UDR - 200DLS"
+    },
+    {
+        "idMaqpri": "10AK213",
+        "descriMaqpri": "10AK213 - PERFORADORA DE RC EDM HRX 40 TRACK MOUNT N/S HXR40-18-003"
+    },
+    {
+        "idMaqpri": "10AK209",
+        "descriMaqpri": "10AK209 - PERFORADORA DE RC Foremost W-750 Prospector"
+    },
+    {
+        "idMaqpri": "10AKS05",
+        "descriMaqpri": "10AKS05 - PERFORADORA DE RC NEUMATICA SCHRAMM 685 WS -D TRUCK MOUNT J112-3694"
+    },
+    {
+        "idMaqpri": "10AKS09",
+        "descriMaqpri": "10AKS09 - PERFORADORA DE RC NEUMATICA SCHRAMM 685 WS-C TRUCK MOUNT N/S J124-B111"
+    },
+    {
+        "idMaqpri": "10AKS02",
+        "descriMaqpri": "10AKS02 - PERFORADORA DE RC NEUMATICA SCHRAMM T-660 H TRUCK MOUNT"
+    },
+    {
+        "idMaqpri": "10AKS01",
+        "descriMaqpri": "10AKS01 - PERFORADORA DE RC ORUGAS SCHRAMM 660 HD TRACK MOUNT N/S J122-3462"
+    },
+    {
+        "idMaqpri": "10AKW07",
+        "descriMaqpri": "10AKW07 - PERFORADORA DE WW DE FOREMOST DR12 26P-80/24-900"
+    },
+    {
+        "idMaqpri": "10AKW04",
+        "descriMaqpri": "10AKW04 - PERFORADORA DE WW FOREMOST DR12/26P-80/24-900"
+    },
+    {
+        "idMaqpri": "10AKW05",
+        "descriMaqpri": "10AKW05 - PERFORADORA DE WW FOREMOST DR12/26P-80/24-900"
+    },
+    {
+        "idMaqpri": "10AKW03",
+        "descriMaqpri": "10AKW03 - PERFORADORA DE WW FOREMOST DR24 N/S 102589"
+    },
+    {
+        "idMaqpri": "10AKW08",
+        "descriMaqpri": "10AKW08 - PERFORADORA DE WW FOREMOST DR24HD MOD DR-12126P-80I24HD-900/350 KENWOR"
+    },
+    {
+        "idMaqpri": "10AKW02",
+        "descriMaqpri": "10AKW02 - PERFORADORA DE WW Foremost Dual Rotary DR12/26P-80/24HD-900"
+    },
+    {
+        "idMaqpri": "10AKW01",
+        "descriMaqpri": "10AKW01 - PERFORADORA DE WW FOREMOST DUAL ROTARY DR12/29D"
+    },
+    {
+        "idMaqpri": "10AKD44",
+        "descriMaqpri": "10AKD44 - PERFORADORA DIAMANTINA  BOART LONGYEAR LF230 N/S 2024-490"
+    },
+    {
+        "idMaqpri": "10AKD42",
+        "descriMaqpri": "10AKD42 - PERFORADORA DIAMANTINA BOART LONGYEAR LF 90D N/S 2024-615"
+    },
+    {
+        "idMaqpri": "10AKD41",
+        "descriMaqpri": "10AKD41 - PERFORADORA DIAMANTINA SANDVICK DE740 N/S DE740-041"
+    },
+    {
+        "idMaqpri": "10AKD47",
+        "descriMaqpri": "10AKD47 - PERFORADORA DIAMANTINA SCX DE 712 N/S DE712 - 059"
+    },
+    {
+        "idMaqpri": "10AKD45",
+        "descriMaqpri": "10AKD45 - PERFORADORA DIAMANTINA SCX DE712 N/S DE712-056"
+    },
+    {
+        "idMaqpri": "10AKD46",
+        "descriMaqpri": "10AKD46 - PERFORADORA DIAMANTINA SCX DE712 N/S DE712-057"
+    },
+    {
+        "idMaqpri": "10AKD40",
+        "descriMaqpri": "10AKD40 - PERFORADORA EMH 720-HD"
+    },
+    {
+        "idMaqpri": "10AK214",
+        "descriMaqpri": "10AK214 - PERFORADORA HORIZONTAK IDM-HD40"
+    },
+    {
+        "idMaqpri": "AKP01",
+        "descriMaqpri": "AKP01 - PERFORADORA PRAKLA RB 50 FM #223 SOBRE CAMION TGS 33.4(PANAMA)"
+    },
+    {
+        "idMaqpri": "10AK215",
+        "descriMaqpri": "10AK215 - PERFORADORA RC MODELO APEX 65 EN CAMION KENWORTH T880"
+    },
+    {
+        "idMaqpri": "10AKS10",
+        "descriMaqpri": "10AKS10 - PERFORADORA RC NEUMATICA 660 HD TRUCK MOUNT S/N J22-3463"
+    },
+    {
+        "idMaqpri": "10AT107",
+        "descriMaqpri": "10AT107 - PLATAFORMA"
+    },
+    {
+        "idMaqpri": "10PLF04",
+        "descriMaqpri": "10PLF04 - PLATAFORMA (INDU)"
+    },
+    {
+        "idMaqpri": "10AT104",
+        "descriMaqpri": "10AT104 - PLATAFORMA CISTERNA"
+    },
+    {
+        "idMaqpri": "10AT109",
+        "descriMaqpri": "10AT109 - REMOLCADOR"
+    },
+    {
+        "idMaqpri": "10AT110",
+        "descriMaqpri": "10AT110 - REMOLCADOR"
+    },
+    {
+        "idMaqpri": "10AT101",
+        "descriMaqpri": "10AT101 - REMOLCADOR"
+    },
+    {
+        "idMaqpri": "10AT102",
+        "descriMaqpri": "10AT102 - REMOLCADOR"
+    },
+    {
+        "idMaqpri": "10AT111",
+        "descriMaqpri": "10AT111 - REMOLCADOR INTERNATIONAL 7600 - B35-945"
+    },
+    {
+        "idMaqpri": "10UB006",
+        "descriMaqpri": "10UB006 - UNIDAD DE BOMBEO KUBOTA"
+    },
+    {
+        "idMaqpri": "10UB007",
+        "descriMaqpri": "10UB007 - UNIDAD DE BOMBEO KUBOTA"
+    },
+    {
+        "idMaqpri": "10UB018",
+        "descriMaqpri": "10UB018 - UNIDAD DE BOMBEO KUBOTA"
+    },
+    {
+        "idMaqpri": "10UB019",
+        "descriMaqpri": "10UB019 - UNIDAD DE BOMBEO KUBOTA"
+    },
+    {
+        "idMaqpri": "10UB020",
+        "descriMaqpri": "10UB020 - UNIDAD DE BOMBEO KUBOTA"
+    },
+    {
+        "idMaqpri": "10UB021",
+        "descriMaqpri": "10UB021 - UNIDAD DE BOMBEO KUBOTA"
+    },
+    {
+        "idMaqpri": "10UB022",
+        "descriMaqpri": "10UB022 - UNIDAD DE BOMBEO KUBOTA"
+    },
+    {
+        "idMaqpri": "10UB005",
+        "descriMaqpri": "10UB005 - UNIDAD DE BOMBEO LISTER PETER"
+    },
+    {
+        "idMaqpri": "10UB029",
+        "descriMaqpri": "10UB029 - UNIDAD DE BOMBEO LISTER PETER UB029"
+    },
+    {
+        "idMaqpri": "10UB008",
+        "descriMaqpri": "10UB008 - UNIDAD DE BOMBEO LISTER PETTER"
+    },
+    {
+        "idMaqpri": "10UB011",
+        "descriMaqpri": "10UB011 - UNIDAD DE BOMBEO LISTER PETTER"
+    },
+    {
+        "idMaqpri": "10UB012",
+        "descriMaqpri": "10UB012 - UNIDAD DE BOMBEO LISTER PETTER"
+    },
+    {
+        "idMaqpri": "10UB014",
+        "descriMaqpri": "10UB014 - UNIDAD DE BOMBEO LISTER PETTER"
+    },
+    {
+        "idMaqpri": "10UB015",
+        "descriMaqpri": "10UB015 - UNIDAD DE BOMBEO LISTER PETTER"
+    },
+    {
+        "idMaqpri": "10UB016",
+        "descriMaqpri": "10UB016 - UNIDAD DE BOMBEO LISTER PETTER"
+    },
+    {
+        "idMaqpri": "10UB017",
+        "descriMaqpri": "10UB017 - UNIDAD DE BOMBEO LISTER PETTER"
+    },
+    {
+        "idMaqpri": "10UB002",
+        "descriMaqpri": "10UB002 - UNIDAD DE BOMBEO LISTER PETTER"
+    },
+    {
+        "idMaqpri": "10UB004",
+        "descriMaqpri": "10UB004 - UNIDAD DE BOMBEO LISTER PETTER"
+    },
+    {
+        "idMaqpri": "10UB028",
+        "descriMaqpri": "10UB028 - UNIDAD DE BOMBEO LISTER PETTER 17001075TR3A8"
+    },
+    {
+        "idMaqpri": "10UB026",
+        "descriMaqpri": "10UB026 - UNIDAD DE BOMBEO YANMAR"
+    },
+    {
+        "idMaqpri": "10VA-M02",
+        "descriMaqpri": "10VA-M02 - VEHICULO DE APOYO EN ORUGAS DURALITE MULE 2.0 SERIAL N°  DLM 202002"
+    },
+    {
+        "idMaqpri": "10AK100",
+        "descriMaqpri": "10AK100 - VEHICULO DE APOYO NEUMATICO Foremost Support Vehicle W750"
+    },
+    {
+        "idMaqpri": "10AK103",
+        "descriMaqpri": "10AK103 - VEHICULO DE APOYO NEUMATICO Foremost Support Vehicle W750"
+    },
+    {
+        "idMaqpri": "10AK104",
+        "descriMaqpri": "10AK104 - VEHICULO DE APOYO NEUMATICO Foremost Support Vehicle W750"
+    },
+    {
+        "idMaqpri": "10AK106",
+        "descriMaqpri": "10AK106 - VEHICULO DE APOYO NEUMATICO Foremost Support Vehicle W750"
+    },
+    {
+        "idMaqpri": "10AK127",
+        "descriMaqpri": "10AK127 - VEHICULO DE APOYO NEUMATICO SUPPORT VEHICLE"
+    },
+    {
+        "idMaqpri": "10VA-M01",
+        "descriMaqpri": "10VA-M01 - VEHICULO DE APOYO ORUGAS DURALITE MULE DLM201901"
+    },
+    {
+        "idMaqpri": "10AKM15",
+        "descriMaqpri": "10AKM15 - VEHICULO DE APOYO ORUGAS MBST-800BB N/S 4049(ALQUILADA EN PANAMA)"
+    },
+    {
+        "idMaqpri": "AKM17",
+        "descriMaqpri": "AKM17 - VEHICULO DE APOYO ORUGAS MOROOKA MST 300"
+    },
+    {
+        "idMaqpri": "10AKM03",
+        "descriMaqpri": "10AKM03 - VEHICULO DE APOYO ORUGAS Morooka-1500"
+    },
+    {
+        "idMaqpri": "10AKM05",
+        "descriMaqpri": "10AKM05 - VEHICULO DE APOYO ORUGAS MOROOKA-1500 NCA"
+    },
+    {
+        "idMaqpri": "10AKM06",
+        "descriMaqpri": "10AKM06 - VEHICULO DE APOYO ORUGAS Morooka-1500 NCA"
+    },
+    {
+        "idMaqpri": "10AKM12",
+        "descriMaqpri": "10AKM12 - VEHICULO DE APOYO ORUGAS Morooka-1500 NCA"
+    },
+    {
+        "idMaqpri": "10AKM13",
+        "descriMaqpri": "10AKM13 - VEHICULO DE APOYO ORUGAS Morooka-1500 NCA"
+    },
+    {
+        "idMaqpri": "10AKM14",
+        "descriMaqpri": "10AKM14 - VEHICULO DE APOYO ORUGAS Morooka-1500 NCA"
+    },
+    {
+        "idMaqpri": "10AKM09",
+        "descriMaqpri": "10AKM09 - VEHICULO DE APOYO ORUGAS Morooka-2200"
+    },
+    {
+        "idMaqpri": "10AKM10",
+        "descriMaqpri": "10AKM10 - VEHICULO DE APOYO ORUGAS Morooka-2200"
+    },
+    {
+        "idMaqpri": "10AKM11",
+        "descriMaqpri": "10AKM11 - VEHICULO DE APOYO ORUGAS Morooka-2200"
+    },
+    {
+        "idMaqpri": "10AKM01",
+        "descriMaqpri": "10AKM01 - VEHICULO DE APOYO ORUGAS Morooka-600"
+    },
+    {
+        "idMaqpri": "10AKM02",
+        "descriMaqpri": "10AKM02 - VEHICULO DE APOYO ORUGAS Morooka-800"
+    },
+    {
+        "idMaqpri": "10AKM04",
+        "descriMaqpri": "10AKM04 - VEHICULO DE APOYO ORUGAS Morooka-800"
+    },
+    {
+        "idMaqpri": "10AKM07",
+        "descriMaqpri": "10AKM07 - VEHICULO DE APOYO ORUGAS Morooka-800"
+    },
+    {
+        "idMaqpri": "10AKM08",
+        "descriMaqpri": "10AKM08 - VEHICULO DE APOYO ORUGAS Morooka-800"
+    },
+    {
+        "idMaqpri": "10AKT01",
+        "descriMaqpri": "10AKT01 - VEHICULO DE APOYO ORUGAS VEHICULO DE APOYO SOBRE ORUGAS 12T"
+    },
+    {
+        "idMaqpri": "10AKUTV01",
+        "descriMaqpri": "10AKUTV01 - VEHICULO UTV - CVT 4 X 4 SEGWAY MOD. SGW1000F-U3  VIN HOMUBWX54S800306"
+    }
+]

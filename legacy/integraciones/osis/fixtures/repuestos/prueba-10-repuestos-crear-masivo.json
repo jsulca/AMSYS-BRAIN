@@ -1,0 +1,106 @@
+{
+  "prueba": "10-repuestos-crear-masivo",
+  "request": "POST mantto/orden-mantenimiento-repuestos/crear-masivo",
+  "body": {
+    "IdCia": "01",
+    "Anio": "2026",
+    "Mes": "12",
+    "NumeroOrden": "2026120004",
+    "Items": [
+      {
+        "Material": {
+          "Codigo": "21001666"
+        },
+        "CantidadSolicitada": 1,
+        "Descripcion": "SET DE BROCAS 19 PZAS  PARA TALADRO 1/2",
+        "NumeroParte": "",
+        "DescripcionAdicional": "Prueba masiva AMSYS",
+        "CostoEstimado": {
+          "Unitario": 0
+        }
+      },
+      {
+        "Material": {
+          "Codigo": "21001685"
+        },
+        "CantidadSolicitada": 1,
+        "Descripcion": "LLAVE FRANCESA DE 12 pulg. STANLEY",
+        "NumeroParte": "",
+        "DescripcionAdicional": "Prueba masiva AMSYS",
+        "CostoEstimado": {
+          "Unitario": 0
+        }
+      }
+    ]
+  },
+  "status": 201,
+  "ms": 675,
+  "response": [
+    {
+      "IdCia": "01",
+      "Anio": "2026",
+      "Mes": "12",
+      "NumeroOrden": "2026120004",
+      "Item": "00001",
+      "Material": {
+        "Codigo": "21001666",
+        "Descripcion": "SET DE BROCAS 19 PZAS  PARA TALADRO 1/2",
+        "UnidadMedida": "UND"
+      },
+      "Descripcion": "SET DE BROCAS 19 PZAS  PARA TALADRO 1/2",
+      "NumeroParte": "",
+      "DescripcionAdicional": "Prueba masiva AMSYS",
+      "CantidadSolicitada": 1,
+      "CantidadAtendida": null,
+      "CantidadPedida": 0,
+      "CantidadSolicitadaRequerimiento": null,
+      "CantidadReservada": 0,
+      "CantidadValorizada": null,
+      "NroSolServicio": null,
+      "CostoEstimado": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "CostoReal": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "Activo": true,
+      "UsuarioModificacion": "amsysqas",
+      "FechaModificacion": "2026-12-12T10:44:20.757Z"
+    },
+    {
+      "IdCia": "01",
+      "Anio": "2026",
+      "Mes": "12",
+      "NumeroOrden": "2026120004",
+      "Item": "00002",
+      "Material": {
+        "Codigo": "21001685",
+        "Descripcion": "LLAVE FRANCESA DE 12\" STANLEY",
+        "UnidadMedida": "UND"
+      },
+      "Descripcion": "LLAVE FRANCESA DE 12 pulg. STANLEY",
+      "NumeroParte": "",
+      "DescripcionAdicional": "Prueba masiva AMSYS",
+      "CantidadSolicitada": 1,
+      "CantidadAtendida": null,
+      "CantidadPedida": 0,
+      "CantidadSolicitadaRequerimiento": null,
+      "CantidadReservada": 0,
+      "CantidadValorizada": null,
+      "NroSolServicio": null,
+      "CostoEstimado": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "CostoReal": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "Activo": true,
+      "UsuarioModificacion": "amsysqas",
+      "FechaModificacion": "2026-12-12T10:44:20.76Z"
+    }
+  ]
+}

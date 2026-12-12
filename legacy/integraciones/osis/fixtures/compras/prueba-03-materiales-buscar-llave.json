@@ -1,0 +1,64 @@
+{
+  "prueba": "03-materiales-buscar-llave",
+  "request": "GET compras/material/listar-paginado/01/1/10?Buscar=llave",
+  "body": null,
+  "status": 200,
+  "ms": 1049,
+  "response": {
+    "TotalRegistros": 351,
+    "Pagina": 1,
+    "RegistrosPagina": 10,
+    "Registros": [
+      {
+        "Codigo": "10000171",
+        "Descripcion": "LLAVE D/CORREA-FAJA 12(48\") 31365 RIDGID",
+        "GrupoArticulo": "Herramientas Mecánicas"
+      },
+      {
+        "Codigo": "10000180",
+        "Descripcion": "LLAVE PARA TRICONO DE 5 ½\"",
+        "GrupoArticulo": "Herramientas Mecánicas"
+      },
+      {
+        "Codigo": "10000181",
+        "Descripcion": "LLAVE PARA TRICONO DE 3 7/8\"",
+        "GrupoArticulo": "Herramientas Mecánicas"
+      },
+      {
+        "Codigo": "11000233",
+        "Descripcion": "LLAVE U MANUAL PARA BARRA DE PERF DE 4\"",
+        "GrupoArticulo": "Accesorio de Perforación RC Diámetro 4\""
+      },
+      {
+        "Codigo": "11000542",
+        "Descripcion": "LLAVE DE TUBO INTERIOR HQ PN 12-21-461",
+        "GrupoArticulo": "Accesorio de Perforación DD HQ"
+      },
+      {
+        "Codigo": "11000625",
+        "Descripcion": "LLAVE DE PRENSA 1/4 PARA OVAL SLEEVE (NICOPRESS)",
+        "GrupoArticulo": "Accesorio de Perforación DD Cables -Hoisting tool"
+      },
+      {
+        "Codigo": "11000627",
+        "Descripcion": "LLAVE DE PRENSA 3/16 PARA OVAL SLEEVE (NICOPRESS)",
+        "GrupoArticulo": "Accesorio de Perforación DD Cables -Hoisting tool"
+      },
+      {
+        "Codigo": "11001088",
+        "Descripcion": "LLAVE U MANUAL DE 4 1/2\" FABER LARGA",
+        "GrupoArticulo": "Accesorio de Perforación RC Diámetro 4½\""
+      },
+      {
+        "Codigo": "11001089",
+        "Descripcion": "LLAVE U MANUAL DE 4 1/2\" FABER CORTA",
+        "GrupoArticulo": "Accesorio de Perforación RC Diámetro 4½\""
+      },
+      {
+        "Codigo": "11001092",
+        "Descripcion": "LLAVE  U PARA BARRA PERFORACION  SILPRO 7\" 660 X 384 X 38 MM INT. 164MM",
+        "GrupoArticulo": "Accesorio de Perforación RC Diámetro 5½\" a más"
+      }
+    ]
+  }
+}

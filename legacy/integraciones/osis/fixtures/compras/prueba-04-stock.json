@@ -1,0 +1,204 @@
+{
+  "prueba": "04-stock",
+  "request": "GET almacenes/stock/consulta-paginado/01/01/2026/04/1/10",
+  "body": null,
+  "status": 200,
+  "ms": 1989,
+  "response": {
+    "TotalRegistros": 11448,
+    "Pagina": 1,
+    "RegistrosPagina": 10,
+    "Registros": [
+      {
+        "Almacen": {
+          "Codigo": "0001",
+          "Descripcion": "ALMACEN PRINCIPAL LIMA"
+        },
+        "Producto": {
+          "Codigo": "10000006",
+          "Descripcion": "TAPA PRESION 2\"",
+          "UnidadMedida": "UND"
+        },
+        "Lote": "0000000000",
+        "StockInicial": 19,
+        "Ingresos": 0,
+        "Salidas": 0,
+        "StockFinal": 19,
+        "CantidadReservada": 0,
+        "Fecha": "2026-04-30",
+        "StockALaFecha": 19
+      },
+      {
+        "Almacen": {
+          "Codigo": "0001",
+          "Descripcion": "ALMACEN PRINCIPAL LIMA"
+        },
+        "Producto": {
+          "Codigo": "10000058",
+          "Descripcion": "DISCO DE JEBE  STUFFING BOX HQ (WASHER CABLE GUIDE 3/16)",
+          "UnidadMedida": "UND"
+        },
+        "Lote": "0000000000",
+        "StockInicial": 0,
+        "Ingresos": 10,
+        "Salidas": 10,
+        "StockFinal": 0,
+        "CantidadReservada": 0,
+        "Fecha": "2026-04-30",
+        "StockALaFecha": 0
+      },
+      {
+        "Almacen": {
+          "Codigo": "0001",
+          "Descripcion": "ALMACEN PRINCIPAL LIMA"
+        },
+        "Producto": {
+          "Codigo": "10000059",
+          "Descripcion": "DISCO DE METAL STUFFING BOX HQ (PACKING CABLEE 3/16)",
+          "UnidadMedida": "UND"
+        },
+        "Lote": "0000000000",
+        "StockInicial": 8,
+        "Ingresos": 10,
+        "Salidas": 18,
+        "StockFinal": 0,
+        "CantidadReservada": 0,
+        "Fecha": "2026-04-30",
+        "StockALaFecha": 0
+      },
+      {
+        "Almacen": {
+          "Codigo": "0001",
+          "Descripcion": "ALMACEN PRINCIPAL LIMA"
+        },
+        "Producto": {
+          "Codigo": "10000060",
+          "Descripcion": "UNION DE BRONCE COMPLETO P/MANG 3/16\"",
+          "UnidadMedida": "UND"
+        },
+        "Lote": "0000000000",
+        "StockInicial": 10,
+        "Ingresos": 0,
+        "Salidas": 0,
+        "StockFinal": 10,
+        "CantidadReservada": 0,
+        "Fecha": "2026-04-30",
+        "StockALaFecha": 10
+      },
+      {
+        "Almacen": {
+          "Codigo": "0001",
+          "Descripcion": "ALMACEN PRINCIPAL LIMA"
+        },
+        "Producto": {
+          "Codigo": "10000069",
+          "Descripcion": "MANGUERA  AZUL 2\" 1160 PSI S/CONEX",
+          "UnidadMedida": "MT."
+        },
+        "Lote": "0000000000",
+        "StockInicial": 0,
+        "Ingresos": 15,
+        "Salidas": 15,
+        "StockFinal": 0,
+        "CantidadReservada": 0,
+        "Fecha": "2026-04-30",
+        "StockALaFecha": 0
+      },
+      {
+        "Almacen": {
+          "Codigo": "0001",
+          "Descripcion": "ALMACEN PRINCIPAL LIMA"
+        },
+        "Producto": {
+          "Codigo": "10000092",
+          "Descripcion": "SIKA #3",
+          "UnidadMedida": "BAL"
+        },
+        "Lote": "0000000000",
+        "StockInicial": 6,
+        "Ingresos": 0,
+        "Salidas": 0,
+        "StockFinal": 6,
+        "CantidadReservada": 0,
+        "Fecha": "2026-04-30",
+        "StockALaFecha": 6
+      },
+      {
+        "Almacen": {
+          "Codigo": "0001",
+          "Descripcion": "ALMACEN PRINCIPAL LIMA"
+        },
+        "Producto": {
+          "Codigo": "10000106",
+          "Descripcion": "TAPA METALICA PARA CASING DE 8\"",
+          "UnidadMedida": "UND"
+        },
+        "Lote": "0000000000",
+        "StockInicial": 1,
+        "Ingresos": 0,
+        "Salidas": 0,
+        "StockFinal": 1,
+        "CantidadReservada": 0,
+        "Fecha": "2026-04-30",
+        "StockALaFecha": 1
+      },
+      {
+        "Almacen": {
+          "Codigo": "0001",
+          "Descripcion": "ALMACEN PRINCIPAL LIMA"
+        },
+        "Producto": {
+          "Codigo": "10000111",
+          "Descripcion": "BROCA HOLE OPENER N125 15\" WITH 7\"",
+          "UnidadMedida": "UND"
+        },
+        "Lote": "0000000000",
+        "StockInicial": 0,
+        "Ingresos": 1,
+        "Salidas": 1,
+        "StockFinal": 0,
+        "CantidadReservada": 0,
+        "Fecha": "2026-04-30",
+        "StockALaFecha": 0
+      },
+      {
+        "Almacen": {
+          "Codigo": "0001",
+          "Descripcion": "ALMACEN PRINCIPAL LIMA"
+        },
+        "Producto": {
+          "Codigo": "10000131",
+          "Descripcion": "BAREL EXTENDER NQ REFLEX",
+          "UnidadMedida": "UND"
+        },
+        "Lote": "0000000000",
+        "StockInicial": 1,
+        "Ingresos": 0,
+        "Salidas": 0,
+        "StockFinal": 1,
+        "CantidadReservada": 0,
+        "Fecha": "2026-04-30",
+        "StockALaFecha": 1
+      },
+      {
+        "Almacen": {
+          "Codigo": "0001",
+          "Descripcion": "ALMACEN PRINCIPAL LIMA"
+        },
+        "Producto": {
+          "Codigo": "10000151",
+          "Descripcion": "WELL TAPE",
+          "UnidadMedida": "UND"
+        },
+        "Lote": "0000000000",
+        "StockInicial": 10,
+        "Ingresos": 0,
+        "Salidas": 0,
+        "StockFinal": 10,
+        "CantidadReservada": 0,
+        "Fecha": "2026-04-30",
+        "StockALaFecha": 10
+      }
+    ]
+  }
+}

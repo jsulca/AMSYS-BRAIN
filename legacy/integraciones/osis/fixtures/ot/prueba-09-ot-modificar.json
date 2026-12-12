@@ -1,0 +1,68 @@
+{
+  "prueba": "09-ot-modificar",
+  "request": "PUT mantto/orden-mantenimiento/modificar",
+  "body": {
+    "IdCia": "01",
+    "Anio": "2026",
+    "Mes": "12",
+    "FechaEmision": "2026-12-04",
+    "NumeroOrden": "2026120004",
+    "NivelMaquina": {
+      "Codigo": "10AKD05"
+    },
+    "CentroCosto": {
+      "Codigo": "100100"
+    },
+    "Descripcion": "Cambio de filtro de aire",
+    "Prioridad": {
+      "Codigo": "001"
+    },
+    "SolicitadoPor": {
+      "Codigo": "00002915"
+    },
+    "FechaInicioEstimada": "2026-12-05",
+    "FechaInicioReal": "2026-12-05",
+    "CausaFalla": {
+      "Codigo": "001"
+    },
+    "Almacen": {
+      "Codigo": "0001"
+    },
+    "Observacion": "Prueba modificar desde AMSYS",
+    "TipoMantenimiento": {
+      "Codigo": "001"
+    },
+    "ClaseOrden": {
+      "Codigo": "001"
+    },
+    "NaturalezaFalla": {
+      "Codigo": "001"
+    },
+    "EquipoTrabajo": {
+      "Codigo": "001"
+    },
+    "GrupoPlaneamiento": {
+      "Codigo": "001"
+    },
+    "ClasificacionNivel": {
+      "Codigo": "001"
+    },
+    "Ubicacion": {
+      "Codigo": "033"
+    },
+    "CostoEstimado": {
+      "Total": 1,
+      "Materiales": 1,
+      "Varios": 1,
+      "Otros": 1,
+      "ManoObra": 1,
+      "Terceros": 1,
+      "OtraManoObra": 1
+    }
+  },
+  "status": 400,
+  "ms": 409,
+  "response": {
+    "message": "Falta AprobadoPor (Aprobador)"
+  }
+}

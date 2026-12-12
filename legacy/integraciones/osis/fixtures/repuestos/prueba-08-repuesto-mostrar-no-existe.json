@@ -1,0 +1,10 @@
+{
+  "prueba": "08-repuesto-mostrar-no-existe",
+  "request": "GET mantto/orden-mantenimiento-repuestos/mostrar/01/2017/10/2017100067/99999",
+  "body": null,
+  "status": 404,
+  "ms": 444,
+  "response": {
+    "message": "No se encontró el ítem 99999 de la orden 2017100067"
+  }
+}

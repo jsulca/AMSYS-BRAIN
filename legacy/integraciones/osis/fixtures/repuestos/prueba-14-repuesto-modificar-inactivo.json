@@ -1,0 +1,60 @@
+{
+  "prueba": "14-repuesto-modificar-inactivo",
+  "request": "PUT mantto/orden-mantenimiento-repuestos/modificar",
+  "body": {
+    "IdCia": "01",
+    "Anio": "2026",
+    "Mes": "12",
+    "NumeroOrden": "2026120004",
+    "Item": "00003",
+    "Material": {
+      "Codigo": "21001519",
+      "Descripcion": "LLAVE TORX JGOx8PZS T9-T40 STANLEY",
+      "UnidadMedida": "SET"
+    },
+    "Descripcion": "LLAVE TORX JGOx8PZS T9-T40 STANLEY",
+    "NumeroParte": "",
+    "DescripcionAdicional": "Prueba modificar AMSYS",
+    "CantidadSolicitada": 3,
+    "CostoEstimado": {
+      "Unitario": 9.78,
+      "Total": 19.56
+    },
+    "Activo": false
+  },
+  "status": 200,
+  "ms": 605,
+  "response": {
+    "IdCia": "01",
+    "Anio": "2026",
+    "Mes": "12",
+    "NumeroOrden": "2026120004",
+    "Item": "00003",
+    "Material": {
+      "Codigo": "21001519",
+      "Descripcion": "LLAVE TORX JGOx8PZS T9-T40 STANLEY",
+      "UnidadMedida": "SET"
+    },
+    "Descripcion": "LLAVE TORX JGOx8PZS T9-T40 STANLEY",
+    "NumeroParte": null,
+    "DescripcionAdicional": "Prueba modificar AMSYS",
+    "CantidadSolicitada": 3,
+    "CantidadAtendida": null,
+    "CantidadPedida": 0,
+    "CantidadSolicitadaRequerimiento": null,
+    "CantidadReservada": 0,
+    "CantidadValorizada": null,
+    "NroSolServicio": null,
+    "CostoEstimado": {
+      "Unitario": 9.78,
+      "Total": 19.56
+    },
+    "CostoReal": {
+      "Unitario": 0,
+      "Total": 0
+    },
+    "Activo": true,
+    "UsuarioModificacion": "amsysqas",
+    "FechaModificacion": "2026-12-12T10:44:23.073Z"
+  }
+}

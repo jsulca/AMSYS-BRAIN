@@ -1,0 +1,438 @@
+{
+  "prueba": "06-repuestos-listar-ejemplo",
+  "request": "GET mantto/orden-mantenimiento-repuestos/listar/01/2017/10/2017100067",
+  "body": null,
+  "status": 200,
+  "ms": 439,
+  "response": [
+    {
+      "IdCia": "01",
+      "Anio": "2017",
+      "Mes": "10",
+      "NumeroOrden": "2017100067",
+      "Item": "00001",
+      "Material": {
+        "Codigo": "21000028",
+        "Descripcion": "ACEITE PARA MOTOR 15W40 20L / RIMULA R4 15W40",
+        "UnidadMedida": "BAL"
+      },
+      "Descripcion": "ACEITE PARA MOTOR 15W40 20L / RIMULA R4 15W40",
+      "NumeroParte": "",
+      "DescripcionAdicional": null,
+      "CantidadSolicitada": 2,
+      "CantidadAtendida": 1,
+      "CantidadPedida": 2,
+      "CantidadSolicitadaRequerimiento": null,
+      "CantidadReservada": 0,
+      "CantidadValorizada": null,
+      "NroSolServicio": null,
+      "CostoEstimado": {
+        "Unitario": 12.75,
+        "Total": 25.5
+      },
+      "CostoReal": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "Activo": true,
+      "UsuarioModificacion": "usucliente1",
+      "FechaModificacion": "2026-12-10T12:54:48.803Z"
+    },
+    {
+      "IdCia": "01",
+      "Anio": "2017",
+      "Mes": "10",
+      "NumeroOrden": "2017100067",
+      "Item": "00002",
+      "Material": {
+        "Codigo": "21000515",
+        "Descripcion": "FILTRO ACEITE LF691A-P554005/P554105",
+        "UnidadMedida": "UND"
+      },
+      "Descripcion": "FILTRO ACEITE LF691A-P554005/P554105",
+      "NumeroParte": "",
+      "DescripcionAdicional": null,
+      "CantidadSolicitada": 1,
+      "CantidadAtendida": 1,
+      "CantidadPedida": 1,
+      "CantidadSolicitadaRequerimiento": null,
+      "CantidadReservada": 0,
+      "CantidadValorizada": null,
+      "NroSolServicio": null,
+      "CostoEstimado": {
+        "Unitario": 1.91,
+        "Total": 1.91
+      },
+      "CostoReal": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "Activo": true,
+      "UsuarioModificacion": "usucliente1",
+      "FechaModificacion": "2026-12-10T12:54:48.93Z"
+    },
+    {
+      "IdCia": "01",
+      "Anio": "2017",
+      "Mes": "10",
+      "NumeroOrden": "2017100067",
+      "Item": "00003",
+      "Material": {
+        "Codigo": "21001583",
+        "Descripcion": "FILTRO PETROLEO DR24 CAT 1R-0749/P551311/FF5319",
+        "UnidadMedida": "UND"
+      },
+      "Descripcion": "FILTRO PETROLEO DR24 CAT 1R-0749/P551311",
+      "NumeroParte": "",
+      "DescripcionAdicional": null,
+      "CantidadSolicitada": 1,
+      "CantidadAtendida": 1,
+      "CantidadPedida": 1,
+      "CantidadSolicitadaRequerimiento": null,
+      "CantidadReservada": 0,
+      "CantidadValorizada": null,
+      "NroSolServicio": null,
+      "CostoEstimado": {
+        "Unitario": 5.76,
+        "Total": 5.76
+      },
+      "CostoReal": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "Activo": true,
+      "UsuarioModificacion": "usucliente1",
+      "FechaModificacion": "2026-12-10T12:54:49.03Z"
+    },
+    {
+      "IdCia": "01",
+      "Anio": "2017",
+      "Mes": "10",
+      "NumeroOrden": "2017100067",
+      "Item": "00004",
+      "Material": {
+        "Codigo": "21001582",
+        "Descripcion": "FILT SEPAR AGUA P551746",
+        "UnidadMedida": "UND"
+      },
+      "Descripcion": "FILT SEPAR AGUA 133-5673/P551746",
+      "NumeroParte": "",
+      "DescripcionAdicional": null,
+      "CantidadSolicitada": 1,
+      "CantidadAtendida": 1,
+      "CantidadPedida": 1,
+      "CantidadSolicitadaRequerimiento": null,
+      "CantidadReservada": 0,
+      "CantidadValorizada": null,
+      "NroSolServicio": null,
+      "CostoEstimado": {
+        "Unitario": 8.97,
+        "Total": 8.97
+      },
+      "CostoReal": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "Activo": true,
+      "UsuarioModificacion": "usucliente1",
+      "FechaModificacion": "2026-12-10T12:54:49.14Z"
+    },
+    {
+      "IdCia": "01",
+      "Anio": "2017",
+      "Mes": "10",
+      "NumeroOrden": "2017100067",
+      "Item": "00005",
+      "Material": {
+        "Codigo": "21000577",
+        "Descripcion": "FILT REFRIGERANTE WF2071/P554071/P552071",
+        "UnidadMedida": "UND"
+      },
+      "Descripcion": "FILT REFRIGERANTE WF2071/P554071/P552071",
+      "NumeroParte": "",
+      "DescripcionAdicional": null,
+      "CantidadSolicitada": 1,
+      "CantidadAtendida": 1,
+      "CantidadPedida": 1,
+      "CantidadSolicitadaRequerimiento": null,
+      "CantidadReservada": 0,
+      "CantidadValorizada": null,
+      "NroSolServicio": null,
+      "CostoEstimado": {
+        "Unitario": 0.05,
+        "Total": 0.05
+      },
+      "CostoReal": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "Activo": true,
+      "UsuarioModificacion": "usucliente1",
+      "FechaModificacion": "2026-12-10T12:54:49.257Z"
+    },
+    {
+      "IdCia": "01",
+      "Anio": "2017",
+      "Mes": "10",
+      "NumeroOrden": "2017100067",
+      "Item": "00006",
+      "Material": {
+        "Codigo": "21000263",
+        "Descripcion": "FILT AIR PR AF25544/02250021-238/P619372",
+        "UnidadMedida": "UND"
+      },
+      "Descripcion": "FILT AIR PR AF25544/02250021-238/P619372",
+      "NumeroParte": "",
+      "DescripcionAdicional": null,
+      "CantidadSolicitada": 2,
+      "CantidadAtendida": 1,
+      "CantidadPedida": 2,
+      "CantidadSolicitadaRequerimiento": null,
+      "CantidadReservada": 0,
+      "CantidadValorizada": null,
+      "NroSolServicio": null,
+      "CostoEstimado": {
+        "Unitario": 83.41,
+        "Total": 166.82
+      },
+      "CostoReal": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "Activo": true,
+      "UsuarioModificacion": "usucliente1",
+      "FechaModificacion": "2026-12-10T12:54:49.37Z"
+    },
+    {
+      "IdCia": "01",
+      "Anio": "2017",
+      "Mes": "10",
+      "NumeroOrden": "2017100067",
+      "Item": "00007",
+      "Material": {
+        "Codigo": "21005918",
+        "Descripcion": "COALESING FILTER SULLAIR 02250058-441",
+        "UnidadMedida": "UND"
+      },
+      "Descripcion": "MOISTURE SEPARATOR 02250058-441",
+      "NumeroParte": "",
+      "DescripcionAdicional": null,
+      "CantidadSolicitada": 1,
+      "CantidadAtendida": 1,
+      "CantidadPedida": 1,
+      "CantidadSolicitadaRequerimiento": null,
+      "CantidadReservada": 0,
+      "CantidadValorizada": null,
+      "NroSolServicio": null,
+      "CostoEstimado": {
+        "Unitario": 43.1,
+        "Total": 43.1
+      },
+      "CostoReal": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "Activo": true,
+      "UsuarioModificacion": "usucliente1",
+      "FechaModificacion": "2026-12-10T12:54:49.55Z"
+    },
+    {
+      "IdCia": "01",
+      "Anio": "2017",
+      "Mes": "10",
+      "NumeroOrden": "2017100067",
+      "Item": "00008",
+      "Material": {
+        "Codigo": "21006449",
+        "Descripcion": "KIT DE SELLOS CHUCK P/ CABEZL PQ 7702018",
+        "UnidadMedida": "UND"
+      },
+      "Descripcion": "KIT DE SELLOS CHUNK P/CABEZAL",
+      "NumeroParte": "",
+      "DescripcionAdicional": null,
+      "CantidadSolicitada": 2,
+      "CantidadAtendida": null,
+      "CantidadPedida": 2,
+      "CantidadSolicitadaRequerimiento": null,
+      "CantidadReservada": 0,
+      "CantidadValorizada": null,
+      "NroSolServicio": null,
+      "CostoEstimado": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "CostoReal": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "Activo": true,
+      "UsuarioModificacion": "usucliente1",
+      "FechaModificacion": "2026-12-10T12:54:49.863Z"
+    },
+    {
+      "IdCia": "01",
+      "Anio": "2017",
+      "Mes": "10",
+      "NumeroOrden": "2017100067",
+      "Item": "00009",
+      "Material": {
+        "Codigo": "21006230",
+        "Descripcion": "THRUST BEARNG PD27210BE/ PD22873AX/ 7702021 / 51134MP",
+        "UnidadMedida": "UND"
+      },
+      "Descripcion": "THRUST BEARNG PD27210BE/ PD22873AX/ 7702021 / 51134MP",
+      "NumeroParte": "",
+      "DescripcionAdicional": null,
+      "CantidadSolicitada": 1,
+      "CantidadAtendida": null,
+      "CantidadPedida": 1,
+      "CantidadSolicitadaRequerimiento": null,
+      "CantidadReservada": 0,
+      "CantidadValorizada": null,
+      "NroSolServicio": null,
+      "CostoEstimado": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "CostoReal": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "Activo": true,
+      "UsuarioModificacion": "usucliente1",
+      "FechaModificacion": "2026-12-10T12:54:50.123Z"
+    },
+    {
+      "IdCia": "01",
+      "Anio": "2017",
+      "Mes": "10",
+      "NumeroOrden": "2017100067",
+      "Item": "00010",
+      "Material": {
+        "Codigo": "21006402",
+        "Descripcion": "SPEED SLEEVE PD22893M/PD27210AW / 7701050 / PN018-019/ SKF CR9958,CR99862",
+        "UnidadMedida": "UND"
+      },
+      "Descripcion": "SPEED SLEEVE PD22893M/PD27210AW / 7701050 / PN018-019/ SKF CR9958,CR99862",
+      "NumeroParte": "",
+      "DescripcionAdicional": null,
+      "CantidadSolicitada": 1,
+      "CantidadAtendida": null,
+      "CantidadPedida": 1,
+      "CantidadSolicitadaRequerimiento": null,
+      "CantidadReservada": 0,
+      "CantidadValorizada": null,
+      "NroSolServicio": null,
+      "CostoEstimado": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "CostoReal": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "Activo": true,
+      "UsuarioModificacion": "usucliente1",
+      "FechaModificacion": "2026-12-10T12:54:50.41Z"
+    },
+    {
+      "IdCia": "01",
+      "Anio": "2017",
+      "Mes": "10",
+      "NumeroOrden": "2017100067",
+      "Item": "00011",
+      "Material": {
+        "Codigo": "21001519",
+        "Descripcion": "LLAVE TORX JGOx8PZS T9-T40 STANLEY",
+        "UnidadMedida": "SET"
+      },
+      "Descripcion": "LLAVE TORX JGOx8PZS T9-T40 STANLEY",
+      "NumeroParte": null,
+      "DescripcionAdicional": "Cambio a las 350 horas",
+      "CantidadSolicitada": 3,
+      "CantidadAtendida": null,
+      "CantidadPedida": 3,
+      "CantidadSolicitadaRequerimiento": null,
+      "CantidadReservada": 0,
+      "CantidadValorizada": null,
+      "NroSolServicio": null,
+      "CostoEstimado": {
+        "Unitario": 9.78,
+        "Total": 19.56
+      },
+      "CostoReal": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "Activo": true,
+      "UsuarioModificacion": "usucliente1",
+      "FechaModificacion": "2026-12-10T12:54:50.687Z"
+    },
+    {
+      "IdCia": "01",
+      "Anio": "2017",
+      "Mes": "10",
+      "NumeroOrden": "2017100067",
+      "Item": "00012",
+      "Material": {
+        "Codigo": "21001666",
+        "Descripcion": "SET DE BROCAS 19 PZAS  PARA TALADRO 1/2",
+        "UnidadMedida": "UND"
+      },
+      "Descripcion": "SET DE BROCAS 19 PZAS  PARA TALADRO 1/2",
+      "NumeroParte": "",
+      "DescripcionAdicional": "Prueba de Creación Masiva",
+      "CantidadSolicitada": 1,
+      "CantidadAtendida": null,
+      "CantidadPedida": 1,
+      "CantidadSolicitadaRequerimiento": null,
+      "CantidadReservada": 0,
+      "CantidadValorizada": null,
+      "NroSolServicio": null,
+      "CostoEstimado": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "CostoReal": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "Activo": true,
+      "UsuarioModificacion": "usucliente1",
+      "FechaModificacion": "2026-12-10T12:54:50.963Z"
+    },
+    {
+      "IdCia": "01",
+      "Anio": "2017",
+      "Mes": "10",
+      "NumeroOrden": "2017100067",
+      "Item": "00013",
+      "Material": {
+        "Codigo": "21001685",
+        "Descripcion": "LLAVE FRANCESA DE 12\" STANLEY",
+        "UnidadMedida": "UND"
+      },
+      "Descripcion": "LLAVE FRANCESA DE 12 pulg. STANLEY",
+      "NumeroParte": "",
+      "DescripcionAdicional": "Prueba de Creación Masiva",
+      "CantidadSolicitada": 1,
+      "CantidadAtendida": null,
+      "CantidadPedida": 1,
+      "CantidadSolicitadaRequerimiento": null,
+      "CantidadReservada": 0,
+      "CantidadValorizada": null,
+      "NroSolServicio": null,
+      "CostoEstimado": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "CostoReal": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "Activo": true,
+      "UsuarioModificacion": "usucliente1",
+      "FechaModificacion": "2026-12-10T12:54:51.157Z"
+    }
+  ]
+}

@@ -1,0 +1,770 @@
+[
+    {
+        "idCencosto": "10AA1D0000",
+        "descriCencosto": "10AA1D0000 - DIAMANTINA - ANGLO AMERICAN QUELLAVECO S.A."
+    },
+    {
+        "idCencosto": "10AA1QC000",
+        "descriCencosto": "10AA1QC000 - ANGLO AMERICAN QUELLAVECO S.A. - CORTADERA"
+    },
+    {
+        "idCencosto": "10AA2W0000",
+        "descriCencosto": "10AA2W0000 - POZOS DE AGUA - QUELLAVECO - ANGLO AMERICAN 2025"
+    },
+    {
+        "idCencosto": "10AA300000",
+        "descriCencosto": "10AA300000 - ANGLO AMERICAN QUELLAVECO  S.A. - GEOLOGIA"
+    },
+    {
+        "idCencosto": "10AA3H0000",
+        "descriCencosto": "10AA3H0000 - HORIZONTAL - ANGLO AMERICAN QUELLAVECO S.A."
+    },
+    {
+        "idCencosto": "10AA400000",
+        "descriCencosto": "10AA400000 - ANGLO AMERICAN QUELLAVECO  S.A. - GEOTECNIA-HIDROLOGIA"
+    },
+    {
+        "idCencosto": "10AA621305",
+        "descriCencosto": "10AA621305 - AK-213 QUELLAVECO HORIZONTAL HIDROGEOLOGIA 010825-311225"
+    },
+    {
+        "idCencosto": "10AA621501",
+        "descriCencosto": "10AA621501 - AK-215 QUELLAVECO 280226 -311226"
+    },
+    {
+        "idCencosto": "10AA621502",
+        "descriCencosto": "10AA621502 - AK-215 QUELLAVECO  310326-311228"
+    },
+    {
+        "idCencosto": "10AA6D1211",
+        "descriCencosto": "10AA6D1211 - AK-D12 QUELLAVECO GEOLOGIA 011225- 311225 - ANGLO AMERICAN"
+    },
+    {
+        "idCencosto": "10AA6D2705",
+        "descriCencosto": "10AA6D2705 - AK-D27 QUELLAVECO HIDRO GEOTECNIA - 010825-31122025"
+    },
+    {
+        "idCencosto": "10AA6D3807",
+        "descriCencosto": "10AA6D3807 - AK-D38 QUELLAVECO CORTADERA - 181125 - 311225"
+    },
+    {
+        "idCencosto": "10AA6D4002",
+        "descriCencosto": "10AA6D4002 - AK-D40 QUELLAVECO CORTADERA 080626-311226"
+    },
+    {
+        "idCencosto": "10AA6D4502",
+        "descriCencosto": "10AA6D4502 - AK-D45 QUELLAVECO GEOLOGIA DD - 011225 - 311225"
+    },
+    {
+        "idCencosto": "10AA6D4602",
+        "descriCencosto": "10AA6D4602 - AK-D46 QUELLAVECO GEOTECNIA 010126-311226"
+    },
+    {
+        "idCencosto": "10AA6D4603",
+        "descriCencosto": "10AA6D4603 - AK-D46 QUELLAVECO CORTADERA 080926-311226"
+    },
+    {
+        "idCencosto": "10AA6D4701",
+        "descriCencosto": "10AA6D4701 - AK-D47 QUELLAVECO 11225-311225"
+    },
+    {
+        "idCencosto": "10AA6S0203",
+        "descriCencosto": "10AA6S0203 - AK-S02 QUELLAVECO GEOLOGIA 150325- 311228 - ANGLO AMERICAN"
+    },
+    {
+        "idCencosto": "10AA6S0204",
+        "descriCencosto": "10AA6S0204 - AK-S02 QUELLAVECO HIDROGEOLOGIA 150526- 311226 - ANGLO AMERI"
+    },
+    {
+        "idCencosto": "10AA6S0902",
+        "descriCencosto": "10AA6S0902 - AK-S09 QUELLAVECO HIDROGEOLOGIA 010426-311226"
+    },
+    {
+        "idCencosto": "10AA6W0301",
+        "descriCencosto": "10AA6W0301 - AK-W03 QUELLAVECO 150226-311226 - QUELLAVECO"
+    },
+    {
+        "idCencosto": "10AA6W0501",
+        "descriCencosto": "10AA6W0501 - AK-W05 310725-311225 - ANGLO AMERICAN"
+    },
+    {
+        "idCencosto": "10AAEMOS020",
+        "descriCencosto": "10AAEMOS020 - AK-S02 EMO QUELLAVECO"
+    },
+    {
+        "idCencosto": "10AAVTARC1",
+        "descriCencosto": "10AAVTARC1 - VENTA MATERIALES CIRCULACION REVERSO (AK-S02) - QUELLAVECO"
+    },
+    {
+        "idCencosto": "10AC6D3301",
+        "descriCencosto": "10AC6D3301 - AK-D33 ANTILLA -260226-311226 - ANTILLA"
+    },
+    {
+        "idCencosto": "10AC6D3601",
+        "descriCencosto": "10AC6D3601 - AK-D36 ANTILLA -010326-311226 - ANTILLA"
+    },
+    {
+        "idCencosto": "10AS6D3502",
+        "descriCencosto": "10AS6D3502 - AK-D35 BERENGUELA GEOTECNIA - 010526 - 311226"
+    },
+    {
+        "idCencosto": "10AS6D3503",
+        "descriCencosto": "10AS6D3503 - AK-D35 REFUGIO GEOLOGIA- 010826 - 311226"
+    },
+    {
+        "idCencosto": "10AS6D3701",
+        "descriCencosto": "10AS6D3701 - AK-D37 REFUGIO - AFTERMATH - 190626-190726"
+    },
+    {
+        "idCencosto": "10AS6D3702",
+        "descriCencosto": "10AS6D3702 - AK-D37 BERENGUELA GEOTECNIA- AFTERMATH - 010726-311226"
+    },
+    {
+        "idCencosto": "10AS6D3703",
+        "descriCencosto": "10AS6D3703 - AK-D37 BERENGUELA GEOLOGIA- AFTERMATH - 010726-311226"
+    },
+    {
+        "idCencosto": "10AT1DE002",
+        "descriCencosto": "10AT1DE002 - DIAMANTINA PDN SERVICIOS - COMPAÑIA MINERA ANTAMINA S.A."
+    },
+    {
+        "idCencosto": "10AT1SGD13",
+        "descriCencosto": "10AT1SGD13 - SEGURIDAD AK-D13 ANTAMINA"
+    },
+    {
+        "idCencosto": "10AT1STBD02",
+        "descriCencosto": "10AT1STBD02 - AK-D02 ANTAMINA - STAND BY"
+    },
+    {
+        "idCencosto": "10AT1STBD13",
+        "descriCencosto": "10AT1STBD13 - AK-D13 ANTAMINA - STAND BY"
+    },
+    {
+        "idCencosto": "10AT1STBD21",
+        "descriCencosto": "10AT1STBD21 - AK-D21 ANTAMINA - STAND BY"
+    },
+    {
+        "idCencosto": "10AT1STBD22",
+        "descriCencosto": "10AT1STBD22 - AK-D22 ANTAMINA - STAND BY"
+    },
+    {
+        "idCencosto": "10AT1STPDN",
+        "descriCencosto": "10AT1STPDN - DIAMANTINA ANTAMINA - STAND BY"
+    },
+    {
+        "idCencosto": "10AT1W0000",
+        "descriCencosto": "10AT1W0000 - POZO DE AGUA - COMPAÑIA MINERA ANTAMINA S.A."
+    },
+    {
+        "idCencosto": "10AT2W0000",
+        "descriCencosto": "10AT2W0000 - PIEZOMETRO - COMPAÑIA MINERA ANTAMINA S.A."
+    },
+    {
+        "idCencosto": "10AT621401",
+        "descriCencosto": "10AT621401 - AK-214 ANTAMINA HH 230826-310826"
+    },
+    {
+        "idCencosto": "10AT6D0215",
+        "descriCencosto": "10AT6D0215 - AK-D02 ANTAMINA DIAMANTINA - 010226-311226 - CIA. MINERA ANT"
+    },
+    {
+        "idCencosto": "10AT6D0216",
+        "descriCencosto": "10AT6D0216 - AK-D02 ANTAMINA PDN GEOTECNIA - 010326-311226 - CIA. MINERA"
+    },
+    {
+        "idCencosto": "10AT6D0319",
+        "descriCencosto": "10AT6D0319 - AK-D03 ANTAMINA PDN -VALLE C  - 011225-311225 - CIA. MINERA"
+    },
+    {
+        "idCencosto": "10AT6D1307",
+        "descriCencosto": "10AT6D1307 - AK-D13 ANTAMINA PDN GEOTECNIA - 010626-311226-CIA. MINERA AN"
+    },
+    {
+        "idCencosto": "10AT6D1308",
+        "descriCencosto": "10AT6D1308 - AK-D13 ANTAMINA HIDROGEOLOGIA - 201026-311226-CIA. MINERA AN"
+    },
+    {
+        "idCencosto": "10AT6D2001",
+        "descriCencosto": "10AT6D2001 - AK-D20 ANTAMINA VALLE C- 010226-311226- ANTAMINA S.A."
+    },
+    {
+        "idCencosto": "10AT6D2104",
+        "descriCencosto": "10AT6D2104 - AK-D21 ANTAMINA DIAMANTINA PDN- 010626-311226 - CIA. MINERA"
+    },
+    {
+        "idCencosto": "10AT6D2206",
+        "descriCencosto": "10AT6D2206 - AK-D22 ANTAMINA PDN GEOTECNIA - 010226-311226 - CIA. MINERA"
+    },
+    {
+        "idCencosto": "10AT6D4402",
+        "descriCencosto": "10AT6D4402 - AK-D44 ANTAMINA DIAMANTINA PDN - 010226-311226 - MINERA ANTA"
+    },
+    {
+        "idCencosto": "10AT6W0232",
+        "descriCencosto": "10AT6W0232 - AK-W02 ANTAMINA POZOS MUESTREO 160825-311225"
+    },
+    {
+        "idCencosto": "10AT6W0233",
+        "descriCencosto": "10AT6W0233 - AK-W02 ANTAMINA POZOS INTERCEPCION 110226-311226"
+    },
+    {
+        "idCencosto": "10AT6W0801",
+        "descriCencosto": "10AT6W0801 - AK-W08 ANTAMINA POZOS 150226-311226"
+    },
+    {
+        "idCencosto": "10AT6W0802",
+        "descriCencosto": "10AT6W0802 - AK-W08 ANTAMINA PILOTO 100426-311226"
+    },
+    {
+        "idCencosto": "10AT6W0804",
+        "descriCencosto": "10AT6W0804 - AK-W08 ANTAMINA WW PIEZOMETRO 150526-311226"
+    },
+    {
+        "idCencosto": "10AT6W0805",
+        "descriCencosto": "10AT6W0805 - AK-W08 ANTAMINA INCLINOMETRO - 150626-311226"
+    },
+    {
+        "idCencosto": "10AT6WOR10",
+        "descriCencosto": "10AT6WOR10 -   AK-WOR PUMP ANTAMINA - 010325-311225- CIA. MINERA ANTAMINA"
+    },
+    {
+        "idCencosto": "10ATEMOD20",
+        "descriCencosto": "10ATEMOD20 - AK-D20 EMO ANTAMINA"
+    },
+    {
+        "idCencosto": "10ATEMOD44",
+        "descriCencosto": "10ATEMOD44 - AK-D44 EMO ANTAMINA"
+    },
+    {
+        "idCencosto": "10ATEMOW08",
+        "descriCencosto": "10ATEMOW08 - EMO AK-W08 ANTAMINA HIDRO"
+    },
+    {
+        "idCencosto": "10AZ1D0000",
+        "descriCencosto": "10AZ1D0000 - KHALEESI DIAMANTINA - MOLINO AZUL"
+    },
+    {
+        "idCencosto": "10AZ6D1701",
+        "descriCencosto": "10AZ6D1701 - AK-D17 KHALEESI 310725 - 311225 - MOLINO AZUL SAC"
+    },
+    {
+        "idCencosto": "10BB1STB209",
+        "descriCencosto": "10BB1STB209 - AK-209 CHALCOBAMBA - STAND BY"
+    },
+    {
+        "idCencosto": "10BB1STB214",
+        "descriCencosto": "10BB1STB214 - AK-214 FERROBAMBA - STAND BY"
+    },
+    {
+        "idCencosto": "10BB1STBD42",
+        "descriCencosto": "10BB1STBD42 - AK-D42-FERROBAMBA- STAND BY"
+    },
+    {
+        "idCencosto": "10BB1STBD43",
+        "descriCencosto": "10BB1STBD43 - AK-D43-FERROBAMBA- STAND BY"
+    },
+    {
+        "idCencosto": "10BB3S0000",
+        "descriCencosto": "10BB3S0000 - CIRCULACION REVERSA- MINERA LAS BAMBAS S.A. 2024"
+    },
+    {
+        "idCencosto": "10BB620903",
+        "descriCencosto": "10BB620903 - AK-209 CHALCOBAMBA - 010226-311226 - MINERA LAS BAMBAS S.A."
+    },
+    {
+        "idCencosto": "10BB621403",
+        "descriCencosto": "10BB621403 - AK-214 FERROBAMBA  010226-311226 - MINERA LAS BAMBAS S.A."
+    },
+    {
+        "idCencosto": "10BB6D3902",
+        "descriCencosto": "10BB6D3902 - AK-D39 CHALCOBAMBA INFILL 010326-311226"
+    },
+    {
+        "idCencosto": "10BB6D3903",
+        "descriCencosto": "10BB6D3903 - AK-D39 CHALCOBAMBA INFILL 011026-311226"
+    },
+    {
+        "idCencosto": "10BB6D3904",
+        "descriCencosto": "10BB6D3904 - AK-D39 BAMBAS GEOTECNIA 11082026 - 311226 - CHALCOBAMBA"
+    },
+    {
+        "idCencosto": "10BB6D4202",
+        "descriCencosto": "10BB6D4202 - AK-D42 CHALCOBAMBA INFILL 0102 - 3112 - 2026"
+    },
+    {
+        "idCencosto": "10BB6D4302",
+        "descriCencosto": "10BB6D4302 - AK-D43 CHALCOBAMBA INFILL 0102 - 3112 - 2026"
+    },
+    {
+        "idCencosto": "10BB6D4502",
+        "descriCencosto": "10BB6D4502 - AK-D45 CHALCOBAMBA INFILL 011026- 31126"
+    },
+    {
+        "idCencosto": "10BB6D4702",
+        "descriCencosto": "10BB6D4702 - AK-D47 CHALCOBAMBA INFILL 011026- 311226"
+    },
+    {
+        "idCencosto": "10BB6S0511",
+        "descriCencosto": "10BB6S0511 - AK-S05 CHALCOBAMBA - 010426-311226 - MINERA LAS BAMBAS S.A."
+    },
+    {
+        "idCencosto": "10BB6W0703",
+        "descriCencosto": "10BB6W0703 - AK-W07 FERROBAMBA POZOS AGUA - 010226-311226 MINERA LAS BAMB"
+    },
+    {
+        "idCencosto": "10BB6W0704",
+        "descriCencosto": "10BB6W0704 - AK-W07 CHALCOBAMBA POZOS AGUA - 300626-311226 MINERA LAS BAM"
+    },
+    {
+        "idCencosto": "10BBCAPDD1",
+        "descriCencosto": "10BBCAPDD1 - CAPACITACIÓN - DIAMANTINA- MINERA LAS BAMBAS S.A."
+    },
+    {
+        "idCencosto": "10ER1D0000",
+        "descriCencosto": "10ER1D0000 - ELIDA RESOURCES S.A.C. 2025"
+    },
+    {
+        "idCencosto": "10ER6D3102",
+        "descriCencosto": "10ER6D3102 - AK-D31 ELIDA RESOURCES GEOLOGIA 010526 - 311226"
+    },
+    {
+        "idCencosto": "10ER6D3801",
+        "descriCencosto": "10ER6D3801 - AK-D38 ELIDA RESOURCES GEOLOGIA 190926-311226"
+    },
+    {
+        "idCencosto": "10ER6D4101",
+        "descriCencosto": "10ER6D4101 - AK-D41 ELIDA RESOURCES 100627-311226"
+    },
+    {
+        "idCencosto": "10ERVTADD1",
+        "descriCencosto": "10ERVTADD1 - ELIDA DIAMANTINA DD - VENTA MATERIALES"
+    },
+    {
+        "idCencosto": "10GF3D0000",
+        "descriCencosto": "10GF3D0000 - DIAMANTINA GOLDFIELDS 2026"
+    },
+    {
+        "idCencosto": "10GF6D1102",
+        "descriCencosto": "10GF6D1102 - AK-D11 WAYRA GOLDFIELDS 010526-311226"
+    },
+    {
+        "idCencosto": "10GF6D1103",
+        "descriCencosto": "10GF6D1103 - AK-D11 NUEVA ESPERANZA GOLDFIELDS 301026-311226"
+    },
+    {
+        "idCencosto": "10GF6D3703",
+        "descriCencosto": "10GF6D3703 - AK-D37 NUEVA ESPERANZA - GOLDFIELDS 010526-311226"
+    },
+    {
+        "idCencosto": "10GFMNTDD1",
+        "descriCencosto": "10GFMNTDD1 - AK-D11 NUEVA ESPERANZA - MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10HP6W0112",
+        "descriCencosto": "10HP6W0112 - AK-W01 CONSTANCIA WW - 280226-311226 - HUDBAY"
+    },
+    {
+        "idCencosto": "10MA6D0603",
+        "descriCencosto": "10MA6D0603 - AK-D06 - MAPSA PUY PUY - MINERA ANACONDA - 010726-311226"
+    },
+    {
+        "idCencosto": "10MA6D0604",
+        "descriCencosto": "10MA6D0604 - AK-D06 - PUY PUY - MINERA ANTO 130926-311226"
+    },
+    {
+        "idCencosto": "10MM6AK111",
+        "descriCencosto": "10MM6AK111 - MANTENIMIENTO AK-111 CAMION GRUA"
+    },
+    {
+        "idCencosto": "10MM6AK209",
+        "descriCencosto": "10MM6AK209 - AK-209 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6AK213",
+        "descriCencosto": "10MM6AK213 - AK-213 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6AK215",
+        "descriCencosto": "10MM6AK215 - AK-215 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6D0200",
+        "descriCencosto": "10MM6D0200 - AK-D02 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6D0300",
+        "descriCencosto": "10MM6D0300 - AK-D03 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6D0600",
+        "descriCencosto": "10MM6D0600 - AK-D06 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6D0700",
+        "descriCencosto": "10MM6D0700 - AK-D07 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6D1000",
+        "descriCencosto": "10MM6D1000 - AK-D10 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6D1100",
+        "descriCencosto": "10MM6D1100 - AK-D11 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6D1200",
+        "descriCencosto": "10MM6D1200 - AK-D12 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6D1300",
+        "descriCencosto": "10MM6D1300 - AK-D13 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6D1600",
+        "descriCencosto": "10MM6D1600 - AK-D16 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6D1700",
+        "descriCencosto": "10MM6D1700 - AK-D17 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6D1900",
+        "descriCencosto": "10MM6D1900 - AK-D19 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6D2000",
+        "descriCencosto": "10MM6D2000 - AK-D20 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6D2100",
+        "descriCencosto": "10MM6D2100 - AK-D21 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6D2200",
+        "descriCencosto": "10MM6D2200 - AK-D22 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6D2700",
+        "descriCencosto": "10MM6D2700 - AK-D27 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6D2800",
+        "descriCencosto": "10MM6D2800 - AK-D28 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6D3200",
+        "descriCencosto": "10MM6D3200 - AK-D32 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6D4200",
+        "descriCencosto": "10MM6D4200 - AK-D42 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6D4300",
+        "descriCencosto": "10MM6D4300 - AK-D43 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6S0200",
+        "descriCencosto": "10MM6S0200 - AK-S02 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6S0500",
+        "descriCencosto": "10MM6S0500 - AK-S05 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6W0100",
+        "descriCencosto": "10MM6W0100 - AK-W01 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6W0200",
+        "descriCencosto": "10MM6W0200 - AK-W02 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MM6W0300",
+        "descriCencosto": "10MM6W0300 - AK-W03 MANTENIMIENTO"
+    },
+    {
+        "idCencosto": "10MOTAKD12",
+        "descriCencosto": "10MOTAKD12 - MOTOR AK-D12  /  D02 CUMMINS 6CTA8.3"
+    },
+    {
+        "idCencosto": "10OPEMW038",
+        "descriCencosto": "10OPEMW038 - MOTOSOLDADORA BOB CAT 250/MH230452R"
+    },
+    {
+        "idCencosto": "10OPINSM06",
+        "descriCencosto": "10OPINSM06 - SSOMAC DD"
+    },
+    {
+        "idCencosto": "10OPINSM07",
+        "descriCencosto": "10OPINSM07 - SSOMAC WW"
+    },
+    {
+        "idCencosto": "10OPINSM08",
+        "descriCencosto": "10OPINSM08 - SSOMAC HH"
+    },
+    {
+        "idCencosto": "10OPINSM10",
+        "descriCencosto": "10OPINSM10 - SSOMAC RC"
+    },
+    {
+        "idCencosto": "10OPMAK207",
+        "descriCencosto": "10OPMAK207 - AK207 FOREMOST MPD"
+    },
+    {
+        "idCencosto": "10OPMAK209",
+        "descriCencosto": "10OPMAK209 - AK-209 FOREMOST W750"
+    },
+    {
+        "idCencosto": "10OPMAK213",
+        "descriCencosto": "10OPMAK213 - AK213 PERFORADORA RC HORIZONTAL HXR 40"
+    },
+    {
+        "idCencosto": "10OPMAK215",
+        "descriCencosto": "10OPMAK215 - AK-215 PERFORADORA RC MODELO APEX 65 EN CAMION KENWORTH T880"
+    },
+    {
+        "idCencosto": "10OPMAKD02",
+        "descriCencosto": "10OPMAKD02 - AKD02 UDR 200D"
+    },
+    {
+        "idCencosto": "10OPMAKD03",
+        "descriCencosto": "10OPMAKD03 - AKD03 UDR 200D"
+    },
+    {
+        "idCencosto": "10OPMAKD06",
+        "descriCencosto": "10OPMAKD06 - AKD06 SANDVIK DE710"
+    },
+    {
+        "idCencosto": "10OPMAKD10",
+        "descriCencosto": "10OPMAKD10 - AKD10 SANDVIK DE710"
+    },
+    {
+        "idCencosto": "10OPMAKD11",
+        "descriCencosto": "10OPMAKD11 - AKD11 SANDVIK DE710"
+    },
+    {
+        "idCencosto": "10OPMAKD12",
+        "descriCencosto": "10OPMAKD12 - AKD12 SANDVIK DE740"
+    },
+    {
+        "idCencosto": "10OPMAKD13",
+        "descriCencosto": "10OPMAKD13 - AKD13 SANDVIK DE740"
+    },
+    {
+        "idCencosto": "10OPMAKD17",
+        "descriCencosto": "10OPMAKD17 - AKD17 SANDVIK DE710"
+    },
+    {
+        "idCencosto": "10OPMAKD20",
+        "descriCencosto": "10OPMAKD20 - AKD20 SANDVIK DE710"
+    },
+    {
+        "idCencosto": "10OPMAKD21",
+        "descriCencosto": "10OPMAKD21 - AKD21 SANDVIK DE740"
+    },
+    {
+        "idCencosto": "10OPMAKD22",
+        "descriCencosto": "10OPMAKD22 - AKD22 SANDVIK DE740"
+    },
+    {
+        "idCencosto": "10OPMAKD27",
+        "descriCencosto": "10OPMAKD27 - AKD27 EDM 2000"
+    },
+    {
+        "idCencosto": "10OPMAKD30",
+        "descriCencosto": "10OPMAKD30 - AK-D30"
+    },
+    {
+        "idCencosto": "10OPMAKD31",
+        "descriCencosto": "10OPMAKD31 - AKD31 SANDVIK DE740-044-13"
+    },
+    {
+        "idCencosto": "10OPMAKD32",
+        "descriCencosto": "10OPMAKD32 - AKD32 SANDVIK DE710"
+    },
+    {
+        "idCencosto": "10OPMAKD33",
+        "descriCencosto": "10OPMAKD33 - AKD33"
+    },
+    {
+        "idCencosto": "10OPMAKD35",
+        "descriCencosto": "10OPMAKD35 - AKD35 DURALITE T800NMP"
+    },
+    {
+        "idCencosto": "10OPMAKD36",
+        "descriCencosto": "10OPMAKD36 - AKD36"
+    },
+    {
+        "idCencosto": "10OPMAKD37",
+        "descriCencosto": "10OPMAKD37 - AKD37"
+    },
+    {
+        "idCencosto": "10OPMAKD40",
+        "descriCencosto": "10OPMAKD40 - AKD40"
+    },
+    {
+        "idCencosto": "10OPMAKD42",
+        "descriCencosto": "10OPMAKD42 - AK-D42 - LF90DT-2024-615  EN ORUGA"
+    },
+    {
+        "idCencosto": "10OPMAKD43",
+        "descriCencosto": "10OPMAKD43 - AK-D43 - LF90DT-2024-620 EN ORUGA"
+    },
+    {
+        "idCencosto": "10OPMAKS02",
+        "descriCencosto": "10OPMAKS02 - AKS02 SCHRAMM T660H"
+    },
+    {
+        "idCencosto": "10OPMAKS03",
+        "descriCencosto": "10OPMAKS03 - AKS03 SCHRAMM T685WS"
+    },
+    {
+        "idCencosto": "10OPMAKS04",
+        "descriCencosto": "10OPMAKS04 - AKS04 SCHRAMM T685WS"
+    },
+    {
+        "idCencosto": "10OPMAKS05",
+        "descriCencosto": "10OPMAKS05 - AKS05 SCHRAMM T685WS"
+    },
+    {
+        "idCencosto": "10OPMAKS09",
+        "descriCencosto": "10OPMAKS09 - AK-S09 SERIE N° J124-B111"
+    },
+    {
+        "idCencosto": "10OPMAKS10",
+        "descriCencosto": "10OPMAKS10 - AK-S10 MAQUINA PERFORADORA SCHRAMM MODELO T-600 H- SERIE N°"
+    },
+    {
+        "idCencosto": "10OPMAKW01",
+        "descriCencosto": "10OPMAKW01 - AKW01 FOREMOST DR24"
+    },
+    {
+        "idCencosto": "10OPMAKW02",
+        "descriCencosto": "10OPMAKW02 - AKW02 FOREMOST DR124"
+    },
+    {
+        "idCencosto": "10OPMAKW03",
+        "descriCencosto": "10OPMAKW03 - AKW03 FOREMOST DR24"
+    },
+    {
+        "idCencosto": "10OPMAKW05",
+        "descriCencosto": "10OPMAKW05 - AKW05 FOREMOST DR12/26P"
+    },
+    {
+        "idCencosto": "10OVHAK209",
+        "descriCencosto": "10OVHAK209 - AK-209 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKD02",
+        "descriCencosto": "10OVHAKD02 - AK-D02 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKD03",
+        "descriCencosto": "10OVHAKD03 - AK-D03 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKD06",
+        "descriCencosto": "10OVHAKD06 - AK-D06 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKD07",
+        "descriCencosto": "10OVHAKD07 - AK-D07 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKD10",
+        "descriCencosto": "10OVHAKD10 - AK-D10 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKD11",
+        "descriCencosto": "10OVHAKD11 - AK-D11 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKD12",
+        "descriCencosto": "10OVHAKD12 - AK-D12 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKD13",
+        "descriCencosto": "10OVHAKD13 - AK-D13 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKD16",
+        "descriCencosto": "10OVHAKD16 - AK-D16 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKD17",
+        "descriCencosto": "10OVHAKD17 - AK-D17 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKD19",
+        "descriCencosto": "10OVHAKD19 - AK-D19 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKD20",
+        "descriCencosto": "10OVHAKD20 - AK-D20 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKD21",
+        "descriCencosto": "10OVHAKD21 - AK-D21 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKD22",
+        "descriCencosto": "10OVHAKD22 - AK-D22 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKD27",
+        "descriCencosto": "10OVHAKD27 - AK-D27 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKD32",
+        "descriCencosto": "10OVHAKD32 - AK-D32 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKM01",
+        "descriCencosto": "10OVHAKM01 - AK-M01 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKS02",
+        "descriCencosto": "10OVHAKS02 - AK-S02 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKS05",
+        "descriCencosto": "10OVHAKS05 - AK-S05 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKW01",
+        "descriCencosto": "10OVHAKW01 - AK-W01 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKW02",
+        "descriCencosto": "10OVHAKW02 - AK-W02 OVERHAUL"
+    },
+    {
+        "idCencosto": "10OVHAKW03",
+        "descriCencosto": "10OVHAKW03 - AK-W03 OVERHAUL"
+    },
+    {
+        "idCencosto": "10PR100000",
+        "descriCencosto": "10PR100000 - PUCARÁ RESOURCES S.A.C."
+    },
+    {
+        "idCencosto": "10QD6D3001",
+        "descriCencosto": "10QD6D3001 - AK-D30 - CANGALLO DD - QUESTDOR 2026"
+    },
+    {
+        "idCencosto": "10QD6D3201",
+        "descriCencosto": "10QD6D3201 - AK-D32 - CANGALLO DD -250526-3112226- QUESTDOR 2026"
+    },
+    {
+        "idCencosto": "10QD6S1004",
+        "descriCencosto": "10QD6S1004 - AK-S10 - CERRO DE FIERRO Q -  QUESTDOR 2026"
+    },
+    {
+        "idCencosto": "10VA6D4001",
+        "descriCencosto": "10VA6D4001 - AK-D40 PROYECTO HUILACOLLO 150926-311226"
+    },
+    {
+        "idCencosto": "10WE6D3603",
+        "descriCencosto": "10WE6D3603 - AK-D36 PROY. CUCHO 011126-311226"
+    }
+]

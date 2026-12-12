@@ -1,0 +1,27 @@
+[
+  {
+    "idTprioridad": "005",
+    "descriTprioridadES": "PROXIMO MES",
+    "descriTprioridadEN": "NEXT MONTH"
+  },
+  {
+    "idTprioridad": "001",
+    "descriTprioridadES": "MAQUINA PARADA",
+    "descriTprioridadEN": "MACHINE DOWN"
+  },
+  {
+    "idTprioridad": "002",
+    "descriTprioridadES": "DENTRO DE 24 HORAS",
+    "descriTprioridadEN": "WITHIN 24 HOURS"
+  },
+  {
+    "idTprioridad": "003",
+    "descriTprioridadES": "EN ESTA SEMANA",
+    "descriTprioridadEN": "THIS WEEK"
+  },
+  {
+    "idTprioridad": "004",
+    "descriTprioridadES": "PROXIMA PARADA",
+    "descriTprioridadEN": "NEXT SHUT DOWN"
+  }
+]

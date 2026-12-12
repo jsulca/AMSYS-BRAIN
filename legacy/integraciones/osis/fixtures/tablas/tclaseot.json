@@ -1,0 +1,107 @@
+[
+  {
+    "idTclaseot": "000",
+    "descriTclaseotES": "TODOS",
+    "descriTclaseotEN": "ALL"
+  },
+  {
+    "idTclaseot": "001",
+    "descriTclaseotES": "ELECTRICO",
+    "descriTclaseotEN": "ELECTRICITY"
+  },
+  {
+    "idTclaseot": "002",
+    "descriTclaseotES": "MECANICO",
+    "descriTclaseotEN": "MECHANICAL"
+  },
+  {
+    "idTclaseot": "003",
+    "descriTclaseotES": "HIDRAULICO",
+    "descriTclaseotEN": "HYDRAULIC"
+  },
+  {
+    "idTclaseot": "004",
+    "descriTclaseotES": "FABRICACION",
+    "descriTclaseotEN": "MANUFACTURE"
+  },
+  {
+    "idTclaseot": "005",
+    "descriTclaseotES": "COMPRESOR",
+    "descriTclaseotEN": "PNEUMATIC"
+  },
+  {
+    "idTclaseot": "006",
+    "descriTclaseotES": "ESTRUCTURA - CHASIS",
+    "descriTclaseotEN": "STRUCTURE"
+  },
+  {
+    "idTclaseot": "007",
+    "descriTclaseotES": "ELECTROMECANICO",
+    "descriTclaseotEN": "ELECTROMECANICO"
+  },
+  {
+    "idTclaseot": "008",
+    "descriTclaseotES": "ELECTRONICO",
+    "descriTclaseotEN": "ELECTRONIC"
+  },
+  {
+    "idTclaseot": "009",
+    "descriTclaseotES": "MASTIL",
+    "descriTclaseotEN": "MASTIL"
+  },
+  {
+    "idTclaseot": "010",
+    "descriTclaseotES": "MANTENIMIENTO PREVENTIVO",
+    "descriTclaseotEN": "MANTENIMIENTO PREVENTIVO"
+  },
+  {
+    "idTclaseot": "011",
+    "descriTclaseotES": "CABEZAL DE ROTACION",
+    "descriTclaseotEN": "CABEZAL DE ROTACION"
+  },
+  {
+    "idTclaseot": "012",
+    "descriTclaseotES": "MOTOR DIESEL",
+    "descriTclaseotEN": "MOTOR DIESEL"
+  },
+  {
+    "idTclaseot": "013",
+    "descriTclaseotES": "ORUGA",
+    "descriTclaseotEN": "ORUGA"
+  },
+  {
+    "idTclaseot": "014",
+    "descriTclaseotES": "NEUMATICO",
+    "descriTclaseotEN": "NEUMATICO"
+  },
+  {
+    "idTclaseot": "015",
+    "descriTclaseotES": "ENFRIADORES",
+    "descriTclaseotEN": "ENFRIADORES"
+  },
+  {
+    "idTclaseot": "016",
+    "descriTclaseotES": "UNIDAD DE BOMBEO",
+    "descriTclaseotEN": "UNIDAD DE BOMBEO"
+  },
+  {
+    "idTclaseot": "017",
+    "descriTclaseotES": "CABINA / PANEL DE CONTROL",
+    "descriTclaseotEN": "CABINA / PANEL DE CONTROL"
+  },
+  {
+    "idTclaseot": "018",
+    "descriTclaseotES": "TRANSMISION Y CAJA FUNK",
+    "descriTclaseotEN": "TRANSMISION Y CAJA FUNK"
+  },
+  {
+    "idTclaseot": "019",
+    "descriTclaseotES": "SAMPLING SYSTEM",
+    "descriTclaseotEN": "SAMPLING SYSTEM"
+  },
+  {
+    "idTclaseot": "021",
+    "descriTclaseotES": "ROD HANDLER",
+    "descriTclaseotEN": "ROD HANDLER"
+  }
+]

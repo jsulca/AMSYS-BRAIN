@@ -1,0 +1,19 @@
+{
+  "prueba": "17-pedido-generar-repetido",
+  "request": "POST compras/pedido-material/generar-desde-ot",
+  "body": {
+    "IdCia": "01",
+    "OrdenMantenimiento": {
+      "Anio": "2026",
+      "Mes": "12",
+      "Numero": "2026120004"
+    },
+    "FechaPedido": "2026-12-12",
+    "Observacion": "Prueba pedido desde AMSYS"
+  },
+  "status": 400,
+  "ms": 519,
+  "response": {
+    "message": "La Orden 2026120004 no tiene aprobador (AprobadoPor): regístrelo en la Orden de Mantenimiento"
+  }
+}
