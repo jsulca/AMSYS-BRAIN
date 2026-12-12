@@ -15,6 +15,7 @@ Referencia técnica para implementar en AMSYS la integración con las APIs de OS
 | `postman/AKD-Amsys.postman_collection.json` | Colección de OSIS (versión 12/12/2026). Variables: `urlakd`, `usuario`, `password`, `token` |
 | `scripts/probar-tablas-osis.ps1` | Prueba login + 14 tablas maestras y guarda respuestas |
 | `scripts/probar-apis-osis-v2.ps1` | Prueba OT, repuestos, pedido, materiales y stock (19 pruebas) |
+| `scripts/probar-aprobador-pedido.ps1` | (2026-12-12) Prueba 1 del plan de pedidos: crea una OT con `AprobadoPor`, le carga 2 repuestos y genera el pedido |
 | `fixtures/` | Respuestas reales de QA para pruebas unitarias / mocks (ver [§14](#14-fixtures)) |
 
 Ningún archivo contiene la clave ni tokens válidos.
