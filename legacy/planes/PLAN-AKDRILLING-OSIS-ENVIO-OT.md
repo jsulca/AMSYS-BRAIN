@@ -1,7 +1,7 @@
 # Plan: pedidos de material de la OT de AMSYS a OSIS (akdrilling)
 
 > Creado el 2026-12-12. Rama legacy `akdrilling` (último commit `fb510bd`). **Sólo akdrilling.**
-> Estado: **diseño cerrado el 2026-12-12** (D1–D8); falta verificar D2 y D3 en la BD (el usuario pidió no consultar todavía);
+> Estado: **diseño cerrado el 2026-12-12** (D1–D9); falta verificar D2 y D3 en la BD (el usuario pidió no consultar todavía);
 > sin implementar. Sigue a `PLAN-AKDRILLING-OSIS-CATALOGOS.md` y `PLAN-AKDRILLING-OSIS-OT-CAMPOS.md`.
 > Referencia de la API: `legacy/integraciones/osis/README.md` (§ entre paréntesis = sección de ese README).
 
@@ -21,8 +21,9 @@ OT AMSYS 0001 (materiales: A ×10, B ×2, C ×1)
 Consecuencias:
 - No se usan `modificar` de OT ni de repuestos: desaparecen los problemas de «no se puede quitar un repuesto» y del `Total` al
   modificar (§6.4).
-- **`AprobadoPor` bloquea todo el flujo** (sin aprobador OSIS no genera el pedido, §7). Mientras OSIS no responda se construye y
-  prueba hasta «repuestos cargados»; el pedido queda esperando en ese estado.
+- **`AprobadoPor`**: OSIS lo exige para generar el pedido (§7) y para modificar la OT (§5.4), pero la colección no lo trae.
+  Decisión D9: campo propio de la OT de AMSYS, desde `tusersol`, enviado al crear la OT de OSIS. **Por verificar en QA** que
+  `crear` lo acepte y lo guarde; si no lo hace, el pedido queda en REPUESTOS_CARGADOS hasta que OSIS diga cómo registrarlo.
 
 ## 2. Flujo de un pedido
 
@@ -33,7 +34,7 @@ Consecuencias:
     cantidades > 0 y ≤ pendiente.                                      → osis.pedido estado BORRADOR
  3. POST mantto/orden-mantenimiento/crear                              → Uuid + NumeroOrden; estado OT_CREADA
  4. POST mantto/orden-mantenimiento-repuestos/crear-masivo (todo o nada) → ítems 00001…; estado REPUESTOS_CARGADOS
- 5. AprobadoPor ◄── BLOQUEADO (pendiente con OSIS)
+ 5. (AprobadoPor ya va en el paso 3, D9; si OSIS no lo guardó, el paso 6 falla y queda en REPUESTOS_CARGADOS)
  6. POST compras/pedido-material/generar-desde-ot                      → estado PEDIDO_GENERADO
 ```
 
@@ -54,6 +55,7 @@ Consecuencias:
 | Prioridad, CentroCosto, TipoMantenimiento | `Prioridad.Codigo`, `CentroCosto` (código), `TipoMantenimiento.Codigo` |
 | CausaFalla, Almacen | `OsisCausaFalla`, `OsisAlmacen` (opcionales en la OT; **obligatorios para pedir**) |
 | SolicitadoPor | `OsisSolicitadoPor` (nuevo; buscador sobre la copia de `tusersol`) (D1) |
+| AprobadoPor | `OsisAprobadoPor` (nuevo; buscador sobre la copia de `tusersol`) (D9). Formato `{ "Codigo": "..." }` como los demás (por confirmar) |
 | NivelMaquina | `Equipo.Codigo` (D2) |
 | FechaInicioEstimada / FechaInicioReal | `InicioProgramado` (si no hay, fecha del pedido) en ambas, sin hora. Menor; ajustar si OSIS indica otra cosa |
 | ClaseOrden, NaturalezaFalla, ClasificacionNivel, Ubicacion, EquipoTrabajo, GrupoPlaneamiento | Los `Osis*` opcionales de la OT |
@@ -76,19 +78,22 @@ Consecuencias:
 - **D6** Se puede pedir **una parte** de la cantidad. `Pendiente = OrdenTrabajoMaterial.Cantidad − Σ cantidades en pedidos que
   salieron de BORRADOR`.
 - **D7** **Bloqueo de cabecera**: desde que la OT tiene su primera OT en OSIS (estado ≥ OT_CREADA), no se pueden cambiar en AMSYS
-  los campos que viajan a OSIS: Descripción, Equipo, Prioridad, Centro de costo, Tipo de mantenimiento, SolicitadoPor y los 8
+  los campos que viajan a OSIS: Descripción, Equipo, Prioridad, Centro de costo, Tipo de mantenimiento, SolicitadoPor, AprobadoPor y los 8
   `Osis*`. Se valida en el servidor (`OrdenTrabajoLogica.ActualizarAsync` / `OrdenTrabajoController.Validar`, y en la API móvil
   de editar) y en la UI se muestran deshabilitados con un aviso. Las fechas de la OT no se bloquean (la reprogramación
   sigue siendo libre); cada pedido envía las fechas vigentes al momento de pedir (§3).
   Además: no se puede **quitar** un material de la OT ni **bajar su cantidad** por debajo de lo ya pedido.
 - **D8** Descripción de la OT de OSIS = `"{código AMSYS} - {descripción AMSYS}"`.
+- **D9** **Aprobador**: campo adicional en la OT de AMSYS (`ordentrabajo.osisaprobadopor`), elegido con el mismo buscador que
+  SolicitadoPor sobre la copia de `tusersol`. Opcional al guardar la OT, **obligatorio para pedir**, bloqueado desde la primera OT
+  de OSIS (D7). Se envía en `crear`.
 
 Por definir (menores): en qué estados de la OT se permite pedir (propuesta: no en `ANULADO` ni `CIERRE_TOTAL`) y qué pasa al
 anular una OT con pedidos (propuesta: se permite, con aviso; en OSIS no se anula nada).
 
 ## 5. Datos
 
-- `ordentrabajo.osissolicitadopor varchar(20) NULL`.
+- `ordentrabajo.osissolicitadopor varchar(20) NULL` y `ordentrabajo.osisaprobadopor varchar(20) NULL`.
 - `osis.pedido`: `id`, `ordentrabajo_id`, `correlativo` (1, 2, 3… por OT), `uuid`, `anio`, `mes`, `numero_orden`, `observacion`,
   `cabecera` (jsonb con lo enviado), `estado` (BORRADOR / OT_CREADA / REPUESTOS_CARGADOS / PEDIDO_GENERADO), `mensaje_error`,
   `usuario_id`, `fecha_creacion`, `fecha_actualizacion`.
@@ -99,7 +104,9 @@ anular una OT con pedidos (propuesta: se permite, con aviso; en OSIS no se anula
 ## 6. Fases
 
 **Fase 1 (sin bloqueos)**
-1. Copias de `tusersol` y `maquinasnivel`; campo `OsisSolicitadoPor` en la OT (buscador).
+0. **Primero, prueba en QA** (con `scripts/probar-apis-osis-v2.ps1` o Postman): crear OT con `AprobadoPor` y generar su pedido.
+   Confirma D9 y da la respuesta exitosa del pedido, que aún no conocemos.
+1. Copias de `tusersol` y `maquinasnivel`; campos `OsisSolicitadoPor` y `OsisAprobadoPor` en la OT (buscador).
 2. `OsisCliente.EnviarAsync` (POST JSON); errores `{ message }` → `OsisException` con texto y código HTTP.
 3. Tablas `osis.pedido` y `osis.pedido_item`; migración + script `legacy/portes/sql/akdrilling-Osis_Pedidos.sql`.
 4. `OsisPedidoServicio`: validar → crear OT → crear-masivo → (pedido) con estados y reintento idempotente.
@@ -108,7 +115,7 @@ anular una OT con pedidos (propuesta: se permite, con aviso; en OSIS no se anula
    error, Reintentar); columnas Pedido/Pendiente en la lista de materiales de la OT.
 7. Pruebas con `HttpMessageHandler` simulado y los fixtures de `legacy/integraciones/osis/fixtures/`.
 
-**Fase 2 (cuando OSIS responda)**: `AprobadoPor` y `generar-desde-ot` (paso 5–6); confirmar respuesta exitosa del pedido.
+**Fase 2 (sólo si la prueba del paso 0 falla)**: registrar `AprobadoPor` como diga OSIS y completar `generar-desde-ot`.
 
 **Fase 3**: servicios (endpoint pendiente), «Actualizar desde OSIS» (situación y cantidades atendidas vía `mostrar-uuid` y
 listar repuestos), stock bajo demanda.
