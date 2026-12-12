@@ -1,0 +1,143 @@
+{
+  "prueba": "06-pedido-generar",
+  "request": "POST compras/pedido-material/generar-desde-ot",
+  "body": {
+    "IdCia": "01",
+    "OrdenMantenimiento": {
+      "Anio": "2026",
+      "Mes": "12",
+      "Numero": "2026120007"
+    },
+    "FechaPedido": "2026-12-12",
+    "Observacion": "Prueba de AMSYS: pedido con aprobador"
+  },
+  "status": 201,
+  "ms": 696,
+  "response": {
+    "Pedido": {
+      "IdCia": "01",
+      "NumeroPedido": "2026120002",
+      "Anio": "2026",
+      "Mes": "12",
+      "FechaPedido": "2026-12-12",
+      "FechaMinimaRequerida": "2026-12-12",
+      "Observacion": "Prueba de AMSYS: pedido con aprobador",
+      "Estado": {
+        "Codigo": "1",
+        "Descripcion": "Registrado"
+      },
+      "Activo": true,
+      "PeriodoPresupuesto": null,
+      "TipoDocumentoReferencia": "OTM",
+      "NumeroDocumentoReferencia": "2026120007",
+      "OrdenMantenimiento": {
+        "Anio": "2026",
+        "Mes": "12",
+        "Numero": "2026120007"
+      },
+      "CodigoTipoMaterial": "Z002",
+      "CodigoTipoPedido": "00",
+      "NumeroPlanPresupuesto": null,
+      "Almacen": {
+        "Codigo": "0001",
+        "Descripcion": "ALMACEN PRINCIPAL LIMA"
+      },
+      "CentroCosto": {
+        "Codigo": "10MM6D0200",
+        "Descripcion": ""
+      },
+      "Solicitante": {
+        "Codigo": "00002915",
+        "Descripcion": "CARRION GAMERO, JUAN CARLOS"
+      },
+      "Aprobador": {
+        "Codigo": "00001121",
+        "Descripcion": "CARRION GAMERO, JUAN CARLOS"
+      },
+      "EstadoAprobacion": null,
+      "Web": {
+        "Guuid": "fdc53fc0-3e8d-4d05-879b-5e1aa2504931"
+      },
+      "UrlPdf": "https://apiqas.akdsysnet.com/public/material-request/fdc53fc0-3e8d-4d05-879b-5e1aa2504931?v2=1",
+      "UsuarioCreacion": "amsysqas",
+      "FechaCreacion": "2026-12-12T17:32:27.483",
+      "UsuarioModificacion": "amsysqas",
+      "FechaModificacion": "2026-12-12T17:32:27.483",
+      "Items": [
+        {
+          "Linea": "001",
+          "Producto": {
+            "Codigo": "21001519",
+            "Descripcion": "LLAVE TORX JGOx8PZS T9-T40 STANLEY",
+            "UnidadMedida": "SET"
+          },
+          "CantidadSolicitada": 2,
+          "CantidadSuspendida": 0,
+          "CantidadAprobada": 0,
+          "CantidadAtendidaStock": 0,
+          "CantidadPendienteAtencion": 0,
+          "CantidadComprada": 0,
+          "CantidadIngresadaCompra": 0,
+          "CantidadPendienteCompra": 0,
+          "CantidadTrasladada": 0,
+          "PrecioUnitario": 0,
+          "ImporteSolicitado": 0,
+          "ImporteComprado": 0,
+          "StockAlmacen": 0,
+          "StockConsignacion": 0,
+          "StockProyectado": 0,
+          "Estado": "1",
+          "Aprobacion": {
+            "Codigo": 0,
+            "Descripcion": "Pendiente"
+          },
+          "Prioridad": 0,
+          "FechaRequerida": null,
+          "Proveedor": null,
+          "Observacion": null,
+          "ObservacionPedido": "",
+          "ObservacionSuspension": null,
+          "UsuarioAprobacion": null,
+          "FechaAprobacion": null
+        },
+        {
+          "Linea": "002",
+          "Producto": {
+            "Codigo": "21001685",
+            "Descripcion": "LLAVE FRANCESA DE 12\" STANLEY",
+            "UnidadMedida": "UND"
+          },
+          "CantidadSolicitada": 1,
+          "CantidadSuspendida": 0,
+          "CantidadAprobada": 0,
+          "CantidadAtendidaStock": 0,
+          "CantidadPendienteAtencion": 0,
+          "CantidadComprada": 0,
+          "CantidadIngresadaCompra": 0,
+          "CantidadPendienteCompra": 0,
+          "CantidadTrasladada": 0,
+          "PrecioUnitario": 0,
+          "ImporteSolicitado": 0,
+          "ImporteComprado": 0,
+          "StockAlmacen": 0,
+          "StockConsignacion": 0,
+          "StockProyectado": 0,
+          "Estado": "1",
+          "Aprobacion": {
+            "Codigo": 0,
+            "Descripcion": "Pendiente"
+          },
+          "Prioridad": 0,
+          "FechaRequerida": null,
+          "Proveedor": null,
+          "Observacion": null,
+          "ObservacionPedido": "",
+          "ObservacionSuspension": null,
+          "UsuarioAprobacion": null,
+          "FechaAprobacion": null
+        }
+      ]
+    },
+    "Omitidos": []
+  }
+}

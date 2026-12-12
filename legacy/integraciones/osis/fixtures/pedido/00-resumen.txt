@@ -1,0 +1,6 @@
+﻿OT creada en QA: 2026120007, uuid d1390915-8e7d-43d8-85bd-82dbbda15c22
+AprobadoPor en la respuesta de crear: '00001121'
+AprobadoPor al volver a leer la OT: '00001121'
+Repuestos: HTTP 201 
+Pedido: HTTP 201 
+Situacion de la OT: al crear '1', tras el pedido '1'

@@ -1,7 +1,8 @@
 # Plan: pedidos de material de la OT de AMSYS a OSIS (akdrilling)
 
 > Creado el 2026-12-12. Rama legacy `akdrilling` (último commit `fb510bd`). **Sólo akdrilling.**
-> Estado: **diseño cerrado el 2026-12-12** (D1–D9); falta verificar D2 y D3 en la BD (el usuario pidió no consultar todavía);
+> Estado: **diseño cerrado el 2026-12-12** (D1–D9). **Flujo completo verificado en QA el 2026-12-12** (OT `2026120007` → pedido `2026120002`,
+> `legacy/integraciones/osis/fixtures/pedido/`). Falta verificar D2 y D3 en la BD (el usuario pidió no consultar todavía);
 > sin implementar. Sigue a `PLAN-AKDRILLING-OSIS-CATALOGOS.md` y `PLAN-AKDRILLING-OSIS-OT-CAMPOS.md`.
 > Referencia de la API: `legacy/integraciones/osis/README.md` (§ entre paréntesis = sección de ese README).
 
@@ -22,8 +23,8 @@ Consecuencias:
 - No se usan `modificar` de OT ni de repuestos: desaparecen los problemas de «no se puede quitar un repuesto» y del `Total` al
   modificar (§6.4).
 - **`AprobadoPor`**: OSIS lo exige para generar el pedido (§7) y para modificar la OT (§5.4), pero la colección no lo trae.
-  Decisión D9: campo propio de la OT de AMSYS, desde `tusersol`, enviado al crear la OT de OSIS. **Por verificar en QA** que
-  `crear` lo acepte y lo guarde; si no lo hace, el pedido queda en REPUESTOS_CARGADOS hasta que OSIS diga cómo registrarlo.
+  Decisión D9: campo propio de la OT de AMSYS, desde `tusersol`, enviado al crear la OT de OSIS. **Verificado el 2026-12-12**:
+  crear lo guarda y el pedido se genera (201). Ya no hay bloqueo de OSIS para el flujo de materiales.
 
 ## 2. Flujo de un pedido
 
@@ -34,8 +35,9 @@ Consecuencias:
     cantidades > 0 y ≤ pendiente.                                      → osis.pedido estado BORRADOR
  3. POST mantto/orden-mantenimiento/crear                              → Uuid + NumeroOrden; estado OT_CREADA
  4. POST mantto/orden-mantenimiento-repuestos/crear-masivo (todo o nada) → ítems 00001…; estado REPUESTOS_CARGADOS
- 5. (AprobadoPor ya va en el paso 3, D9; si OSIS no lo guardó, el paso 6 falla y queda en REPUESTOS_CARGADOS)
- 6. POST compras/pedido-material/generar-desde-ot                      → estado PEDIDO_GENERADO
+ 5. (AprobadoPor va en el paso 3, D9 — verificado)
+ 6. POST compras/pedido-material/generar-desde-ot  → NumeroPedido, Estado, UrlPdf; estado PEDIDO_GENERADO
+    (si `Omitidos` no viene vacío, se guarda y se muestra como advertencia)
 ```
 
 - **Reintento**: continúa desde el último paso logrado con **la misma OT de OSIS** (si ya hay `NumeroOrden`, nunca se crea otra).
@@ -95,7 +97,7 @@ anular una OT con pedidos (propuesta: se permite, con aviso; en OSIS no se anula
 
 - `ordentrabajo.osissolicitadopor varchar(20) NULL` y `ordentrabajo.osisaprobadopor varchar(20) NULL`.
 - `osis.pedido`: `id`, `ordentrabajo_id`, `correlativo` (1, 2, 3… por OT), `uuid`, `anio`, `mes`, `numero_orden`, `observacion`,
-  `cabecera` (jsonb con lo enviado), `estado` (BORRADOR / OT_CREADA / REPUESTOS_CARGADOS / PEDIDO_GENERADO), `mensaje_error`,
+  `numero_pedido`, `estado_pedido_osis`, `url_pdf`, `guuid_pedido`, `omitidos` (jsonb), `cabecera` (jsonb con lo enviado), `estado` (BORRADOR / OT_CREADA / REPUESTOS_CARGADOS / PEDIDO_GENERADO), `mensaje_error`,
   `usuario_id`, `fecha_creacion`, `fecha_actualizacion`.
 - `osis.pedido_item`: `id`, `pedido_id`, `ordentrabajomaterial_id`, `material_id`, `codigo_osis`, `cantidad`, `unitario`, `total`,
   `item_osis` (`00001`…).
@@ -104,8 +106,7 @@ anular una OT con pedidos (propuesta: se permite, con aviso; en OSIS no se anula
 ## 6. Fases
 
 **Fase 1 (sin bloqueos)**
-0. **Primero, prueba en QA** (con `scripts/probar-apis-osis-v2.ps1` o Postman): crear OT con `AprobadoPor` y generar su pedido.
-   Confirma D9 y da la respuesta exitosa del pedido, que aún no conocemos.
+0. ~~Prueba en QA de `AprobadoPor` y pedido~~ — **hecha el 2026-12-12, OK** (`scripts/probar-aprobador-pedido.ps1`).
 1. Copias de `tusersol` y `maquinasnivel`; campos `OsisSolicitadoPor` y `OsisAprobadoPor` en la OT (buscador).
 2. `OsisCliente.EnviarAsync` (POST JSON); errores `{ message }` → `OsisException` con texto y código HTTP.
 3. Tablas `osis.pedido` y `osis.pedido_item`; migración + script `legacy/portes/sql/akdrilling-Osis_Pedidos.sql`.
@@ -115,10 +116,10 @@ anular una OT con pedidos (propuesta: se permite, con aviso; en OSIS no se anula
    error, Reintentar); columnas Pedido/Pendiente en la lista de materiales de la OT.
 7. Pruebas con `HttpMessageHandler` simulado y los fixtures de `legacy/integraciones/osis/fixtures/`.
 
-**Fase 2 (sólo si la prueba del paso 0 falla)**: registrar `AprobadoPor` como diga OSIS y completar `generar-desde-ot`.
+**Fase 2**: ya no hace falta (el pedido entra en la fase 1). En la Ver de la OT, enlace «Ver PDF» del pedido (`url_pdf`).
 
-**Fase 3**: servicios (endpoint pendiente), «Actualizar desde OSIS» (situación y cantidades atendidas vía `mostrar-uuid` y
-listar repuestos), stock bajo demanda.
+**Fase 3**: servicios (endpoint pendiente), «Actualizar desde OSIS» (situación y cantidades atendidas con una sola llamada a
+`mostrar-uuid`, que ya trae `Repuestos`), stock bajo demanda.
 
 ## 7. Fuera de alcance
 

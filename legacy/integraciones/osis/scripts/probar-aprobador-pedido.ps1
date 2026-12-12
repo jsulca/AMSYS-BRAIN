@@ -136,7 +136,9 @@ Write-Host "Login OK`n"
 # ---------- 01. Aprobador y solicitante en tusersol (no se guarda la lista completa) ----------
 $rUsers = Invoke-Osis GET "mantto/tusersol" $null $script:auth
 $usuarios = @()
-try { $usuarios = @($rUsers.Body | ConvertFrom-Json) } catch {}
+# ForEach-Object desenvuelve el arreglo: en PS 5.1 ConvertFrom-Json lo entrega como un solo objeto y el filtro de abajo
+# devolvería la lista entera (el chequeo pasaba siempre)
+try { $usuarios = @($rUsers.Body | ConvertFrom-Json | ForEach-Object { $_ }) } catch {}
 $aprob = @($usuarios | Where-Object { $_.idUsersol -eq $AprobadoPor })
 $solic = @($usuarios | Where-Object { $_.idUsersol -eq $SolicitadoPor })
 [ordered]@{

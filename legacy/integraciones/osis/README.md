@@ -38,7 +38,7 @@ OT en AMSYS (materiales + servicios)
    │
    ├─► 1. POST mantto/orden-mantenimiento/crear              → Uuid + NumeroOrden (OSIS los genera)
    ├─► 2. POST mantto/orden-mantenimiento-repuestos/crear-masivo  → ítems 00001, 00002, ...
-   ├─► 3. Registrar AprobadoPor en la OT de OSIS             ← POR CONFIRMAR cómo (ver §13)
+   │      (AprobadoPor se envía en el paso 1: verificado 2026-12-12)
    └─► 4. POST compras/pedido-material/generar-desde-ot      → pedido de material (exige OT aprobada)
 
 Servicios: endpoint de solicitud de servicio AÚN NO ENTREGADO por OSIS.
@@ -46,7 +46,7 @@ Servicios: endpoint de solicitud de servicio AÚN NO ENTREGADO por OSIS.
 
 Reglas que condicionan el flujo:
 
-- **Sin `AprobadoPor`, la OT no se puede modificar ni generar pedido** (400 en ambos).
+- **Sin `AprobadoPor`, la OT no se puede modificar ni generar pedido** (400 en ambos). **Se resuelve enviándolo al crear** (verificado 2026-12-12, `fixtures/pedido/`).
 - **No se pueden quitar repuestos** de una OT de OSIS: `Activo: false` se ignora y no hay endpoint de eliminación.
 - AMSYS debe guardar el `Uuid` y el `NumeroOrden` devueltos y la relación OT AMSYS → OT(s) OSIS.
 
@@ -134,6 +134,7 @@ OSIS genera `NumeroOrden` = `AAAAMM` + correlativo de 4 dígitos (p. ej. `202612
 | Observacion | texto |
 | CostoEstimado / CostoReal | `{ ManoObra, OtraManoObra, Materiales, Terceros, Otros, Varios, Total }` numéricos |
 | UsuarioModificacion | código de usuario |
+| **AprobadoPor** | `tusersol`. `{ "Codigo": "00001121" }`. **Verificado 2026-12-12**: crear lo guarda y vuelve con su nombre. No está en la colección de OSIS, pero sin él no se genera el pedido |
 
 Ejemplo de body:
 
@@ -172,7 +173,9 @@ Ejemplo de body:
 
 ### 5.2 Mostrar OT / Mostrar por Id Web (verificado)
 
-- Devuelven exactamente el mismo objeto que Crear → **un solo DTO** para crear, mostrar y cada elemento del listado.
+- Devuelven el mismo objeto que Crear → **un solo DTO** para crear, mostrar y cada elemento del listado.
+- **Nuevo (visto el 2026-12-12):** Mostrar por Id Web agrega `Repuestos: [...]` (ítems como en §6.1). Sirve para refrescar la OT y sus cantidades en una sola llamada.
+- Si no se envía `Ubicacion`, vuelve `{ "Codigo": "000", "Descripcion": "" }`. OSIS completa `ClasificacionNivel` desde el nivel de máquina aunque no se envíe. Tras el pedido, `CostoEstimado.Materiales` = suma de los `Total` de los repuestos.
 - OT inexistente → HTTP **404**:
   - `{ "message": "No se encontró la Orden de Mantenimiento 2026120054" }`
   - `{ "message": "No se encontró la Orden de Mantenimiento con uuid 9c59e63d-..." }`
@@ -289,7 +292,30 @@ Body = ítem con `Item`, `Material` (`Codigo`, `Descripcion`, `UnidadMedida`), `
 - **Ojo:** el número de OT va en `OrdenMantenimiento.Numero` (no `NumeroOrden`).
 - **Verificado:** OT sin aprobador → 400 `{ "message": "La Orden 2026120004 no tiene aprobador (AprobadoPor): regístrelo en la Orden de Mantenimiento" }`.
 - **Verificado:** OT inexistente → **400** `{ "message": "No existe la Orden de Mantenimiento 2026129999" }`.
-- Response exitosa, qué ítems toma y si admite varios pedidos por OT: por confirmar.
+- **Verificado 2026-12-12** (OT `2026120007` con `AprobadoPor`, `fixtures/pedido/06-pedido-generar.json`): **201** con
+
+```json
+{
+  "Pedido": {
+    "IdCia": "01", "NumeroPedido": "2026120002", "Anio": "2026", "Mes": "12", "FechaPedido": "2026-12-12",
+    "Estado": { "Codigo": "1", "Descripcion": "Registrado" },
+    "TipoDocumentoReferencia": "OTM", "NumeroDocumentoReferencia": "2026120007",
+    "OrdenMantenimiento": { "Anio": "2026", "Mes": "12", "Numero": "2026120007" },
+    "Almacen": { ... }, "CentroCosto": { ... }, "Solicitante": { ... }, "Aprobador": { ... }, "EstadoAprobacion": null,
+    "Web": { "Guuid": "fdc53fc0-..." },
+    "UrlPdf": "https://apiqas.akdsysnet.com/public/material-request/<Guuid>?v2=1",
+    "Items": [ { "Linea": "001", "Producto": { "Codigo", "Descripcion", "UnidadMedida" }, "CantidadSolicitada": 2,
+                 "CantidadAprobada": 0, "CantidadAtendidaStock": 0, "CantidadComprada": 0, "PrecioUnitario": 0,
+                 "Estado": "1", "Aprobacion": { "Codigo": 0, "Descripcion": "Pendiente" }, ... } ]
+  },
+  "Omitidos": []
+}
+```
+
+- Toma **todos** los repuestos de la OT (2 de 2). Después, en cada repuesto `CantidadPedida` = `CantidadSolicitada`. `Situacion` de la OT no cambia (`"1"`).
+- AMSYS debe guardar `NumeroPedido`, `Estado`, `Web.Guuid` y `UrlPdf` (PDF público del pedido).
+- `Omitidos`: probablemente ítems que no entraron (p. ej. ya pedidos). Por confirmar; AMSYS lo mostrará si no viene vacío.
+- **Inconsistencias a reportar a OSIS:** `Pedido.Aprobador.Descripcion` muestra el nombre del **solicitante** (código `00001121` con nombre de `00002915`). `Items[].PrecioUnitario` = 0 aunque el repuesto tiene unitario 9.78. `CentroCosto.Descripcion` llega vacía.
 
 ## 8. Maestro de materiales y servicios
 
@@ -411,14 +437,14 @@ Particularidades por tabla:
 
 **Bloqueantes para el flujo**
 
-- [ ] **Aprobador de la OT:** ¿cómo registra AMSYS `AprobadoPor`? ¿Crear OT lo acepta? ¿Qué códigos son válidos (`tusersol` u otra lista)? Sin aprobador no se puede modificar la OT ni generar el pedido.
+- [x] **Aprobador de la OT:** se envía `AprobadoPor` (código de `tusersol`) al crear. Verificado el 2026-12-12.
 - [ ] **Solicitud de servicio:** endpoint aún no entregado. ¿Los servicios (`S...`) se cargan como ítems de repuestos y luego se genera la solicitud (`NroSolServicio`)?
 - [ ] **Quitar un repuesto de una OT:** `Activo: false` se ignora y no hay endpoint de eliminación.
-- [ ] Response exitosa de Modificar OT y de generar pedido.
+- [ ] Response exitosa de Modificar OT. (La de generar pedido ya se tiene, §7.)
 
 **Reglas por aclarar**
 
-- [ ] `generar-desde-ot`: ¿toma todos los repuestos activos? ¿Varios pedidos por OT? ¿Qué devuelve?
+- [ ] `generar-desde-ot`: qué significa `Omitidos`; ¿se puede generar un segundo pedido en la misma OT? (AMSYS no lo hará: una OT de OSIS = un pedido). Reportar: `Aprobador.Descripcion` con el nombre del solicitante, `PrecioUnitario` 0.
 - [ ] Campos obligatorios al modificar OT (además de `AprobadoPor`); ¿pueden cambiar `Anio`/`Mes`?
 - [ ] Catálogo de `Situacion` de la OT y en cuáles se permite modificar.
 - [ ] ¿Qué códigos valida OSIS en la OT? (aceptó `CentroCosto` `100100`; hay OT con `SolicitadoPor` `JPEREZ`).
@@ -439,8 +465,9 @@ Respuestas reales de QA para mocks y pruebas unitarias (los archivos `prueba-NN-
 | `fixtures/ot/` | Login (token recortado), crear/mostrar/mostrar-uuid, listar paginado, errores 400/404, modificar sin aprobador |
 | `fixtures/repuestos/` | Listar, mostrar, 404, crear, crear masivo (OK y con error), modificar (Total y Activo) |
 | `fixtures/compras/` | Materiales (todos, servicios, búsqueda), stock (con y sin filtros), generar pedido (errores) |
+| `fixtures/pedido/` | (2026-12-12, `scripts/probar-aprobador-pedido.ps1`) Flujo completo: crear OT con aprobador, mostrar, crear-masivo, **pedido exitoso**, repuestos y OT después del pedido |
 
-Datos de prueba en QA: OT **`2026120004`** (creada por `amsysqas`, con 3 repuestos: `00001`, `00002`, `00003`) y OT de ejemplo de OSIS `2017100067` (13 repuestos).
+Datos de prueba en QA: OT **`2026120007`** (con aprobador `00001121`, 2 repuestos y el pedido `2026120002`), OT **`2026120004`** (creada por `amsysqas`, con 3 repuestos: `00001`, `00002`, `00003`) y OT de ejemplo de OSIS `2017100067` (13 repuestos).
 
 ## 15. Ejecutar los scripts de prueba
 

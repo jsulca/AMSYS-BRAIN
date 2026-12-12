@@ -1,0 +1,106 @@
+{
+  "prueba": "05-repuestos-crear-masivo",
+  "request": "POST mantto/orden-mantenimiento-repuestos/crear-masivo",
+  "body": {
+    "IdCia": "01",
+    "Anio": "2026",
+    "Mes": "12",
+    "NumeroOrden": "2026120007",
+    "Items": [
+      {
+        "Material": {
+          "Codigo": "21001519"
+        },
+        "CantidadSolicitada": 2,
+        "Descripcion": "LLAVE TORX JGOx8PZS T9-T40 STANLEY",
+        "NumeroParte": "",
+        "DescripcionAdicional": "Prueba pedido AMSYS",
+        "CostoEstimado": {
+          "Unitario": 9.78
+        }
+      },
+      {
+        "Material": {
+          "Codigo": "21001685"
+        },
+        "CantidadSolicitada": 1,
+        "Descripcion": "LLAVE FRANCESA DE 12 pulg. STANLEY",
+        "NumeroParte": "",
+        "DescripcionAdicional": "Prueba pedido AMSYS",
+        "CostoEstimado": {
+          "Unitario": 0
+        }
+      }
+    ]
+  },
+  "status": 201,
+  "ms": 490,
+  "response": [
+    {
+      "IdCia": "01",
+      "Anio": "2026",
+      "Mes": "12",
+      "NumeroOrden": "2026120007",
+      "Item": "00001",
+      "Material": {
+        "Codigo": "21001519",
+        "Descripcion": "LLAVE TORX JGOx8PZS T9-T40 STANLEY",
+        "UnidadMedida": "SET"
+      },
+      "Descripcion": "LLAVE TORX JGOx8PZS T9-T40 STANLEY",
+      "NumeroParte": "",
+      "DescripcionAdicional": "Prueba pedido AMSYS",
+      "CantidadSolicitada": 2,
+      "CantidadAtendida": null,
+      "CantidadPedida": 0,
+      "CantidadSolicitadaRequerimiento": null,
+      "CantidadReservada": 0,
+      "CantidadValorizada": null,
+      "NroSolServicio": null,
+      "CostoEstimado": {
+        "Unitario": 9.78,
+        "Total": 19.56
+      },
+      "CostoReal": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "Activo": true,
+      "UsuarioModificacion": "amsysqas",
+      "FechaModificacion": "2026-12-12T17:32:26.997Z"
+    },
+    {
+      "IdCia": "01",
+      "Anio": "2026",
+      "Mes": "12",
+      "NumeroOrden": "2026120007",
+      "Item": "00002",
+      "Material": {
+        "Codigo": "21001685",
+        "Descripcion": "LLAVE FRANCESA DE 12\" STANLEY",
+        "UnidadMedida": "UND"
+      },
+      "Descripcion": "LLAVE FRANCESA DE 12 pulg. STANLEY",
+      "NumeroParte": "",
+      "DescripcionAdicional": "Prueba pedido AMSYS",
+      "CantidadSolicitada": 1,
+      "CantidadAtendida": null,
+      "CantidadPedida": 0,
+      "CantidadSolicitadaRequerimiento": null,
+      "CantidadReservada": 0,
+      "CantidadValorizada": null,
+      "NroSolServicio": null,
+      "CostoEstimado": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "CostoReal": {
+        "Unitario": 0,
+        "Total": 0
+      },
+      "Activo": true,
+      "UsuarioModificacion": "amsysqas",
+      "FechaModificacion": "2026-12-12T17:32:27.000Z"
+    }
+  ]
+}

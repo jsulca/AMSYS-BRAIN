@@ -1,0 +1,163 @@
+{
+  "prueba": "02-ot-crear-con-aprobador",
+  "request": "POST mantto/orden-mantenimiento/crear",
+  "body": {
+    "IdCia": "01",
+    "Anio": "2026",
+    "Mes": "12",
+    "FechaEmision": "2026-12-12",
+    "NivelMaquina": {
+      "Codigo": "10AKD05"
+    },
+    "CentroCosto": {
+      "Codigo": "10MM6D0200"
+    },
+    "Descripcion": "PRUEBA AMSYS - aprobador y pedido",
+    "Prioridad": {
+      "Codigo": "003"
+    },
+    "SolicitadoPor": {
+      "Codigo": "00002915"
+    },
+    "AprobadoPor": {
+      "Codigo": "00001121"
+    },
+    "FechaInicioEstimada": "2026-12-12",
+    "FechaInicioReal": "2026-12-12",
+    "CausaFalla": {
+      "Codigo": "001"
+    },
+    "Almacen": {
+      "Codigo": "0001"
+    },
+    "TipoMantenimiento": {
+      "Codigo": "001"
+    },
+    "Observacion": "Prueba de AMSYS: AprobadoPor al crear"
+  },
+  "status": 201,
+  "ms": 434,
+  "response": {
+    "Uuid": "d1390915-8e7d-43d8-85bd-82dbbda15c22",
+    "IdCia": "01",
+    "Anio": "2026",
+    "Mes": "12",
+    "NumeroOrden": "2026120007",
+    "Descripcion": "PRUEBA AMSYS - aprobador y pedido",
+    "Observacion": "Prueba de AMSYS: AprobadoPor al crear",
+    "ComentarioCierre": null,
+    "Situacion": "1",
+    "Activo": true,
+    "OrdenPadre": null,
+    "EsOverhaul": false,
+    "PeriodoPresupuesto": null,
+    "MesDevengado": 0,
+    "Horometro": 0,
+    "TiempoEstimadoHoras": null,
+    "DiasParadaEstimada": null,
+    "DiasInactividadReal": null,
+    "DuracionActual": null,
+    "CodigoTipoImpacto": null,
+    "CodigoGrupoPlaneamientoTGT": null,
+    "CodigoTipoRemedio": null,
+    "CodigoTipoOrdenMantenimiento": null,
+    "CodigoTipoCompra": "1",
+    "NivelMaquina": {
+      "Codigo": "10AKD05",
+      "Descripcion": "PERFORADORA DE DD UDR - 200DLS"
+    },
+    "ClasificacionNivel": {
+      "Codigo": "002",
+      "Descripcion": "PERFORACION DIAMANTINA"
+    },
+    "Ubicacion": {
+      "Codigo": "000",
+      "Descripcion": ""
+    },
+    "CentroCosto": {
+      "Codigo": "10MM6D0200",
+      "Descripcion": "AK-D02 MANTENIMIENTO"
+    },
+    "TipoMantenimiento": {
+      "Codigo": "001",
+      "Descripcion": "PREVENTIVO"
+    },
+    "ClaseOrden": {
+      "Codigo": null,
+      "Descripcion": ""
+    },
+    "Prioridad": {
+      "Codigo": "003",
+      "Descripcion": "EN ESTA SEMANA"
+    },
+    "EquipoTrabajo": {
+      "Codigo": null,
+      "Descripcion": ""
+    },
+    "GrupoPlaneamiento": {
+      "Codigo": null,
+      "Descripcion": ""
+    },
+    "NaturalezaFalla": {
+      "Codigo": null,
+      "Descripcion": ""
+    },
+    "CausaFalla": {
+      "Codigo": "001",
+      "Descripcion": "FATIGA DE MATERIAL"
+    },
+    "Almacen": {
+      "Codigo": "0001",
+      "Descripcion": "ALMACEN PRINCIPAL LIMA"
+    },
+    "Moneda": {
+      "Codigo": "DO",
+      "Descripcion": "USD"
+    },
+    "SolicitadoPor": {
+      "Codigo": "00002915",
+      "Descripcion": "CARRION GAMERO, JUAN CARLOS"
+    },
+    "AprobadoPor": {
+      "Codigo": "00001121",
+      "Descripcion": "TORRES OJEDA, PERCY EFRAIN"
+    },
+    "CompletadoPor": {
+      "Codigo": null,
+      "Descripcion": ""
+    },
+    "CerradoPor": {
+      "Codigo": null,
+      "Descripcion": ""
+    },
+    "FechaEmision": "2026-12-12",
+    "FechaRequerida": "2026-12-12",
+    "FechaFalla": null,
+    "FechaPlaneada": null,
+    "FechaInicioEstimada": "2026-12-12",
+    "FechaInicioReal": "2026-12-12",
+    "FechaCierre": null,
+    "HoraInicio": null,
+    "HoraFin": null,
+    "CostoEstimado": {
+      "ManoObra": null,
+      "OtraManoObra": null,
+      "Materiales": null,
+      "Terceros": null,
+      "Otros": null,
+      "Varios": null,
+      "Total": null
+    },
+    "CostoReal": {
+      "ManoObra": null,
+      "OtraManoObra": null,
+      "Materiales": null,
+      "Terceros": null,
+      "Otros": null,
+      "Varios": null,
+      "Total": null
+    },
+    "UsuarioModificacion": "amsysqas",
+    "FechaModificacion": "2026-12-12T17:32:26.173Z"
+  }
+}
