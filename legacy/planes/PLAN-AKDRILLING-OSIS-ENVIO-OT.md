@@ -86,7 +86,7 @@ Consecuencias:
 - **D8** Descripción de la OT de OSIS = `"{código AMSYS} - {descripción AMSYS}"`.
 - **D9** **Aprobador**: campo adicional en la OT de AMSYS (`ordentrabajo.osisaprobadopor`), elegido con el mismo buscador que
   SolicitadoPor sobre la copia de `tusersol`. Opcional al guardar la OT, **obligatorio para pedir**, bloqueado desde la primera OT
-  de OSIS (D7). Se envía en `crear`.
+  de OSIS (D7). Se envía en `crear`. **Confirmado por el usuario el 2026-12-12**: los códigos de aprobador corresponden a `tusersol`.
 
 Por definir (menores): en qué estados de la OT se permite pedir (propuesta: no en `ANULADO` ni `CIERRE_TOTAL`) y qué pasa al
 anular una OT con pedidos (propuesta: se permite, con aviso; en OSIS no se anula nada).
