@@ -144,10 +144,32 @@ Producción (sólo QA), modificar OT/ítems en OSIS, listar OT de OSIS, Aviso.
   recargar repuestos o regenerar el pedido mira en OSIS si ya estaban (listar repuestos, `CantidadPedida`).
 - **D7** conectado en `OrdenTrabajoController.ValidarOsisAsync` (Editar web).
 
-**Falta (siguiente sesión):**
-1. **Interfaz de pedido**: botón «Pedir materiales a OSIS» + modal (materiales de la OT con En la OT / Ya pedido /
-   Pendiente / A pedir, observación) en Ver/Editar; acciones `PedirOsis` y `ReintentarPedidoOsis` en el controlador.
-2. **Sección «Pedidos OSIS» en Ver**: por pedido N.º OT OSIS, N.º pedido, estado, ítems, error, «Reintentar», «Ver PDF».
+**Hecho el 2026-12-13 (commit `ab0d6e4`, sin push; compila, 78 pruebas en verde; sin probar en navegador):**
+- **Interfaz de pedido** en Ver: botón «Pedir materiales a OSIS» (si OSIS está disponible, la OT tiene materiales y no
+  está ANULADO/CIERRE_TOTAL) → modal `_PedirOsis.cshtml` (código OSIS, En la OT / Ya pedido / Pendiente / A pedir,
+  observación; filas sin código o sin pendiente deshabilitadas; confirmación con `helper.confirmar`). Acciones
+  `PedirOsis` (GET modal, POST JSON) y `ReintentarPedidoOsis` (POST) con permiso de **Editar** (`FiltroAccion(Accion = "Editar")`);
+  envían con `CancellationToken.None`. Validación fallida → 400 `{ errores }` sin registrar; pedido registrado → 200
+  con `completo`, N.º OT/pedido y errores del paso detenido.
+- **Pestaña «Pedidos OSIS»** en Ver (`_PedidosOsis.cshtml`): por pedido estado, fecha (Lima), OT de OSIS, pedido, estado
+  en OSIS, observación, error, ítems, «Ver PDF» (sólo URL http/https) y «Reintentar» (aviso especial si está en
+  BORRADOR: podría duplicar la OT en OSIS). Tras pedir o reintentar se recarga en la pestaña.
+
+**Hecho el 2026-12-14 (commit `dde6204`, sin push; 80 pruebas OSIS en verde; sin probar en navegador):**
+- **Fix**: `OsisPedidoRepositorio.GuardarAsync` no persistía nada (contexto NoTracking por defecto) → `AsTracking()`.
+  El pedido de prueba del 2026-12-14 (OT OSIS `2026120008`) quedó en BORRADOR y se corrige a mano en la BD.
+- **Pedir desde Ejecutar** (`Notificar.cshtml`): botón y pestaña «Pedidos OSIS»; tras pedir/reintentar sólo se
+  vuelve a pedir la pestaña (GET `PedidosOsis`, permiso Ver o Notificar), sin recargar la página.
+- **Permisos**: `FiltroAccion(Accion = "Editar,Notificar")` en `PedirOsis` y `ReintentarPedidoOsis` (alternativas por coma).
+- **Precio unitario** por material en el modal (por defecto `Material.Precio`, editable) + total; llega como
+  `OsisSolicitudItem.Precio` y se guarda en `pedido_item.unitario` → `CostoEstimado.Unitario` en `crear-masivo`.
+
+**Falta:**
+1. ~~Interfaz de pedido~~ y 2. ~~Sección «Pedidos OSIS»~~ — hechas (ver arriba). Pendiente opcional: columnas
+   Pedido/Pendiente en las tablas de materiales de Ver (§6.6).
+   Nuevo opcional: **columna «Stock OSIS»** en el modal con `almacenes/stock/consulta-paginado` (README §9), filtrando
+   por el almacén de la OT y el código del material; antes verificar en QA que `Buscar` con el código exacto filtre
+   sólo ese material (con filtros tarda ~13 s: cargar en segundo plano).
 3. **D7 en la UI** (campos deshabilitados con aviso) y en la **API móvil** de editar (`Api/Controllers/OrdenTrabajoController`).
 4. Aplicar `akdrilling-Osis_Pedidos.sql` en local, sincronizar `USUARIO_SOLICITANTE` y `MAQUINA_NIVEL`, probar en navegador.
 5. Verificar en la BD (cuando el usuario autorice): `Equipo.Codigo` vs `maquinasnivel`, `Material.CodigoPersonalizado` lleno.
