@@ -136,6 +136,7 @@ OSIS genera `NumeroOrden` = `AAAAMM` + correlativo de 4 dígitos (p. ej. `202612
 | CostoEstimado / CostoReal | `{ ManoObra, OtraManoObra, Materiales, Terceros, Otros, Varios, Total }` numéricos |
 | UsuarioModificacion | código de usuario |
 | **AprobadoPor** | `tusersol`. `{ "Codigo": "00001121" }`. **Verificado 2026-12-12**: crear lo guarda y vuelve con su nombre. No está en la colección de OSIS, pero sin él no se genera el pedido |
+| **EsOverhaul** | Booleano. Las respuestas de OT ya lo traen (`false` en los fixtures). AMSYS lo envía siempre al crear, desde el check «Es overhaul» de Datos OSIS de la OT (`ordentrabajo.osisesoverhaul`), y no se puede cambiar una vez creada la OT en OSIS. **Sin probar** con `true` (2026-12-18) |
 
 Ejemplo de body:
 
