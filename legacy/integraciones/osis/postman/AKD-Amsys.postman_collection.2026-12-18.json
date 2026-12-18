@@ -1,0 +1,833 @@
+{
+	"info": {
+		"_postman_id": "637408b0-65b9-47a5-b43f-874551d10de8",
+		"name": "AKD - Amsys",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "6244534",
+		"_collection_link": "https://go.postman.co/collection/6244534-637408b0-65b9-47a5-b43f-874551d10de8?source=collection_link"
+	},
+	"item": [
+		{
+			"name": "Login",
+			"item": [
+				{
+					"name": "Verifica Usuario",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"disabled": true
+							},
+							{
+								"key": "",
+								"value": "",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"usuario\": \"{{usuario}}\",\r\n  \"clave\": \"{{password}}\",\r\n  \"flag\": 0\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{urlakd}}usuario/verifica",
+							"host": [
+								"{{urlakd}}usuario"
+							],
+							"path": [
+								"verifica"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Mantto",
+			"item": [
+				{
+					"name": "Orden Mantenimiento",
+					"item": [
+						{
+							"name": "Listar OT",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{urlakd}}mantto/orden-mantenimiento/listar-paginado/01/1/20?worden=DESC&worderby=NumeroOrde&anio=2026",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"orden-mantenimiento",
+										"listar-paginado",
+										"01",
+										"1",
+										"20"
+									],
+									"query": [
+										{
+											"key": "worden",
+											"value": "DESC"
+										},
+										{
+											"key": "worderby",
+											"value": "NumeroOrde"
+										},
+										{
+											"key": "anio",
+											"value": "2026"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Mostrar OT",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{urlakd}}mantto/orden-mantenimiento/mostrar/01/2026/12/2026120007",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"orden-mantenimiento",
+										"mostrar",
+										"01",
+										"2026",
+										"12",
+										"2026120007"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Mostrar OT por Id Web",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{urlakd}}mantto/orden-mantenimiento/mostrar-uuid/d1390915-8e7d-43d8-85bd-82dbbda15c22",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"orden-mantenimiento",
+										"mostrar-uuid",
+										"d1390915-8e7d-43d8-85bd-82dbbda15c22"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Crear OT",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"IdCia\": \"01\",\r\n  \"Anio\": \"2026\",\r\n  \"Mes\": \"12\",\r\n  \"FechaEmision\": \"2026-12-04\",\r\n\r\n  \"NivelMaquina\": { \"Codigo\": \"10AKD05\" },\r\n  \"CentroCosto\": { \"Codigo\": \"100100\" },\r\n  \"Descripcion\": \"Cambio de filtro de aire\",\r\n  \"Prioridad\": { \"Codigo\": \"001\" },\r\n  \"SolicitadoPor\": { \"Codigo\": \"00002915\" },\r\n  \"FechaInicioEstimada\": \"2026-12-05\",\r\n  \"FechaInicioReal\": \"2026-12-05\",\r\n  \"CausaFalla\": { \"Codigo\": \"001\" },\r\n  \"Almacen\": { \"Codigo\": \"0001\" },\r\n\r\n  \"TipoMantenimiento\": { \"Codigo\": \"001\" },\r\n  \"ClaseOrden\": { \"Codigo\": \"001\" },\r\n  \"NaturalezaFalla\": { \"Codigo\": \"001\" },\r\n  \"EquipoTrabajo\": { \"Codigo\": \"001\" },\r\n  \"GrupoPlaneamiento\": { \"Codigo\": \"001\" },\r\n  \"ClasificacionNivel\": { \"Codigo\": \"001\" },\r\n  \"Ubicacion\": { \"Codigo\": \"033\" }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{urlakd}}mantto/orden-mantenimiento/crear",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"orden-mantenimiento",
+										"crear"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Modificar OT",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"IdCia\": \"01\",\r\n    \"Anio\": \"2026\",\r\n    \"Mes\": \"12\",\r\n    \"FechaEmision\": \"2026-12-04\",\r\n    \"NumeroOrden\": \"2026120002\",\r\n    \"NivelMaquina\": {\r\n        \"Codigo\": \"10AKD05\"\r\n    },\r\n    \"CentroCosto\": {\r\n        \"Codigo\": \"100100\"\r\n    },\r\n    \"Descripcion\": \"Cambio de filtro de aire\",\r\n    \"Prioridad\": {\r\n        \"Codigo\": \"001\"\r\n    },\r\n    \"SolicitadoPor\": {\r\n        \"Codigo\": \"00002915\"\r\n    },\r\n    \"FechaInicioEstimada\": \"2026-12-05\",\r\n    \"FechaInicioReal\": \"2026-12-05\",\r\n    \"CausaFalla\": {\r\n        \"Codigo\": \"001\"\r\n    },\r\n    \"Almacen\": {\r\n        \"Codigo\": \"0001\"\r\n    },\r\n    \"Observacion\": \"Modifica con Adapters\",\r\n    \"TipoMantenimiento\": {\r\n        \"Codigo\": \"001\"\r\n    },\r\n    \"ClaseOrden\": {\r\n        \"Codigo\": \"001\"\r\n    },\r\n    \"NaturalezaFalla\": {\r\n        \"Codigo\": \"001\"\r\n    },\r\n    \"EquipoTrabajo\": {\r\n        \"Codigo\": \"001\"\r\n    },\r\n    \"GrupoPlaneamiento\": {\r\n        \"Codigo\": \"001\"\r\n    },\r\n    \"ClasificacionNivel\": {\r\n        \"Codigo\": \"001\"\r\n    },\r\n    \"Ubicacion\": {\r\n        \"Codigo\": \"033\"\r\n    },\r\n    \"CostoEstimado\": {\r\n        \"ManoObra\": 1,\r\n        \"OtraManoObra\": 1,\r\n        \"Materiales\": 1,\r\n        \"Terceros\": 1,\r\n        \"Otros\": 1,\r\n        \"Varios\": 1,\r\n        \"Total\": 1\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{urlakd}}mantto/orden-mantenimiento/modificar",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"orden-mantenimiento",
+										"modificar"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Genera Pedido de Material desde OT",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"IdCia\": \"01\",\r\n    \"OrdenMantenimiento\": {\r\n        \"Anio\": \"2026\",\r\n        \"Mes\": \"06\",\r\n        \"Numero\": \"2026060009\"\r\n    },\r\n    \"FechaPedido\": \"2026-12-02\",\r\n    \"Observacion\": \"Repuestos para mantenimiento del equipo\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{urlakd}}compras/pedido-material/generar-desde-ot",
+									"host": [
+										"{{urlakd}}compras"
+									],
+									"path": [
+										"pedido-material",
+										"generar-desde-ot"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Genera Solicitud de Servicio desde OT",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"IdCia\": \"01\",\n    \"Anio\": \"2026\",\n    \"Mes\": \"05\",\n    \"NumeroOrden\": \"2026050156\",\n    \"Proveedor\": {\n        \"Codigo\": \"20522747298\"\n    },\n    \"Items\": [\n        \"00001\"\n    ],\n    \"Archivo\": {\n        \"Nombre\": \"AKD_Guia_T023000014.pdf\",\n        \"Base64\": \"<PDF en base64; recortado al copiarlo al cerebro: el original traía ~114 KB>\"\n    }\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{urlakd}}mantto/orden-mantenimiento/generar-solicitud-servicio",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"orden-mantenimiento",
+										"generar-solicitud-servicio"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Tablas",
+					"item": [
+						{
+							"name": "Listar Nivel Máquina",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{urlakd}}mantto/maquinasnivel/01",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"maquinasnivel",
+										"01"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Centro de Costo",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{urlakd}}mantto/centrocosto/01",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"centrocosto",
+										"01"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Maquinas",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{urlakd}}mantto/maquinas/01",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"maquinas",
+										"01"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Clases Nivel",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{urlakd}}mantto/tclasnivel",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"tclasnivel"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Tipos de Prioridad",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{urlakd}}mantto/tprioridad",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"tprioridad"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Naturaleza de Fallas",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{urlakd}}mantto/tnatfalla",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"tnatfalla"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Causa de la Falla",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{urlakd}}mantto/tcaufalla",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"tcaufalla"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Clases de OT",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{urlakd}}mantto/tclaseot",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"tclaseot"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Usuarios que solicitan o Aprueba",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{urlakd}}mantto/tusersol/01",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"tusersol",
+										"01"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Tipos de Mantenimiento",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{urlakd}}mantto/tipomantto",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"tipomantto"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Ubicaciones",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{urlakd}}mantto/tubicacion/01",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"tubicacion",
+										"01"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Equipos de Trabajo",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{urlakd}}mantto/tequipotrab",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"tequipotrab"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Grupo Planeamiento",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{urlakd}}mantto/tgrupoplan",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"tgrupoplan"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Almacenes",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{urlakd}}mantto/talmacen/01",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"talmacen",
+										"01"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Proveedores - Paginado",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{urlakd}}contabilidad/proveedor/listar-paginado/01/1/10?OrdenarPor=Nombre&Orden=desc&Buscar=OSIS&TipoPersona=Juridica",
+									"host": [
+										"{{urlakd}}contabilidad"
+									],
+									"path": [
+										"proveedor",
+										"listar-paginado",
+										"01",
+										"1",
+										"10"
+									],
+									"query": [
+										{
+											"key": "OrdenarPor",
+											"value": "Nombre"
+										},
+										{
+											"key": "Orden",
+											"value": "desc"
+										},
+										{
+											"key": "Buscar",
+											"value": "OSIS"
+										},
+										{
+											"key": "TipoPersona",
+											"value": "Juridica"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Repuestos de OT",
+					"item": [
+						{
+							"name": "Listar Repuestos de OT",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{urlakd}}mantto/orden-mantenimiento-repuestos/listar/01/2017/10/2017100067",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"orden-mantenimiento-repuestos",
+										"listar",
+										"01",
+										"2017",
+										"10",
+										"2017100067"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Mostrar item de Repuestos de OT",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{urlakd}}mantto/orden-mantenimiento-repuestos/mostrar/01/2017/10/2017100067/00006",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"orden-mantenimiento-repuestos",
+										"mostrar",
+										"01",
+										"2017",
+										"10",
+										"2017100067",
+										"00006"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Crear item de Repuestos de OT",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"IdCia\": \"01\",\r\n  \"Anio\": \"2017\",\r\n  \"Mes\": \"10\",\r\n  \"NumeroOrden\": \"2017100067\",\r\n  \"Material\": { \"Codigo\": \"21001519\" },\r\n  \"CantidadSolicitada\": 2,\r\n  \"Descripcion\": \"LLAVE TORX JGOx8PZS T9-T40 STANLEY\",\r\n  \"NumeroParte\": \"\",\r\n  \"DescripcionAdicional\": \"Cambio a las 250 horas\",\r\n  \"CostoEstimado\": { \"Unitario\": 9.78 }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{urlakd}}mantto/orden-mantenimiento-repuestos/crear",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"orden-mantenimiento-repuestos",
+										"crear"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Crear Masivo items de Repuestos de OT",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"IdCia\": \"01\",\r\n    \"Anio\": \"2017\",\r\n    \"Mes\": \"10\",\r\n    \"NumeroOrden\": \"2017100067\",\r\n    \"Items\": [\r\n        {\r\n            \"Material\": {\r\n                \"Codigo\": \"21001666\"\r\n            },\r\n            \"CantidadSolicitada\": 1,\r\n            \"Descripcion\": \"SET DE BROCAS 19 PZAS  PARA TALADRO 1/2\",\r\n            \"NumeroParte\": \"\",\r\n            \"DescripcionAdicional\": \"Prueba de Creación Masiva\",\r\n            \"CostoEstimado\": {\r\n                \"Unitario\": 0\r\n            }\r\n        },\r\n        {\r\n            \"Material\": {\r\n                \"Codigo\": \"21001685\"\r\n            },\r\n            \"CantidadSolicitada\": 1,\r\n            \"Descripcion\": \"LLAVE FRANCESA DE 12 pulg. STANLEY\",\r\n            \"NumeroParte\": \"\",\r\n            \"DescripcionAdicional\": \"Prueba de Creación Masiva\",\r\n            \"CostoEstimado\": {\r\n                \"Unitario\": 0\r\n            }\r\n        }\r\n    ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{urlakd}}mantto/orden-mantenimiento-repuestos/crear-masivo",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"orden-mantenimiento-repuestos",
+										"crear-masivo"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Modificar item de Repuestos",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"IdCia\": \"01\",\r\n    \"Anio\": \"2017\",\r\n    \"Mes\": \"10\",\r\n    \"NumeroOrden\": \"2017100067\",\r\n    \"Item\": \"00011\",\r\n    \"Material\": {\r\n        \"Codigo\": \"21001519\",\r\n        \"Descripcion\": \"LLAVE TORX JGOx8PZS T9-T40 STANLEY\",\r\n        \"UnidadMedida\": \"SET\"\r\n    },\r\n    \"Descripcion\": \"LLAVE TORX JGOx8PZS T9-T40 STANLEY\",\r\n    \"NumeroParte\": \"\",\r\n    \"DescripcionAdicional\": \"Cambio a las 350 horas\",\r\n    \"CantidadSolicitada\": 3,\r\n    \"CostoEstimado\": {\r\n        \"Unitario\": 9.78,\r\n        \"Total\": 19.56\r\n    },\r\n    \"Activo\": true\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{urlakd}}mantto/orden-mantenimiento-repuestos/modificar",
+									"host": [
+										"{{urlakd}}mantto"
+									],
+									"path": [
+										"orden-mantenimiento-repuestos",
+										"modificar"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Ultimos Precios de Material",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{urlakd}}compras/material/ultimos-precios/01/11000444",
+									"host": [
+										"{{urlakd}}compras"
+									],
+									"path": [
+										"material",
+										"ultimos-precios",
+										"01",
+										"11000444"
+									],
+									"query": [
+										{
+											"key": "Cantidad",
+											"value": "2",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		}
+	]
+}

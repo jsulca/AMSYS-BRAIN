@@ -1,0 +1,18 @@
+{
+  "prueba": "ultimos-precios-ejemplo",
+  "request": "GET compras/material/ultimos-precios/01/{material} (material y query no indicados)",
+  "body": null,
+  "status": 200,
+  "ms": null,
+  "nota": "Pegado por el usuario el 2026-12-18 (no generado por script).",
+  "response": [
+    {
+      "Orden": "2026050747",
+      "Fecha": "2026-05-25",
+      "Moneda": "DO",
+      "TipoCambio": 3.421,
+      "PrecioDolares": 19.52,
+      "PrecioMonedaNacional": 66.77792
+    }
+  ]
+}

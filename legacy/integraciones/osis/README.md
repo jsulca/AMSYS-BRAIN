@@ -13,6 +13,7 @@ Referencia técnica para implementar en AMSYS la integración con las APIs de OS
 | `README.md` | Este documento: referencia completa de la integración |
 | `PROMPT_SYNC_CATALOGOS.md` | Prompt para un agente de código: sincronización diaria de catálogos de OSIS en PostgreSQL |
 | `postman/AKD-Amsys.postman_collection.json` | Colección de OSIS (versión 12/12/2026). Variables: `urlakd`, `usuario`, `password`, `token` |
+| `postman/AKD-Amsys.postman_collection.2026-12-18.json` | Colección de OSIS (versión 18/12/2026, **vigente**). Cambios en [§16](#16-cambios-de-la-colección-del-18122026). El PDF en base64 del ejemplo de solicitud de servicio está recortado |
 | `scripts/probar-tablas-osis.ps1` | Prueba login + 14 tablas maestras y guarda respuestas |
 | `scripts/probar-apis-osis-v2.ps1` | Prueba OT, repuestos, pedido, materiales y stock (19 pruebas) |
 | `scripts/probar-aprobador-pedido.ps1` | (2026-12-12) Prueba 1 del plan de pedidos: crea una OT con `AprobadoPor`, le carga 2 repuestos y genera el pedido |
@@ -175,6 +176,23 @@ Ejemplo de body:
 
 - Devuelven el mismo objeto que Crear → **un solo DTO** para crear, mostrar y cada elemento del listado.
 - **Nuevo (visto el 2026-12-12):** Mostrar por Id Web agrega `Repuestos: [...]` (ítems como en §6.1). Sirve para refrescar la OT y sus cantidades en una sola llamada.
+- **Cambio (visto el 2026-12-18, `fixtures/pedido/09-ot-mostrar-uuid-con-pedidos.json`):** en Mostrar por Id Web, cada ítem de `Repuestos` trae además la trazabilidad del pedido:
+
+  ```json
+  "Pedidos": [
+    { "Pedido": "2026120004", "Cantidad": 1, "CantidadAprobada": 0, "CantidadOrdenCompra": 0, "CantidadAtendida": 0, "OrdenesCompra": [] }
+  ],
+  "Kardex": []
+  ```
+
+  | Campo | Notas |
+  | --- | --- |
+  | `Pedidos[]` | Pedidos de material donde entró el ítem (`Pedido` = `NumeroPedido`). Vacío o ausente si aún no se pidió (por confirmar) |
+  | `Cantidad` / `CantidadAprobada` / `CantidadOrdenCompra` / `CantidadAtendida` | Avance del pedido: pedido → aprobado → en OC → atendido. Recién generado el pedido, todo en 0 salvo `Cantidad` |
+  | `OrdenesCompra[]` | OC derivadas del pedido. Estructura de sus elementos aún no vista |
+  | `Kardex[]` | Movimientos de almacén del ítem (salidas a la OT). Estructura de sus elementos aún no vista |
+
+  Con esto, una sola llamada a `mostrar-uuid` basta para mostrar en AMSYS el estado de cada repuesto (pedido, aprobado, comprado, entregado). Hoy AMSYS no llama a este servicio: sólo guarda el `Uuid`.
 - Si no se envía `Ubicacion`, vuelve `{ "Codigo": "000", "Descripcion": "" }`. OSIS completa `ClasificacionNivel` desde el nivel de máquina aunque no se envíe. Tras el pedido, `CostoEstimado.Materiales` = suma de los `Total` de los repuestos.
 - OT inexistente → HTTP **404**:
   - `{ "message": "No se encontró la Orden de Mantenimiento 2026120054" }`
@@ -317,7 +335,31 @@ Body = ítem con `Item`, `Material` (`Codigo`, `Descripcion`, `UnidadMedida`), `
 - `Omitidos`: probablemente ítems que no entraron (p. ej. ya pedidos). Por confirmar; AMSYS lo mostrará si no viene vacío.
 - **Inconsistencias a reportar a OSIS:** `Pedido.Aprobador.Descripcion` muestra el nombre del **solicitante** (código `00001121` con nombre de `00002915`). `Items[].PrecioUnitario` = 0 aunque el repuesto tiene unitario 9.78. `CentroCosto.Descripcion` llega vacía.
 
+### 7.1 Solicitud de servicio desde OT (nuevo en la colección del 18/12/2026, sin probar)
+
+`POST mantto/orden-mantenimiento/generar-solicitud-servicio` (módulo `mantto`, a diferencia del pedido, que va en `compras`).
+
+```json
+{
+  "IdCia": "01",
+  "Anio": "2026",
+  "Mes": "05",
+  "NumeroOrden": "2026050156",
+  "Proveedor": { "Codigo": "20522747298" },
+  "Items": [ "00001" ],
+  "Archivo": { "Nombre": "AKD_Guia_T023000014.pdf", "Base64": "JVBERi0xLjQK..." }
+}
+```
+
+- La OT se identifica con `Anio`/`Mes`/`NumeroOrden` planos (en el pedido de material es `OrdenMantenimiento.Numero`).
+- `Items`: lista de **números de ítem** de repuestos de la OT (`"00001"`), no objetos. Esto responde en parte al pendiente de §13: los servicios (`S...`) se cargan primero como repuestos de la OT y luego se piden por ítem (por confirmar con una prueba; probablemente después llenen `NroSolServicio`).
+- `Proveedor.Codigo`: el RUC del proveedor (11 dígitos). Se busca con `contabilidad/proveedor/listar-paginado` (§8.2). A diferencia del pedido de material, la solicitud de servicio **exige elegir proveedor**.
+- `Archivo`: un adjunto (PDF en base64 con nombre). Por confirmar si es obligatorio, qué tamaño máximo acepta y si admite otros formatos.
+- Response, códigos de error y si exige `AprobadoPor` en la OT: **por confirmar** (la colección no trae ejemplo).
+
 ## 8. Maestro de materiales y servicios
+
+> La colección del 18/12/2026 ya no incluye `listar-paginado` de materiales ni el stock (§9). Se asume que siguen funcionando; AMSYS hoy no los llama.
 
 `GET compras/material/listar-paginado/{idCia}/{pagina}/{registros}` — query opcional `Buscar`, `OrdenarPor` (`Descripcion`), `SoloServicios` (`true`).
 
@@ -340,6 +382,60 @@ Body = ítem con `Item`, `Material` (`Codigo`, `Descripcion`, `UnidadMedida`), `
 - Solo `Codigo`, `Descripcion`, `GrupoArticulo`: **sin unidad de medida**.
 - Servicios: prefijo `S` y grupo "Servicios de Compra". Materiales: 8 dígitos.
 - **No descargar el maestro completo**: búsqueda en línea con `Buscar` (autocompletar con debounce) y guardar en AMSYS solo los materiales usados.
+
+### 8.1 Últimos precios de un material (nuevo 18/12/2026)
+
+`GET compras/material/ultimos-precios/{idCia}/{codigoMaterial}`. Ejemplo: `01/11000444`. Query opcional `Cantidad` (en la colección va desactivado con valor `2`: probablemente cuántos precios devolver).
+
+Response (ejemplo del 18/12/2026, `fixtures/compras/ultimos-precios-ejemplo.json`): un **arreglo** de compras anteriores, sin sobre:
+
+```json
+[
+  { "Orden": "2026050747", "Fecha": "2026-05-25", "Moneda": "DO", "TipoCambio": 3.421,
+    "PrecioDolares": 19.52, "PrecioMonedaNacional": 66.77792 }
+]
+```
+
+| Campo | Notas |
+| --- | --- |
+| `Orden` | Número de la orden de compra de donde sale el precio |
+| `Fecha` | Fecha de esa compra (`yyyy-MM-dd`) |
+| `Moneda` | Moneda de la compra: `DO` = dólares (como `Moneda.Codigo` de la OT); se supone `SO`/`MN` para soles (por confirmar) |
+| `TipoCambio` | Usado para convertir: `PrecioMonedaNacional` = `PrecioDolares` × `TipoCambio` (19.52 × 3.421 = 66.77792) |
+| `PrecioDolares` / `PrecioMonedaNacional` | Precio **unitario** en ambas monedas, sin redondear (5 decimales en soles) |
+
+- Como la OT está en USD (`Moneda.Codigo` `DO`), para `CostoEstimado.Unitario` se usa `PrecioDolares`; redondear a 2 decimales al mostrar.
+- Por confirmar: orden del arreglo (se supone el más reciente primero), cuántos devuelve sin `Cantidad`, qué devuelve si el material nunca se compró (¿`[]` o 404?) y si los servicios (`S...`) también tienen precios.
+- Uso previsto en AMSYS: sugerir `CostoEstimado.Unitario` al cargar repuestos (hoy el precio se escribe a mano) y mostrar el historial al elegir el material.
+
+### 8.2 Proveedores paginado (nuevo 18/12/2026)
+
+`GET contabilidad/proveedor/listar-paginado/{idCia}/{pagina}/{registros}`. Query: `Buscar` (texto), `OrdenarPor` (`Nombre`), `Orden` (`asc`/`desc`), `TipoPersona` (`Juridica`; ¿`Natural`?).
+
+Response (ejemplo del 18/12/2026, `fixtures/compras/proveedores-listar-paginado-ejemplo.json`; se asume la consulta de la colección, `Buscar=OSIS`, `Orden=desc`): el mismo sobre paginado que materiales (§8).
+
+```json
+{
+  "TotalRegistros": 5, "Pagina": 1, "RegistrosPagina": 10,
+  "Registros": [
+    { "Codigo": "20213332636", "Nombre": "OSIS SAC", "RUC": "20213332636", "TipoPersona": "Juridica", "Pais": "PERU",
+      "TipoDocumento": "001", "NumeroDocumento": "20213332636", "DocumentoReferencia": "20213332636", "CondicionPago": "  " }
+  ]
+}
+```
+
+| Campo | Notas |
+| --- | --- |
+| `Codigo` | Lo que se envía en `Proveedor.Codigo` de la solicitud de servicio (§7.1). En personas jurídicas = `RUC` = `NumeroDocumento` = `DocumentoReferencia` |
+| `Nombre` | Razón social. Mostrar junto al RUC |
+| `TipoPersona` | `Juridica` (¿`Natural`?) |
+| `TipoDocumento` | `001` en los 5 (¿RUC?). Catálogo por confirmar |
+| `CondicionPago` | Llega con espacios (`"  "`): hacer `Trim` y tratar vacío como sin dato |
+
+- `Buscar` busca **dentro del nombre**, no sólo al inicio: `OSIS` trajo `HIDROSISTEMAS`, `FERROSISTEMAS`, `ECOSISTEMAS ROSALES` y `ECOSISTEM`. Por confirmar si también busca por RUC.
+- `OrdenarPor=Nombre&Orden=desc` se cumple (O → H → F → E).
+- En el buscador de AMSYS mostrar `Nombre — RUC` y guardar `Codigo` y `Nombre` en la solicitud.
+- Uso previsto: buscador de proveedor para la solicitud de servicio (§7.1), en línea y con debounce, como los materiales.
 
 ## 9. Stock por periodo
 
@@ -438,7 +534,8 @@ Particularidades por tabla:
 **Bloqueantes para el flujo**
 
 - [x] **Aprobador de la OT:** se envía `AprobadoPor` (código de `tusersol`) al crear. Verificado el 2026-12-12.
-- [ ] **Solicitud de servicio:** endpoint aún no entregado. ¿Los servicios (`S...`) se cargan como ítems de repuestos y luego se genera la solicitud (`NroSolServicio`)?
+- [ ] **Solicitud de servicio:** endpoint entregado el 18/12/2026 (§7.1), sin probar. Falta: response, errores, si `Archivo` es obligatorio y su tamaño máximo, si exige aprobador, y confirmar que llena `NroSolServicio` en los ítems.
+- [ ] **Últimos precios** (§8.1): ya hay un ejemplo; falta el caso sin compras y el efecto de `Cantidad`. **Proveedores** (§8.2): ya hay un ejemplo; falta saber si `Buscar` encuentra por RUC, el catálogo de `TipoDocumento` y si existe `TipoPersona=Natural`.
 - [ ] **Quitar un repuesto de una OT:** `Activo: false` se ignora y no hay endpoint de eliminación.
 - [ ] Response exitosa de Modificar OT. (La de generar pedido ya se tiene, §7.)
 
@@ -465,7 +562,7 @@ Respuestas reales de QA para mocks y pruebas unitarias (los archivos `prueba-NN-
 | `fixtures/ot/` | Login (token recortado), crear/mostrar/mostrar-uuid, listar paginado, errores 400/404, modificar sin aprobador |
 | `fixtures/repuestos/` | Listar, mostrar, 404, crear, crear masivo (OK y con error), modificar (Total y Activo) |
 | `fixtures/compras/` | Materiales (todos, servicios, búsqueda), stock (con y sin filtros), generar pedido (errores) |
-| `fixtures/pedido/` | (2026-12-12, `scripts/probar-aprobador-pedido.ps1`) Flujo completo: crear OT con aprobador, mostrar, crear-masivo, **pedido exitoso**, repuestos y OT después del pedido |
+| `fixtures/pedido/` | (2026-12-12, `scripts/probar-aprobador-pedido.ps1`) Flujo completo: crear OT con aprobador, mostrar, crear-masivo, **pedido exitoso**, repuestos y OT después del pedido. `09-…` (2026-12-18): `mostrar-uuid` con `Repuestos[].Pedidos` y `Kardex` |
 
 Datos de prueba en QA: OT **`2026120007`** (con aprobador `00001121`, 2 repuestos y el pedido `2026120002`), OT **`2026120004`** (creada por `amsysqas`, con 3 repuestos: `00001`, `00002`, `00003`) y OT de ejemplo de OSIS `2017100067` (13 repuestos).
 
@@ -478,3 +575,19 @@ pwsh -ExecutionPolicy Bypass -File .\scripts\probar-apis-osis-v2.ps1 -SinPedido 
 ```
 
 Funcionan con PowerShell 7 (`pwsh`) y con Windows PowerShell 5.1 (`powershell`) en el caso de `probar-apis-osis-v2.ps1`. `probar-tablas-osis.ps1` requiere PowerShell 7. La clave se pide por consola y no se guarda.
+
+## 16. Cambios de la colección del 18/12/2026
+
+Comparada con la del 12/12 (`postman/AKD-Amsys.postman_collection.2026-12-18.json`):
+
+| Cambio | Detalle |
+| --- | --- |
+| Nuevo | `POST mantto/orden-mantenimiento/generar-solicitud-servicio` (§7.1) |
+| Nuevo | `GET compras/material/ultimos-precios/{idCia}/{material}` (§8.1) |
+| Nuevo | `GET contabilidad/proveedor/listar-paginado/...` (§8.2) |
+| Corregido | Las URLs de "Listar Clases de OT" (`tclaseot`), "Tipos de Mantenimiento" (`tipomantto`) y "Usuarios que solicitan o aprueban" (`tusersol/01`) estaban cruzadas en la del 12/12. Los catálogos de §10 ya usaban las rutas correctas |
+| Quitado | Materiales `listar-paginado` (§8) y stock `consulta-paginado` (§9): sólo salieron de la colección |
+| Ejemplos | Mostrar OT y Mostrar por Id Web apuntan a la OT de prueba `2026120007` |
+| Sin cambios en la colección | `mostrar-uuid` ahora devuelve `Repuestos[].Pedidos` y `Kardex` (§5.2): visto en QA, no en Postman |
+
+La colección no trae responses de ejemplo para lo nuevo.

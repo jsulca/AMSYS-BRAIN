@@ -1,0 +1,70 @@
+{
+  "prueba": "proveedores-listar-paginado-ejemplo",
+  "request": "GET contabilidad/proveedor/listar-paginado/01/1/10?OrdenarPor=Nombre&Orden=desc&Buscar=OSIS&TipoPersona=Juridica (se asume la de la colección)",
+  "body": null,
+  "status": 200,
+  "ms": null,
+  "nota": "Pegado por el usuario el 2026-12-18 (no generado por script).",
+  "response": {
+    "TotalRegistros": 5,
+    "Pagina": 1,
+    "RegistrosPagina": 10,
+    "Registros": [
+      {
+        "Codigo": "20213332636",
+        "Nombre": "OSIS SAC",
+        "RUC": "20213332636",
+        "TipoPersona": "Juridica",
+        "Pais": "PERU",
+        "TipoDocumento": "001",
+        "NumeroDocumento": "20213332636",
+        "DocumentoReferencia": "20213332636",
+        "CondicionPago": "  "
+      },
+      {
+        "Codigo": "20539315961",
+        "Nombre": "HIDROSISTEMAS & IRRIGACIONES S.R.L.",
+        "RUC": "20539315961",
+        "TipoPersona": "Juridica",
+        "Pais": "PERU",
+        "TipoDocumento": "001",
+        "NumeroDocumento": "20539315961",
+        "DocumentoReferencia": "20539315961",
+        "CondicionPago": "  "
+      },
+      {
+        "Codigo": "20454118180",
+        "Nombre": "FERROSISTEMAS S.R.L.",
+        "RUC": "20454118180",
+        "TipoPersona": "Juridica",
+        "Pais": "PERU",
+        "TipoDocumento": "001",
+        "NumeroDocumento": "20454118180",
+        "DocumentoReferencia": "20454118180",
+        "CondicionPago": "  "
+      },
+      {
+        "Codigo": "20556130958",
+        "Nombre": "ECOSISTEMAS ROSALES S.A.C.",
+        "RUC": "20556130958",
+        "TipoPersona": "Juridica",
+        "Pais": "PERU",
+        "TipoDocumento": "001",
+        "NumeroDocumento": "20556130958",
+        "DocumentoReferencia": "20556130958",
+        "CondicionPago": "  "
+      },
+      {
+        "Codigo": "20523902149",
+        "Nombre": "ECOSISTEM S.A.C.",
+        "RUC": "20523902149",
+        "TipoPersona": "Juridica",
+        "Pais": "PERU",
+        "TipoDocumento": "001",
+        "NumeroDocumento": "20523902149",
+        "DocumentoReferencia": "20523902149",
+        "CondicionPago": "  "
+      }
+    ]
+  }
+}

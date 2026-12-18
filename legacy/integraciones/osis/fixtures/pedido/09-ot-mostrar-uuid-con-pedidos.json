@@ -1,0 +1,177 @@
+{
+  "prueba": "09-ot-mostrar-uuid-con-pedidos",
+  "request": "GET mantto/orden-mantenimiento/mostrar-uuid/be7f9d01-191d-4604-8fb0-88729a649e44",
+  "body": null,
+  "status": 200,
+  "ms": null,
+  "nota": "Pegado por el usuario el 2026-12-18 (no generado por script). Nuevo: Repuestos[].Pedidos[] y Repuestos[].Kardex[].",
+  "response": {
+    "Uuid": "be7f9d01-191d-4604-8fb0-88729a649e44",
+    "IdCia": "01",
+    "Anio": "2026",
+    "Mes": "12",
+    "NumeroOrden": "2026120010",
+    "Descripcion": "OT-2026-00001 - TEST",
+    "Observacion": "ENVIO 11001915",
+    "ComentarioCierre": null,
+    "Situacion": "1",
+    "Activo": true,
+    "OrdenPadre": null,
+    "EsOverhaul": false,
+    "PeriodoPresupuesto": null,
+    "MesDevengado": 0,
+    "Horometro": 0,
+    "TiempoEstimadoHoras": null,
+    "DiasParadaEstimada": null,
+    "DiasInactividadReal": null,
+    "DuracionActual": null,
+    "CodigoTipoImpacto": null,
+    "CodigoGrupoPlaneamientoTGT": null,
+    "CodigoTipoRemedio": null,
+    "CodigoTipoOrdenMantenimiento": null,
+    "CodigoTipoCompra": "1",
+    "NivelMaquina": {
+      "Codigo": "10BC110",
+      "Descripcion": "BOOSTER ETZKI  (INDU)"
+    },
+    "ClasificacionNivel": {
+      "Codigo": "001",
+      "Descripcion": "CIRCULACION REVERSA"
+    },
+    "Ubicacion": {
+      "Codigo": "002",
+      "Descripcion": "ALTO CHICAMA - BARRICK"
+    },
+    "CentroCosto": {
+      "Codigo": "10AA2W0000",
+      "Descripcion": "POZOS DE AGUA - QUELLAVECO - ANGLO AMERICAN 2025"
+    },
+    "TipoMantenimiento": {
+      "Codigo": null,
+      "Descripcion": ""
+    },
+    "ClaseOrden": {
+      "Codigo": "002",
+      "Descripcion": "MECANICO"
+    },
+    "Prioridad": {
+      "Codigo": "001",
+      "Descripcion": "MAQUINA PARADA"
+    },
+    "EquipoTrabajo": {
+      "Codigo": "002",
+      "Descripcion": "B"
+    },
+    "GrupoPlaneamiento": {
+      "Codigo": "001",
+      "Descripcion": "MANTENIMIENTO"
+    },
+    "NaturalezaFalla": {
+      "Codigo": "002",
+      "Descripcion": "MALA FABRICACION"
+    },
+    "CausaFalla": {
+      "Codigo": "001",
+      "Descripcion": "FATIGA DE MATERIAL"
+    },
+    "Almacen": {
+      "Codigo": "1002",
+      "Descripcion": "Cautivas"
+    },
+    "Moneda": {
+      "Codigo": "DO",
+      "Descripcion": "USD"
+    },
+    "SolicitadoPor": {
+      "Codigo": "00002597",
+      "Descripcion": "ACEVEDO VILLANUEVA, JUAN"
+    },
+    "AprobadoPor": {
+      "Codigo": "00002908",
+      "Descripcion": "ACERO VELASQUEZ, JAVIER REYNALDO"
+    },
+    "CompletadoPor": {
+      "Codigo": null,
+      "Descripcion": ""
+    },
+    "CerradoPor": {
+      "Codigo": null,
+      "Descripcion": ""
+    },
+    "FechaEmision": "2026-12-14",
+    "FechaRequerida": "2026-12-14",
+    "FechaFalla": null,
+    "FechaPlaneada": null,
+    "FechaInicioEstimada": "2026-12-13",
+    "FechaInicioReal": "2026-12-13",
+    "FechaCierre": null,
+    "HoraInicio": null,
+    "HoraFin": null,
+    "CostoEstimado": {
+      "ManoObra": null,
+      "OtraManoObra": null,
+      "Materiales": 0,
+      "Terceros": null,
+      "Otros": null,
+      "Varios": null,
+      "Total": null
+    },
+    "CostoReal": {
+      "ManoObra": null,
+      "OtraManoObra": null,
+      "Materiales": null,
+      "Terceros": null,
+      "Otros": null,
+      "Varios": null,
+      "Total": null
+    },
+    "UsuarioModificacion": "amsysqas",
+    "FechaModificacion": "2026-12-14T10:15:29.627Z",
+    "Repuestos": [
+      {
+        "IdCia": "01",
+        "Anio": "2026",
+        "Mes": "12",
+        "NumeroOrden": "2026120010",
+        "Item": "00001",
+        "Material": {
+          "Codigo": "11001915",
+          "Descripcion": "Árbol de descarga (inc flujóm, valv ch",
+          "UnidadMedida": "UND"
+        },
+        "Descripcion": "Árbol de descarga (inc flujóm, valv ch",
+        "NumeroParte": "",
+        "DescripcionAdicional": "AMSYS pedido 2",
+        "CantidadSolicitada": 1,
+        "CantidadAtendida": null,
+        "CantidadPedida": 1,
+        "CantidadSolicitadaRequerimiento": null,
+        "CantidadReservada": 0,
+        "CantidadValorizada": null,
+        "NroSolServicio": null,
+        "Pedidos": [
+          {
+            "Pedido": "2026120004",
+            "Cantidad": 1,
+            "CantidadAprobada": 0,
+            "CantidadOrdenCompra": 0,
+            "CantidadAtendida": 0,
+            "OrdenesCompra": []
+          }
+        ],
+        "Kardex": [],
+        "CostoEstimado": {
+          "Unitario": 0,
+          "Total": 0
+        },
+        "CostoReal": {
+          "Unitario": 0,
+          "Total": 0
+        },
+        "Activo": true,
+        "UsuarioModificacion": "amsysqas",
+        "FechaModificacion": "2026-12-14T10:15:30.513Z"
+      }
+    ]
+  }
+}
