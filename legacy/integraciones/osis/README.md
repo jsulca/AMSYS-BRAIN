@@ -336,7 +336,7 @@ Body = ítem con `Item`, `Material` (`Codigo`, `Descripcion`, `UnidadMedida`), `
 - `Omitidos`: probablemente ítems que no entraron (p. ej. ya pedidos). Por confirmar; AMSYS lo mostrará si no viene vacío.
 - **Inconsistencias a reportar a OSIS:** `Pedido.Aprobador.Descripcion` muestra el nombre del **solicitante** (código `00001121` con nombre de `00002915`). `Items[].PrecioUnitario` = 0 aunque el repuesto tiene unitario 9.78. `CentroCosto.Descripcion` llega vacía.
 
-### 7.1 Solicitud de servicio desde OT (nuevo en la colección del 18/12/2026, sin probar)
+### 7.1 Solicitud de servicio desde OT (nuevo en la colección del 18/12/2026, probado en QA el 18/12)
 
 `POST mantto/orden-mantenimiento/generar-solicitud-servicio` (módulo `mantto`, a diferencia del pedido, que va en `compras`).
 
@@ -356,7 +356,17 @@ Body = ítem con `Item`, `Material` (`Codigo`, `Descripcion`, `UnidadMedida`), `
 - `Items`: lista de **números de ítem** de repuestos de la OT (`"00001"`), no objetos. Esto responde en parte al pendiente de §13: los servicios (`S...`) se cargan primero como repuestos de la OT y luego se piden por ítem (por confirmar con una prueba; probablemente después llenen `NroSolServicio`).
 - `Proveedor.Codigo`: el RUC del proveedor (11 dígitos). Se busca con `contabilidad/proveedor/listar-paginado` (§8.2). A diferencia del pedido de material, la solicitud de servicio **exige elegir proveedor**.
 - `Archivo`: un adjunto (PDF en base64 con nombre). Por confirmar si es obligatorio, qué tamaño máximo acepta y si admite otros formatos.
-- Response, códigos de error y si exige `AprobadoPor` en la OT: **por confirmar** (la colección no trae ejemplo).
+- Códigos de error y si exige `AprobadoPor` en la OT: **por confirmar** (la colección no trae ejemplo).
+- **Response (verificado en QA el 2026-12-18, OT `2026120018`, solicitud `2026120011`):** HTTP exitoso con los ítems de la OT y la lista de solicitudes generadas. El número está en `SolicitudesServicio[]` y en cada `Items[].NroSolServicio` (se confirma que OSIS lo llena). No trae `UrlPdf`. Ejemplo completo en `fixtures/pedido/10-solicitud-servicio-respuesta.json`.
+
+  ```json
+  { "Items": [ { "Item": "00001", "NumeroOrden": "2026120018", "NroSolServicio": "2026120011",
+                 "Material": { "Codigo": "S0000096", "Descripcion": "Tercerización de Personal - Opex", "UnidadMedida": "UND" },
+                 "CostoEstimado": { "Total": 1500, "Unitario": 1500 }, "CantidadPedida": 0, "CantidadSolicitada": 1, ... } ],
+    "SolicitudesServicio": [ "2026120011" ] }
+  ```
+
+- En el ítem, `CantidadPedida` sigue en 0 tras la solicitud (a diferencia del pedido de material).
 
 ## 8. Maestro de materiales y servicios
 
@@ -535,7 +545,7 @@ Particularidades por tabla:
 **Bloqueantes para el flujo**
 
 - [x] **Aprobador de la OT:** se envía `AprobadoPor` (código de `tusersol`) al crear. Verificado el 2026-12-12.
-- [ ] **Solicitud de servicio:** endpoint entregado el 18/12/2026 (§7.1), sin probar. Falta: response, errores, si `Archivo` es obligatorio y su tamaño máximo, si exige aprobador, y confirmar que llena `NroSolServicio` en los ítems.
+- [ ] **Solicitud de servicio:** probada en QA el 18/12/2026 (§7.1): response conocida y llena `NroSolServicio`. Falta: errores, si `Archivo` es obligatorio y su tamaño máximo, si exige aprobador.
 - [ ] **Últimos precios** (§8.1): ya hay un ejemplo; falta el caso sin compras y el efecto de `Cantidad`. **Proveedores** (§8.2): ya hay un ejemplo; falta saber si `Buscar` encuentra por RUC, el catálogo de `TipoDocumento` y si existe `TipoPersona=Natural`.
 - [ ] **Quitar un repuesto de una OT:** `Activo: false` se ignora y no hay endpoint de eliminación.
 - [ ] Response exitosa de Modificar OT. (La de generar pedido ya se tiene, §7.)
