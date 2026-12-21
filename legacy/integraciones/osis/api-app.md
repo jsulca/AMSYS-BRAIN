@@ -1,37 +1,301 @@
-# OSIS en la API de la app (akdrilling)
+# App móvil AMSYS — cambios de la API para OSIS (cliente AKD)
 
-> **Solo rama `akdrilling`.** Creado el 2026-12-21, commit `c208a72` (sin push). Sin probar contra la app ni en un servidor.
-> Mismos servicios y reglas que la web (Gestion/OrdenTrabajo); el flujo con OSIS está en `README.md` de esta carpeta.
+> Para quien desarrolla la app móvil. La app está hecha sobre la API de la rama **`main`**; este documento describe **sólo lo
+> que agrega o cambia** la API del cliente AKD (rama `akdrilling`) para trabajar con **OSIS**, el ERP de AKD.
+> Colección Postman: `AMSYS-App-OSIS.postman_collection.json` (carpeta `postman/`, junto a este archivo).
+> Estado (2026-12-21): implementado y compilado en el servidor; **sin probar con la app ni en un servidor publicado**.
 
-Base: `api/OrdenTrabajo/osis`, con el mismo token JWT que el resto de la API (`[FiltroToken]`). Errores: **400 con un arreglo de
-mensajes** (`["..."]`), como el resto de la API. Si la empresa del usuario no usa OSIS, todo responde 400
-«OSIS no está disponible para esta empresa.», salvo `parametros`.
+## 1. Compatibilidad: la app actual sigue funcionando
 
-| Método y ruta | Qué hace |
+Todos los cambios son **aditivos**. Una app hecha para `main` funciona igual contra `akdrilling` sin tocar nada:
+
+- Los campos nuevos de `guardar` y `editar` son **opcionales**.
+- `buscar` devuelve **tres campos más**; si la app no los lee, no pasa nada.
+- Los endpoints de OSIS son **nuevos** (`api/OrdenTrabajo/osis/...`); ninguno existente cambia de ruta ni de forma.
+
+Lo que la app gana si se adapta:
+
+1. Elegir la **moneda** y marcar **«Es overhaul»** al crear o editar una OT.
+2. Ver el **stock en OSIS** de los materiales mientras arma la OT.
+3. **Pedir materiales** y **solicitar servicios** a OSIS desde la OT, **ver esos pedidos**, su **avance** y **reintentar** los que se detuvieron.
+
+## 2. Convenciones (las mismas de toda la API)
+
+| Tema | Regla |
 |---|---|
-| `GET parametros` | `{ disponible, monedas: [{ codigo, nombre }], monedaPorDefecto: "SO" }` |
-| `GET stock?codigos=A&codigos=B&almacen=0001` | Stock por código de material (`CodigoPersonalizado`), máx. 50. Por código: `disponibleAlmacen` (del almacén pedido; 0 si no tiene; null sin almacén o con error), `stock` por almacén (`almacen, descripcion, stock, reservado, disponible`), `error`. Sirve también al armar una OT nueva |
-| `GET materiales/{ordenTrabajoId}` | Materiales de la OT para pedir: `cantidad`, `yaPedido`, `pendiente` (máximo a pedir), `puedePedir`, `precioMaterial`, `precioSugerido` (última compra, USD), `disponibleAlmacenOt` (almacén de Datos OSIS), `stock`, `precios`, `errorStock`, `errorPrecios`. Consulta a OSIS en el momento |
-| `POST pedir` | `{ ordenTrabajoId, observacion, items: [{ ordenTrabajoMaterialId, cantidad, precio? }] }`. Sin `precio`, el del material en AMSYS (la web propone `precioSugerido`) |
-| `GET servicios/{ordenTrabajoId}` | Servicios de la OT: `programacionServicioId, servicioId, codigo, descripcion, solicitudCorrelativo, puedeSolicitar` |
-| `GET proveedores?q=texto` | Proveedores de OSIS (mín. 3 letras): `codigo, nombre, ruc` |
-| `POST solicitar-servicios` | `{ ordenTrabajoId, proveedorCodigo, proveedorNombre, observacion, items: [{ programacionServicioId, cantidad, precio }] }` |
-| `POST reintentar/{pedidoId}` | Continúa un pedido o solicitud detenido, con la misma OT de OSIS |
-| `GET pedidos/{ordenTrabajoId}` | Pedidos y solicitudes de la OT (del más reciente): `tipo` (MATERIAL/SERVICIO), `estado`, `terminado`, `numeroOrden`, `numeroPedido`, `numeroSolicitud`, `proveedorNombre`, `urlPdf`, `mensajeError`, `items` |
-| `GET seguimiento/{ordenTrabajoId}` | Avance en OSIS por repuesto: pedido, aprobado, en orden de compra, atendido |
+| Autenticación | `POST api/Usuario` con `{ "correo", "clave" }` → `{ nombre, correo, token }`. Las demás llamadas llevan `Authorization: Bearer <token>` |
+| Nombres JSON | camelCase en las respuestas. En los requests no importan mayúsculas/minúsculas |
+| Nulos | **Los campos `null` no vienen en la respuesta** (se omiten). Tratar un campo ausente como `null` |
+| Fechas | Las de tipo fecha vienen como texto `dd/MM/yyyy HH:mm`. Las que se arman como texto en OSIS (`precios[].fecha`, `consultado`) vienen como `yyyy-MM-dd` / `yyyy-MM-dd HH:mm` |
+| Errores | **400 con un arreglo de mensajes**: `["Falta «Aprobado por» (Datos OSIS): ..."]`. Mostrarlos tal cual. Si el JSON del body es inválido, ASP.NET responde 400 con su propio formato (objeto `errors`) |
+| Empresa sin OSIS | Todos los endpoints de OSIS responden 400 `["OSIS no está disponible para esta empresa."]`, salvo `parametros`. **Consultar `parametros` al iniciar sesión** y esconder todo lo de OSIS si `disponible` es `false` |
 
-**Respuesta de `pedir`, `solicitar-servicios` y `reintentar`:** si no pasa la validación, 400 con los mensajes y no se registra
-nada (p. ej. falta «Aprobado por», que OSIS exige para el pedido y para la solicitud). Si se registró, 200
-`{ completo, pedido, errores }`: con `completo: false` se detuvo en un paso (`errores` dice por qué) y se puede reintentar.
-**No reintentar a ciegas lo que OSIS ya generó** (ver README §7.1 y §12).
+## 3. Cambios en endpoints que ya existen
 
-**Campos de la OT** (`api/OrdenTrabajo`):
+### 3.1 `POST api/OrdenTrabajo/guardar` y `POST api/OrdenTrabajo/editar`
 
-- `guardar` y `editar` aceptan `osisMoneda` (`SO` soles, `DO` dólares) y `osisEsOverhaul`, opcionales. Al crear, si no llegan: soles y
-  no overhaul. Al editar, sólo se cambian si llegan; los demás Datos OSIS (solicitante, aprobador, almacén, etc.) siempre se
-  conservan, la app no los maneja.
-- `buscar` devuelve `osisAlmacen`, `osisMoneda` y `osisEsOverhaul`.
+Dos campos nuevos, **opcionales**, al final del body:
 
-**Decisión del usuario (2026-12-21):** el bloqueo D7 (no cambiar cabecera ni quitar o bajar materiales ya pedidos a OSIS) **no** se
-aplica en `editar` de la API: la OT de AMSYS y el pedido en OSIS son independientes y en OSIS queda el antecedente de lo pedido.
-La web sí lo aplica.
+| Campo | Tipo | Valores | Si no se envía |
+|---|---|---|---|
+| `osisMoneda` | string | `"SO"` soles, `"DO"` dólares | `guardar`: soles. `editar`: no cambia |
+| `osisEsOverhaul` | bool | `true` / `false` | `guardar`: `false`. `editar`: no cambia |
+
+- Un código de moneda desconocido se guarda como soles.
+- Los demás datos de OSIS de la OT (solicitante, aprobador, almacén, causa de falla, etc.) **se mantienen siempre**: la app no
+  los envía ni los puede borrar. Se llenan en la web.
+- La moneda y «Es overhaul» viajan a OSIS **al crear la OT en OSIS** (al primer pedido). Cambiarlos después no cambia lo que ya está en OSIS.
+
+```json
+{
+  "id": 1234,
+  "descripcion": "Cambio de tricono",
+  "...": "el resto igual que en main",
+  "osisMoneda": "DO",
+  "osisEsOverhaul": false
+}
+```
+
+### 3.2 `GET api/OrdenTrabajo/buscar?id=...`
+
+Tres campos nuevos en la respuesta:
+
+| Campo | Tipo | Para qué |
+|---|---|---|
+| `osisAlmacen` | string (puede no venir) | Código del almacén de OSIS de la OT. Se usa para mostrar el stock de ese almacén |
+| `osisMoneda` | string | `"SO"` o `"DO"` (siempre viene) |
+| `osisEsOverhaul` | bool | Siempre viene |
+
+## 4. Endpoints nuevos: `api/OrdenTrabajo/osis`
+
+| # | Método y ruta | Para qué |
+|---|---|---|
+| 4.1 | `GET parametros` | Si la empresa usa OSIS y las monedas |
+| 4.2 | `GET stock?codigos=...&almacen=...` | Stock de materiales (también al crear una OT) |
+| 4.3 | `GET materiales/{ordenTrabajoId}` | Datos para la pantalla «Pedir materiales» |
+| 4.4 | `POST pedir` | Pedir materiales a OSIS |
+| 4.5 | `GET servicios/{ordenTrabajoId}` | Datos para la pantalla «Solicitar servicios» |
+| 4.6 | `GET proveedores?q=...` | Buscar el proveedor del servicio |
+| 4.7 | `POST solicitar-servicios` | Solicitar servicios a OSIS |
+| 4.8 | `POST reintentar/{pedidoId}` | Continuar un pedido o una solicitud detenidos |
+| 4.9 | `GET pedidos/{ordenTrabajoId}` | Lista «Pedidos OSIS» de la OT |
+| 4.10 | `GET seguimiento/{ordenTrabajoId}` | Avance en OSIS de cada pedido |
+
+> Los endpoints que consultan OSIS en el momento (`stock`, `materiales`, `proveedores`, `seguimiento`) pueden tardar
+> **varios segundos** (OSIS es lento, sobre todo el stock). Mostrar un indicador de carga y no bloquear la pantalla.
+
+### 4.1 `GET parametros`
+
+```json
+{
+  "disponible": true,
+  "monedas": [ { "codigo": "SO", "nombre": "SOLES" }, { "codigo": "DO", "nombre": "DÓLARES" } ],
+  "monedaPorDefecto": "SO"
+}
+```
+
+Usar `monedas` para el selector de moneda de la OT, con `monedaPorDefecto` preseleccionada.
+
+### 4.2 `GET stock?codigos=11000215&codigos=21001519&almacen=0001`
+
+- `codigos`: el **código del material** (`codigoPersonalizado` del material en AMSYS), repetido por cada material. Máximo 50.
+- `almacen`: opcional. El `osisAlmacen` de la OT.
+
+```json
+[
+  {
+    "codigo": "11000215",
+    "disponibleAlmacen": 4,
+    "stock": [
+      { "almacen": "0001", "descripcion": "ALMACEN PRINCIPAL LIMA", "stock": 5, "reservado": 1, "disponible": 4 },
+      { "almacen": "3047", "descripcion": "KHALEESI DD", "stock": 1, "reservado": 0, "disponible": 1 }
+    ]
+  },
+  { "codigo": "21001519", "stock": [], "error": "..." }
+]
+```
+
+- `disponibleAlmacen`: lo disponible (stock − reservado) en el almacén pedido; `0` si ahí no hay. **No viene** si no se
+  envió `almacen` o si hubo error.
+- `stock`: sólo almacenes con stock o reservas, de mayor a menor disponible.
+- `error`: OSIS falló para ese material. Los demás materiales vienen bien.
+
+**Sugerencia de pantalla (crear/editar OT):** junto a cada material, mostrar `disponibleAlmacen`, en rojo si es menor que
+la cantidad. Al tocarlo, mostrar la lista `stock`. Consultar una sola vez por material: cambiar la cantidad no necesita
+otra consulta.
+
+### 4.3 `GET materiales/{ordenTrabajoId}`
+
+Todo lo necesario para la pantalla «Pedir materiales a OSIS».
+
+```json
+{
+  "ordenTrabajoId": 1234,
+  "codigo": "OT-000123",
+  "almacen": "0001",
+  "materiales": [
+    {
+      "ordenTrabajoMaterialId": 5678,
+      "materialId": 90,
+      "codigo": "11000215",
+      "descripcion": "TRICONO SANDVIK 3 7/8 API 2 3/8",
+      "unidadMedida": "UND",
+      "cantidad": 4,
+      "yaPedido": 1,
+      "pendiente": 3,
+      "puedePedir": true,
+      "precioMaterial": 18.5,
+      "precioSugerido": 19.52,
+      "disponibleAlmacenOt": 4,
+      "stock": [ { "almacen": "0001", "descripcion": "ALMACEN PRINCIPAL LIMA", "stock": 5, "reservado": 1, "disponible": 4 } ],
+      "precios": [ { "orden": "2026050747", "fecha": "2026-05-25", "moneda": "DO", "tipoCambio": 3.421, "precioDolares": 19.52, "precioMonedaNacional": 66.77792 } ]
+    }
+  ]
+}
+```
+
+| Campo | Uso en la pantalla |
+|---|---|
+| `pendiente` | Cantidad máxima a pedir (en la OT − ya pedido). Proponerla por defecto |
+| `puedePedir` | `false` si no queda pendiente, si el material no tiene código o si la OT está anulada o cerrada: mostrar la fila deshabilitada |
+| `precioSugerido` | Precio unitario por defecto (última compra en OSIS, en USD). Si no viene, usar `precioMaterial`. El usuario lo puede cambiar |
+| `disponibleAlmacenOt`, `stock` | Sólo informan; **no impiden pedir** |
+| `precios` | Últimas compras, para mostrar si el usuario lo pide |
+| `errorStock`, `errorPrecios` | OSIS falló en esa consulta; se puede pedir igual |
+
+### 4.4 `POST pedir`
+
+```json
+{
+  "ordenTrabajoId": 1234,
+  "observacion": "Urgente para el cambio del lunes",
+  "items": [
+    { "ordenTrabajoMaterialId": 5678, "cantidad": 3, "precio": 19.52 }
+  ]
+}
+```
+
+- `cantidad`: mayor que 0 y no más que `pendiente`.
+- `precio`: opcional, unitario, no negativo. Si no se envía, se usa el precio del material en AMSYS.
+- Qué hace el servidor: crea una OT nueva en OSIS con esos materiales, los carga y genera el pedido de material. **Cada
+  llamada es un pedido nuevo** (una OT de OSIS más). No llamar dos veces por el mismo toque: deshabilitar el botón mientras espera.
+
+**Respuestas:**
+
+- **400** `["..."]`: no pasó la validación y **no se registró nada**. Ejemplos: falta «Solicitado por» o «Aprobado por»,
+  falta almacén o centro de costo, cantidad mayor a lo pendiente. Esos datos se completan en la web.
+- **200**: se registró. Ver `completo`:
+
+```json
+{
+  "completo": true,
+  "pedido": {
+    "id": 15, "correlativo": 3, "tipo": "MATERIAL", "estado": "PEDIDO_GENERADO", "terminado": true,
+    "numeroOrden": "2026120007", "numeroPedido": "2026120002", "urlPdf": "https://...",
+    "fechaCreacion": "21/12/2026 10:15", "fechaActualizacion": "21/12/2026 10:15",
+    "items": [ { "ordenTrabajoMaterialId": 5678, "codigoOsis": "11000215", "descripcion": "TRICONO ...", "cantidad": 3, "unitario": 19.52, "total": 58.56, "itemOsis": "00001" } ]
+  },
+  "errores": []
+}
+```
+
+Con `"completo": false`, el pedido quedó registrado pero **se detuvo en un paso** (OSIS caído, un código rechazado…):
+`errores` dice por qué y `pedido.mensajeError` también. Mostrar el mensaje y ofrecer **Reintentar** (4.8). **No** volver a
+llamar a `pedir` para lo mismo.
+
+### 4.5 `GET servicios/{ordenTrabajoId}`
+
+```json
+[
+  { "programacionServicioId": 31, "servicioId": 7, "codigo": "S0000096", "descripcion": "Tercerización de Personal - Opex", "puedeSolicitar": true },
+  { "programacionServicioId": 32, "servicioId": 8, "codigo": "S0000101", "descripcion": "Capacitación", "solicitudCorrelativo": 2, "puedeSolicitar": false }
+]
+```
+
+`solicitudCorrelativo`: el servicio ya está en esa solicitud y **no se puede volver a solicitar** (OSIS admite una sola
+solicitud por ítem).
+
+### 4.6 `GET proveedores?q=texto`
+
+Mínimo 3 letras del nombre; hasta 20 resultados, ordenados por nombre.
+
+```json
+[ { "codigo": "20522747298", "nombre": "SERVICIOS INDUSTRIALES SAC", "ruc": "20522747298" } ]
+```
+
+### 4.7 `POST solicitar-servicios`
+
+```json
+{
+  "ordenTrabajoId": 1234,
+  "proveedorCodigo": "20522747298",
+  "proveedorNombre": "SERVICIOS INDUSTRIALES SAC",
+  "observacion": null,
+  "items": [ { "programacionServicioId": 31, "cantidad": 1, "precio": 1500 } ]
+}
+```
+
+- El proveedor es **obligatorio**; `cantidad` > 0 y `precio` (unitario) ≥ 0 por servicio.
+- La OT necesita «Aprobado por» (OSIS lo exige).
+- Respuesta igual que `pedir`; en `pedido`: `"tipo": "SERVICIO"`, `"estado": "SOLICITUD_GENERADA"` y `numeroSolicitud`.
+
+### 4.8 `POST reintentar/{pedidoId}`
+
+Sin body. Continúa el pedido o la solicitud desde el último paso logrado, **con la misma OT de OSIS** (no crea otra). Respuesta
+igual que `pedir`. Ofrecerlo sólo para pedidos con `terminado: false`.
+
+### 4.9 `GET pedidos/{ordenTrabajoId}`
+
+Pedidos y solicitudes de la OT, del más reciente al más antiguo. Cada uno con la forma de `pedido` de 4.4.
+
+| Campo | Uso |
+|---|---|
+| `tipo` | `MATERIAL` (pedido de material) o `SERVICIO` (solicitud de servicio) |
+| `estado` | `BORRADOR`, `OT_CREADA`, `REPUESTOS_CARGADOS` (en curso o detenido), `PEDIDO_GENERADO` o `SOLICITUD_GENERADA` (terminado) |
+| `terminado` | `false` y con `mensajeError`: se detuvo → botón Reintentar |
+| `numeroOrden` | OT creada en OSIS |
+| `numeroPedido` / `numeroSolicitud` | Número del documento en OSIS |
+| `urlPdf` | PDF del pedido en OSIS (puede no venir) |
+| `items` | Materiales o servicios del pedido con cantidad, unitario y total |
+
+### 4.10 `GET seguimiento/{ordenTrabajoId}`
+
+Avance en OSIS de cada pedido, consultado en el momento:
+
+```json
+{
+  "consultado": "2026-12-21 10:30",
+  "pedidos": [
+    {
+      "pedidoId": 15,
+      "items": [
+        { "item": "00001", "codigoMaterial": "11000215",
+          "pedidos": [ { "pedido": "2026120002", "cantidad": 3, "aprobada": 3, "ordenCompra": 0, "atendida": 0, "ordenesCompra": [] } ] }
+      ]
+    },
+    { "pedidoId": 16, "items": [], "error": "No se pudo consultar OSIS: ..." }
+  ]
+}
+```
+
+Unir con 4.9 por `pedidoId` e `item` (= `items[].itemOsis` del pedido). Pedido → aprobado → en orden de compra → atendido.
+
+## 5. Pantallas sugeridas
+
+1. **Crear / editar OT:** selector «Moneda» (de `parametros`, SOLES por defecto) y check «Es overhaul». Columna de stock
+   por material (4.2) con el `osisAlmacen` de la OT.
+2. **Detalle de OT → «Pedir materiales a OSIS»:** lista de 4.3 con cantidad (hasta `pendiente`) y precio editables → 4.4.
+3. **Detalle de OT → «Solicitar servicios a OSIS»:** lista de 4.5, buscador de proveedor (4.6), cantidad y precio → 4.7.
+4. **Detalle de OT → pestaña «Pedidos OSIS»:** lista de 4.9, avance al abrirla (4.10), «Ver PDF» con `urlPdf` y «Reintentar» (4.8).
+
+Todo esto sólo si `parametros.disponible` es `true`.
+
+## 6. Reglas que conviene saber
+
+- **No hay bloqueo al editar desde la app:** la app puede editar o quitar materiales de una OT que ya tiene pedidos en OSIS.
+  Lo pedido sigue en OSIS como antecedente (decisión del cliente, 2026-12-21). La web sí lo bloquea.
+- **Una OT de AMSYS puede tener varios pedidos.** Cada pedido crea su propia OT en OSIS.
+- **Un servicio se solicita una sola vez** (`puedeSolicitar`).
+- **El stock sólo informa:** se puede pedir aunque no haya stock.
+- Para pedir o solicitar, la OT necesita en la web: Solicitado por, Aprobado por, Almacén, Causa de falla, Prioridad, Centro de
+  costo y un equipo con código. Si falta algo, el 400 lo dice.

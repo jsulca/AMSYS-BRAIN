@@ -1,0 +1,1056 @@
+{
+  "info": {
+    "name": "AMSYS App — OSIS (akdrilling)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Cambios de la API de la rama akdrilling respecto de main para la app móvil: endpoints nuevos de OSIS y campos nuevos de la OT. Ver api-app.md. Ejecutar primero «Login». Errores: 400 con un arreglo de mensajes. Los campos null no vienen en las respuestas; fechas dd/MM/yyyy HH:mm."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5117"
+    },
+    {
+      "key": "correo",
+      "value": ""
+    },
+    {
+      "key": "clave",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "ordenTrabajoId",
+      "value": "1234"
+    },
+    {
+      "key": "pedidoId",
+      "value": "15"
+    },
+    {
+      "key": "almacen",
+      "value": "0001"
+    },
+    {
+      "key": "codigoMaterial",
+      "value": "11000215"
+    }
+  ],
+  "item": [
+    {
+      "name": "Login (obtiene el token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/Usuario",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "Usuario"
+          ]
+        },
+        "description": "Igual que en main. Guarda el token en la variable `token` de la colección.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"correo\": \"{{correo}}\",\n  \"clave\": \"{{clave}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r = pm.response.json();",
+              "if (r.token) pm.collectionVariables.set('token', r.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orden de trabajo (cambios)",
+      "item": [
+        {
+          "name": "Guardar OT (campos OSIS nuevos)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/OrdenTrabajo/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "OrdenTrabajo",
+                "guardar"
+              ]
+            },
+            "description": "Igual que en main. NUEVO (opcionales): `osisMoneda` (SO/DO; sin valor = SO) y `osisEsOverhaul` (sin valor = false). Los demás campos: los mismos que la app ya envía.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prioridadId\": 1,\n  \"descripcion\": \"Cambio de tricono\",\n  \"ubicacionId\": 10,\n  \"equipoId\": 20,\n  \"centroCostoId\": 3,\n  \"tipoMantenimientoId\": 2,\n  \"estado\": null,\n  \"inicioProgramado\": null,\n  \"finProgramado\": null,\n  \"puedeEjecutar\": true,\n  \"tareas\": [],\n  \"materiales\": [\n    {\n      \"id\": null,\n      \"materialId\": 90,\n      \"seccionId\": null,\n      \"cantidad\": 4\n    }\n  ],\n  \"empleados\": [],\n  \"sociosNegocio\": [],\n  \"servicios\": [],\n  \"avisoId\": null,\n  \"osisMoneda\": \"DO\",\n  \"osisEsOverhaul\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Editar OT (campos OSIS nuevos)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/OrdenTrabajo/editar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "OrdenTrabajo",
+                "editar"
+              ]
+            },
+            "description": "Igual que en main. NUEVO (opcionales): `osisMoneda` y `osisEsOverhaul`; si no se envían, no cambian. Los demás datos de OSIS de la OT siempre se conservan.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{ordenTrabajoId}}\",\n  \"prioridadId\": 1,\n  \"descripcion\": \"Cambio de tricono\",\n  \"ubicacionId\": 10,\n  \"equipoId\": 20,\n  \"puedeEjecutar\": true,\n  \"tareas\": [],\n  \"materiales\": [\n    {\n      \"id\": 5678,\n      \"materialId\": 90,\n      \"seccionId\": null,\n      \"cantidad\": 4\n    }\n  ],\n  \"empleados\": [],\n  \"sociosNegocio\": [],\n  \"servicios\": [],\n  \"osisMoneda\": \"SO\",\n  \"osisEsOverhaul\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar OT (devuelve campos OSIS)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/OrdenTrabajo/buscar?id={{ordenTrabajoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "OrdenTrabajo",
+                "buscar"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "{{ordenTrabajoId}}",
+                  "description": "Id de la OT"
+                }
+              ]
+            },
+            "description": "Igual que en main. NUEVO en la respuesta: `osisAlmacen` (puede no venir), `osisMoneda` y `osisEsOverhaul`."
+          },
+          "response": [
+            {
+              "name": "OK (sólo los campos nuevos)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/OrdenTrabajo/buscar?id={{ordenTrabajoId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "OrdenTrabajo",
+                    "buscar"
+                  ],
+                  "query": [
+                    {
+                      "key": "id",
+                      "value": "{{ordenTrabajoId}}",
+                      "description": "Id de la OT"
+                    }
+                  ]
+                },
+                "description": "Igual que en main. NUEVO en la respuesta: `osisAlmacen` (puede no venir), `osisMoneda` y `osisEsOverhaul`."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"id\": 1234,\n  \"codigo\": \"OT-000123\",\n  \"...\": \"resto igual que en main\",\n  \"osisAlmacen\": \"0001\",\n  \"osisMoneda\": \"DO\",\n  \"osisEsOverhaul\": false\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "OSIS (nuevo)",
+      "item": [
+        {
+          "name": "Parámetros (¿OSIS disponible? y monedas)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/parametros",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "OrdenTrabajo",
+                "osis",
+                "parametros"
+              ]
+            },
+            "description": "Llamar al iniciar sesión. Si `disponible` es false, esconder todo lo de OSIS. `monedas` alimenta el selector de moneda de la OT."
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/parametros",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "OrdenTrabajo",
+                    "osis",
+                    "parametros"
+                  ]
+                },
+                "description": "Llamar al iniciar sesión. Si `disponible` es false, esconder todo lo de OSIS. `monedas` alimenta el selector de moneda de la OT."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"disponible\": true,\n  \"monedas\": [\n    {\n      \"codigo\": \"SO\",\n      \"nombre\": \"SOLES\"\n    },\n    {\n      \"codigo\": \"DO\",\n      \"nombre\": \"DÓLARES\"\n    }\n  ],\n  \"monedaPorDefecto\": \"SO\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Stock por material y almacén",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/stock?codigos={{codigoMaterial}}&codigos=21001519&almacen={{almacen}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "OrdenTrabajo",
+                "osis",
+                "stock"
+              ],
+              "query": [
+                {
+                  "key": "codigos",
+                  "value": "{{codigoMaterial}}",
+                  "description": "Código del material (repetir el parámetro por cada uno)"
+                },
+                {
+                  "key": "codigos",
+                  "value": "21001519",
+                  "description": "Otro material"
+                },
+                {
+                  "key": "almacen",
+                  "value": "{{almacen}}",
+                  "description": "Opcional: almacén de OSIS de la OT"
+                }
+              ]
+            },
+            "description": "Stock en OSIS por código de material (`codigoPersonalizado`), máx. 50; repetir `codigos` por cada material. `almacen` (opcional) = `osisAlmacen` de la OT → `disponibleAlmacen`. Puede tardar varios segundos."
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/stock?codigos={{codigoMaterial}}&codigos=21001519&almacen={{almacen}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "OrdenTrabajo",
+                    "osis",
+                    "stock"
+                  ],
+                  "query": [
+                    {
+                      "key": "codigos",
+                      "value": "{{codigoMaterial}}",
+                      "description": "Código del material (repetir el parámetro por cada uno)"
+                    },
+                    {
+                      "key": "codigos",
+                      "value": "21001519",
+                      "description": "Otro material"
+                    },
+                    {
+                      "key": "almacen",
+                      "value": "{{almacen}}",
+                      "description": "Opcional: almacén de OSIS de la OT"
+                    }
+                  ]
+                },
+                "description": "Stock en OSIS por código de material (`codigoPersonalizado`), máx. 50; repetir `codigos` por cada material. `almacen` (opcional) = `osisAlmacen` de la OT → `disponibleAlmacen`. Puede tardar varios segundos."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"codigo\": \"11000215\",\n    \"disponibleAlmacen\": 4,\n    \"stock\": [\n      {\n        \"almacen\": \"0001\",\n        \"descripcion\": \"ALMACEN PRINCIPAL LIMA\",\n        \"stock\": 5,\n        \"reservado\": 1,\n        \"disponible\": 4\n      },\n      {\n        \"almacen\": \"3047\",\n        \"descripcion\": \"KHALEESI DD\",\n        \"stock\": 1,\n        \"reservado\": 0,\n        \"disponible\": 1\n      }\n    ]\n  },\n  {\n    \"codigo\": \"21001519\",\n    \"stock\": [],\n    \"error\": \"OSIS respondió 500\"\n  }\n]"
+            },
+            {
+              "name": "Empresa sin OSIS",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/stock?codigos={{codigoMaterial}}&codigos=21001519&almacen={{almacen}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "OrdenTrabajo",
+                    "osis",
+                    "stock"
+                  ],
+                  "query": [
+                    {
+                      "key": "codigos",
+                      "value": "{{codigoMaterial}}",
+                      "description": "Código del material (repetir el parámetro por cada uno)"
+                    },
+                    {
+                      "key": "codigos",
+                      "value": "21001519",
+                      "description": "Otro material"
+                    },
+                    {
+                      "key": "almacen",
+                      "value": "{{almacen}}",
+                      "description": "Opcional: almacén de OSIS de la OT"
+                    }
+                  ]
+                },
+                "description": "Stock en OSIS por código de material (`codigoPersonalizado`), máx. 50; repetir `codigos` por cada material. `almacen` (opcional) = `osisAlmacen` de la OT → `disponibleAlmacen`. Puede tardar varios segundos."
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  \"OSIS no está disponible para esta empresa.\"\n]"
+            }
+          ]
+        },
+        {
+          "name": "Materiales de la OT para pedir",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/materiales/{{ordenTrabajoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "OrdenTrabajo",
+                "osis",
+                "materiales",
+                "{{ordenTrabajoId}}"
+              ]
+            },
+            "description": "Pantalla «Pedir materiales a OSIS»: `pendiente` (máximo a pedir), `puedePedir`, `precioSugerido` (última compra, USD; si no viene, `precioMaterial`), stock y últimas compras. Consulta OSIS en el momento."
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/materiales/{{ordenTrabajoId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "OrdenTrabajo",
+                    "osis",
+                    "materiales",
+                    "{{ordenTrabajoId}}"
+                  ]
+                },
+                "description": "Pantalla «Pedir materiales a OSIS»: `pendiente` (máximo a pedir), `puedePedir`, `precioSugerido` (última compra, USD; si no viene, `precioMaterial`), stock y últimas compras. Consulta OSIS en el momento."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"ordenTrabajoId\": 1234,\n  \"codigo\": \"OT-000123\",\n  \"almacen\": \"0001\",\n  \"materiales\": [\n    {\n      \"ordenTrabajoMaterialId\": 5678,\n      \"materialId\": 90,\n      \"codigo\": \"11000215\",\n      \"descripcion\": \"TRICONO SANDVIK 3 7/8 API 2 3/8\",\n      \"unidadMedida\": \"UND\",\n      \"cantidad\": 4,\n      \"yaPedido\": 1,\n      \"pendiente\": 3,\n      \"puedePedir\": true,\n      \"precioMaterial\": 18.5,\n      \"precioSugerido\": 19.52,\n      \"disponibleAlmacenOt\": 4,\n      \"stock\": [\n        {\n          \"almacen\": \"0001\",\n          \"descripcion\": \"ALMACEN PRINCIPAL LIMA\",\n          \"stock\": 5,\n          \"reservado\": 1,\n          \"disponible\": 4\n        }\n      ],\n      \"precios\": [\n        {\n          \"orden\": \"2026050747\",\n          \"fecha\": \"2026-05-25\",\n          \"moneda\": \"DO\",\n          \"tipoCambio\": 3.421,\n          \"precioDolares\": 19.52,\n          \"precioMonedaNacional\": 66.77792\n        }\n      ]\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Pedir materiales",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/pedir",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "OrdenTrabajo",
+                "osis",
+                "pedir"
+              ]
+            },
+            "description": "Crea una OT nueva en OSIS con los materiales, los carga y genera el pedido. CADA LLAMADA ES UN PEDIDO NUEVO: no repetir; si `completo` es false, usar Reintentar. `precio` opcional (sin él, el del material en AMSYS). 400 = no se registró nada.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ordenTrabajoId\": 1234,\n  \"observacion\": \"Urgente para el cambio del lunes\",\n  \"items\": [\n    {\n      \"ordenTrabajoMaterialId\": 5678,\n      \"cantidad\": 3,\n      \"precio\": 19.52\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Pedido generado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/pedir",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "OrdenTrabajo",
+                    "osis",
+                    "pedir"
+                  ]
+                },
+                "description": "Crea una OT nueva en OSIS con los materiales, los carga y genera el pedido. CADA LLAMADA ES UN PEDIDO NUEVO: no repetir; si `completo` es false, usar Reintentar. `precio` opcional (sin él, el del material en AMSYS). 400 = no se registró nada.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ordenTrabajoId\": 1234,\n  \"observacion\": \"Urgente para el cambio del lunes\",\n  \"items\": [\n    {\n      \"ordenTrabajoMaterialId\": 5678,\n      \"cantidad\": 3,\n      \"precio\": 19.52\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"completo\": true,\n  \"pedido\": {\n    \"id\": 15,\n    \"correlativo\": 3,\n    \"tipo\": \"MATERIAL\",\n    \"estado\": \"PEDIDO_GENERADO\",\n    \"terminado\": true,\n    \"numeroOrden\": \"2026120007\",\n    \"numeroPedido\": \"2026120002\",\n    \"urlPdf\": \"https://osis.example/pedido.pdf\",\n    \"fechaCreacion\": \"21/12/2026 10:15\",\n    \"fechaActualizacion\": \"21/12/2026 10:15\",\n    \"items\": [\n      {\n        \"ordenTrabajoMaterialId\": 5678,\n        \"codigoOsis\": \"11000215\",\n        \"descripcion\": \"TRICONO SANDVIK 3 7/8 API 2 3/8\",\n        \"cantidad\": 3,\n        \"unitario\": 19.52,\n        \"total\": 58.56,\n        \"itemOsis\": \"00001\"\n      }\n    ]\n  },\n  \"errores\": []\n}"
+            },
+            {
+              "name": "Se detuvo en un paso (reintentar)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/pedir",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "OrdenTrabajo",
+                    "osis",
+                    "pedir"
+                  ]
+                },
+                "description": "Crea una OT nueva en OSIS con los materiales, los carga y genera el pedido. CADA LLAMADA ES UN PEDIDO NUEVO: no repetir; si `completo` es false, usar Reintentar. `precio` opcional (sin él, el del material en AMSYS). 400 = no se registró nada.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ordenTrabajoId\": 1234,\n  \"observacion\": \"Urgente para el cambio del lunes\",\n  \"items\": [\n    {\n      \"ordenTrabajoMaterialId\": 5678,\n      \"cantidad\": 3,\n      \"precio\": 19.52\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"completo\": false,\n  \"pedido\": {\n    \"id\": 17,\n    \"correlativo\": 5,\n    \"tipo\": \"MATERIAL\",\n    \"estado\": \"OT_CREADA\",\n    \"terminado\": false,\n    \"numeroOrden\": \"2026120007\",\n    \"fechaCreacion\": \"21/12/2026 10:15\",\n    \"fechaActualizacion\": \"21/12/2026 10:15\",\n    \"items\": [\n      {\n        \"ordenTrabajoMaterialId\": 5678,\n        \"codigoOsis\": \"11000215\",\n        \"descripcion\": \"TRICONO SANDVIK 3 7/8 API 2 3/8\",\n        \"cantidad\": 3,\n        \"unitario\": 19.52,\n        \"total\": 58.56,\n        \"itemOsis\": \"00001\"\n      }\n    ],\n    \"mensajeError\": \"Al cargar los repuestos en OSIS: Ítem 1: Material 11000215 no existe en el maestro de productos\"\n  },\n  \"errores\": [\n    \"Al cargar los repuestos en OSIS: Ítem 1: Material 11000215 no existe en el maestro de productos\"\n  ]\n}"
+            },
+            {
+              "name": "No pasó la validación",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/pedir",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "OrdenTrabajo",
+                    "osis",
+                    "pedir"
+                  ]
+                },
+                "description": "Crea una OT nueva en OSIS con los materiales, los carga y genera el pedido. CADA LLAMADA ES UN PEDIDO NUEVO: no repetir; si `completo` es false, usar Reintentar. `precio` opcional (sin él, el del material en AMSYS). 400 = no se registró nada.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ordenTrabajoId\": 1234,\n  \"observacion\": \"Urgente para el cambio del lunes\",\n  \"items\": [\n    {\n      \"ordenTrabajoMaterialId\": 5678,\n      \"cantidad\": 3,\n      \"precio\": 19.52\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  \"Falta «Aprobado por» (Datos OSIS): sin aprobador OSIS no genera el pedido ni la solicitud de servicio.\",\n  \"TRICONO SANDVIK 3 7/8 API 2 3/8: se piden 5 y sólo quedan 3 por pedir.\"\n]"
+            }
+          ]
+        },
+        {
+          "name": "Servicios de la OT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/servicios/{{ordenTrabajoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "OrdenTrabajo",
+                "osis",
+                "servicios",
+                "{{ordenTrabajoId}}"
+              ]
+            },
+            "description": "Pantalla «Solicitar servicios a OSIS». `solicitudCorrelativo`: ya solicitado (OSIS admite una sola solicitud por ítem)."
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/servicios/{{ordenTrabajoId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "OrdenTrabajo",
+                    "osis",
+                    "servicios",
+                    "{{ordenTrabajoId}}"
+                  ]
+                },
+                "description": "Pantalla «Solicitar servicios a OSIS». `solicitudCorrelativo`: ya solicitado (OSIS admite una sola solicitud por ítem)."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"programacionServicioId\": 31,\n    \"servicioId\": 7,\n    \"codigo\": \"S0000096\",\n    \"descripcion\": \"Tercerización de Personal - Opex\",\n    \"puedeSolicitar\": true\n  },\n  {\n    \"programacionServicioId\": 32,\n    \"servicioId\": 8,\n    \"codigo\": \"S0000101\",\n    \"descripcion\": \"Capacitación\",\n    \"solicitudCorrelativo\": 2,\n    \"puedeSolicitar\": false\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Buscar proveedores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/proveedores?q=servicios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "OrdenTrabajo",
+                "osis",
+                "proveedores"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "servicios",
+                  "description": "Texto a buscar (mín. 3 letras)"
+                }
+              ]
+            },
+            "description": "Proveedores de OSIS cuyo nombre contiene `q` (mínimo 3 letras), hasta 20."
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/proveedores?q=servicios",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "OrdenTrabajo",
+                    "osis",
+                    "proveedores"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "servicios",
+                      "description": "Texto a buscar (mín. 3 letras)"
+                    }
+                  ]
+                },
+                "description": "Proveedores de OSIS cuyo nombre contiene `q` (mínimo 3 letras), hasta 20."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"codigo\": \"20522747298\",\n    \"nombre\": \"SERVICIOS INDUSTRIALES SAC\",\n    \"ruc\": \"20522747298\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Solicitar servicios",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/solicitar-servicios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "OrdenTrabajo",
+                "osis",
+                "solicitar-servicios"
+              ]
+            },
+            "description": "Crea una OT en OSIS con los servicios y genera la solicitud de servicio con el proveedor (obligatorio). Responde igual que Pedir. La OT necesita «Aprobado por».",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ordenTrabajoId\": 1234,\n  \"proveedorCodigo\": \"20522747298\",\n  \"proveedorNombre\": \"SERVICIOS INDUSTRIALES SAC\",\n  \"observacion\": null,\n  \"items\": [\n    {\n      \"programacionServicioId\": 31,\n      \"cantidad\": 1,\n      \"precio\": 1500\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Solicitud generada",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/solicitar-servicios",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "OrdenTrabajo",
+                    "osis",
+                    "solicitar-servicios"
+                  ]
+                },
+                "description": "Crea una OT en OSIS con los servicios y genera la solicitud de servicio con el proveedor (obligatorio). Responde igual que Pedir. La OT necesita «Aprobado por».",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ordenTrabajoId\": 1234,\n  \"proveedorCodigo\": \"20522747298\",\n  \"proveedorNombre\": \"SERVICIOS INDUSTRIALES SAC\",\n  \"observacion\": null,\n  \"items\": [\n    {\n      \"programacionServicioId\": 31,\n      \"cantidad\": 1,\n      \"precio\": 1500\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"completo\": true,\n  \"pedido\": {\n    \"id\": 16,\n    \"correlativo\": 4,\n    \"tipo\": \"SERVICIO\",\n    \"estado\": \"SOLICITUD_GENERADA\",\n    \"terminado\": true,\n    \"numeroOrden\": \"2026120018\",\n    \"numeroSolicitud\": \"2026120011\",\n    \"proveedorCodigo\": \"20522747298\",\n    \"proveedorNombre\": \"SERVICIOS INDUSTRIALES SAC\",\n    \"fechaCreacion\": \"21/12/2026 10:20\",\n    \"fechaActualizacion\": \"21/12/2026 10:20\",\n    \"items\": [\n      {\n        \"programacionServicioId\": 31,\n        \"codigoOsis\": \"S0000096\",\n        \"descripcion\": \"Tercerización de Personal - Opex\",\n        \"cantidad\": 1,\n        \"unitario\": 1500,\n        \"total\": 1500,\n        \"itemOsis\": \"00001\"\n      }\n    ]\n  },\n  \"errores\": []\n}"
+            },
+            {
+              "name": "No pasó la validación",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/solicitar-servicios",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "OrdenTrabajo",
+                    "osis",
+                    "solicitar-servicios"
+                  ]
+                },
+                "description": "Crea una OT en OSIS con los servicios y genera la solicitud de servicio con el proveedor (obligatorio). Responde igual que Pedir. La OT necesita «Aprobado por».",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ordenTrabajoId\": 1234,\n  \"proveedorCodigo\": \"20522747298\",\n  \"proveedorNombre\": \"SERVICIOS INDUSTRIALES SAC\",\n  \"observacion\": null,\n  \"items\": [\n    {\n      \"programacionServicioId\": 31,\n      \"cantidad\": 1,\n      \"precio\": 1500\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  \"Elija el proveedor del servicio.\"\n]"
+            }
+          ]
+        },
+        {
+          "name": "Reintentar pedido o solicitud",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/reintentar/{{pedidoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "OrdenTrabajo",
+                "osis",
+                "reintentar",
+                "{{pedidoId}}"
+              ]
+            },
+            "description": "Continúa desde el último paso logrado, con la misma OT de OSIS (no crea otra). Sólo para pedidos con `terminado: false`. Responde igual que Pedir."
+          },
+          "response": [
+            {
+              "name": "Terminado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/reintentar/{{pedidoId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "OrdenTrabajo",
+                    "osis",
+                    "reintentar",
+                    "{{pedidoId}}"
+                  ]
+                },
+                "description": "Continúa desde el último paso logrado, con la misma OT de OSIS (no crea otra). Sólo para pedidos con `terminado: false`. Responde igual que Pedir."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"completo\": true,\n  \"pedido\": {\n    \"id\": 15,\n    \"correlativo\": 3,\n    \"tipo\": \"MATERIAL\",\n    \"estado\": \"PEDIDO_GENERADO\",\n    \"terminado\": true,\n    \"numeroOrden\": \"2026120007\",\n    \"numeroPedido\": \"2026120002\",\n    \"urlPdf\": \"https://osis.example/pedido.pdf\",\n    \"fechaCreacion\": \"21/12/2026 10:15\",\n    \"fechaActualizacion\": \"21/12/2026 10:15\",\n    \"items\": [\n      {\n        \"ordenTrabajoMaterialId\": 5678,\n        \"codigoOsis\": \"11000215\",\n        \"descripcion\": \"TRICONO SANDVIK 3 7/8 API 2 3/8\",\n        \"cantidad\": 3,\n        \"unitario\": 19.52,\n        \"total\": 58.56,\n        \"itemOsis\": \"00001\"\n      }\n    ]\n  },\n  \"errores\": []\n}"
+            }
+          ]
+        },
+        {
+          "name": "Pedidos OSIS de la OT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/pedidos/{{ordenTrabajoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "OrdenTrabajo",
+                "osis",
+                "pedidos",
+                "{{ordenTrabajoId}}"
+              ]
+            },
+            "description": "Pedidos (MATERIAL) y solicitudes (SERVICIO), del más reciente. `terminado: false` con `mensajeError` → botón Reintentar. Los campos null no vienen."
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/pedidos/{{ordenTrabajoId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "OrdenTrabajo",
+                    "osis",
+                    "pedidos",
+                    "{{ordenTrabajoId}}"
+                  ]
+                },
+                "description": "Pedidos (MATERIAL) y solicitudes (SERVICIO), del más reciente. `terminado: false` con `mensajeError` → botón Reintentar. Los campos null no vienen."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 16,\n    \"correlativo\": 4,\n    \"tipo\": \"SERVICIO\",\n    \"estado\": \"SOLICITUD_GENERADA\",\n    \"terminado\": true,\n    \"numeroOrden\": \"2026120018\",\n    \"numeroSolicitud\": \"2026120011\",\n    \"proveedorCodigo\": \"20522747298\",\n    \"proveedorNombre\": \"SERVICIOS INDUSTRIALES SAC\",\n    \"fechaCreacion\": \"21/12/2026 10:20\",\n    \"fechaActualizacion\": \"21/12/2026 10:20\",\n    \"items\": [\n      {\n        \"programacionServicioId\": 31,\n        \"codigoOsis\": \"S0000096\",\n        \"descripcion\": \"Tercerización de Personal - Opex\",\n        \"cantidad\": 1,\n        \"unitario\": 1500,\n        \"total\": 1500,\n        \"itemOsis\": \"00001\"\n      }\n    ]\n  },\n  {\n    \"id\": 17,\n    \"correlativo\": 5,\n    \"tipo\": \"MATERIAL\",\n    \"estado\": \"OT_CREADA\",\n    \"terminado\": false,\n    \"numeroOrden\": \"2026120007\",\n    \"fechaCreacion\": \"21/12/2026 10:15\",\n    \"fechaActualizacion\": \"21/12/2026 10:15\",\n    \"items\": [\n      {\n        \"ordenTrabajoMaterialId\": 5678,\n        \"codigoOsis\": \"11000215\",\n        \"descripcion\": \"TRICONO SANDVIK 3 7/8 API 2 3/8\",\n        \"cantidad\": 3,\n        \"unitario\": 19.52,\n        \"total\": 58.56,\n        \"itemOsis\": \"00001\"\n      }\n    ],\n    \"mensajeError\": \"Al cargar los repuestos en OSIS: Ítem 1: Material 11000215 no existe en el maestro de productos\"\n  },\n  {\n    \"id\": 15,\n    \"correlativo\": 3,\n    \"tipo\": \"MATERIAL\",\n    \"estado\": \"PEDIDO_GENERADO\",\n    \"terminado\": true,\n    \"numeroOrden\": \"2026120007\",\n    \"numeroPedido\": \"2026120002\",\n    \"urlPdf\": \"https://osis.example/pedido.pdf\",\n    \"fechaCreacion\": \"21/12/2026 10:15\",\n    \"fechaActualizacion\": \"21/12/2026 10:15\",\n    \"items\": [\n      {\n        \"ordenTrabajoMaterialId\": 5678,\n        \"codigoOsis\": \"11000215\",\n        \"descripcion\": \"TRICONO SANDVIK 3 7/8 API 2 3/8\",\n        \"cantidad\": 3,\n        \"unitario\": 19.52,\n        \"total\": 58.56,\n        \"itemOsis\": \"00001\"\n      }\n    ]\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Seguimiento en OSIS",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/seguimiento/{{ordenTrabajoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "OrdenTrabajo",
+                "osis",
+                "seguimiento",
+                "{{ordenTrabajoId}}"
+              ]
+            },
+            "description": "Avance de cada pedido por repuesto: pedido → aprobado → en orden de compra → atendido. Unir con Pedidos por `pedidoId` e `item` (= `items[].itemOsis`). Consulta OSIS en el momento."
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/seguimiento/{{ordenTrabajoId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "OrdenTrabajo",
+                    "osis",
+                    "seguimiento",
+                    "{{ordenTrabajoId}}"
+                  ]
+                },
+                "description": "Avance de cada pedido por repuesto: pedido → aprobado → en orden de compra → atendido. Unir con Pedidos por `pedidoId` e `item` (= `items[].itemOsis`). Consulta OSIS en el momento."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"consultado\": \"2026-12-21 10:30\",\n  \"pedidos\": [\n    {\n      \"pedidoId\": 15,\n      \"items\": [\n        {\n          \"item\": \"00001\",\n          \"codigoMaterial\": \"11000215\",\n          \"pedidos\": [\n            {\n              \"pedido\": \"2026120002\",\n              \"cantidad\": 3,\n              \"aprobada\": 3,\n              \"ordenCompra\": 0,\n              \"atendida\": 0,\n              \"ordenesCompra\": []\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"pedidoId\": 16,\n      \"items\": [],\n      \"error\": \"No se pudo consultar OSIS: tiempo de espera agotado\"\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
