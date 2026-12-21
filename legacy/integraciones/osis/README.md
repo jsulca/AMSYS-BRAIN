@@ -355,7 +355,7 @@ Body = ítem con `Item`, `Material` (`Codigo`, `Descripcion`, `UnidadMedida`), `
 - La OT se identifica con `Anio`/`Mes`/`NumeroOrden` planos (en el pedido de material es `OrdenMantenimiento.Numero`).
 - `Items`: lista de **números de ítem** de repuestos de la OT (`"00001"`), no objetos. Esto responde en parte al pendiente de §13: los servicios (`S...`) se cargan primero como repuestos de la OT y luego se piden por ítem (por confirmar con una prueba; probablemente después llenen `NroSolServicio`).
 - `Proveedor.Codigo`: el RUC del proveedor (11 dígitos). Se busca con `contabilidad/proveedor/listar-paginado` (§8.2). A diferencia del pedido de material, la solicitud de servicio **exige elegir proveedor**.
-- `Archivo`: un adjunto (PDF en base64 con nombre). Por confirmar si es obligatorio, qué tamaño máximo acepta y si admite otros formatos.
+- `Archivo`: un adjunto (PDF en base64 con nombre). **No es obligatorio** (verificado en QA el 2026-12-21: la solicitud se genera sin él). Por confirmar qué tamaño máximo acepta y si admite otros formatos.
 - Códigos de error y si exige `AprobadoPor` en la OT: **por confirmar** (la colección no trae ejemplo).
 - **Response (verificado en QA el 2026-12-18, OT `2026120018`, solicitud `2026120011`):** HTTP exitoso con los ítems de la OT y la lista de solicitudes generadas. El número está en `SolicitudesServicio[]` y en cada `Items[].NroSolServicio` (se confirma que OSIS lo llena). No trae `UrlPdf`. Ejemplo completo en `fixtures/pedido/10-solicitud-servicio-respuesta.json`.
 
@@ -545,7 +545,7 @@ Particularidades por tabla:
 **Bloqueantes para el flujo**
 
 - [x] **Aprobador de la OT:** se envía `AprobadoPor` (código de `tusersol`) al crear. Verificado el 2026-12-12.
-- [ ] **Solicitud de servicio:** probada en QA el 18/12/2026 (§7.1): response conocida y llena `NroSolServicio`. Falta: errores, si `Archivo` es obligatorio y su tamaño máximo, si exige aprobador.
+- [ ] **Solicitud de servicio:** probada en QA el 18/12/2026 (§7.1): response conocida y llena `NroSolServicio`. `Archivo` no es obligatorio. Falta: errores, tamaño máximo de `Archivo`, si exige aprobador.
 - [ ] **Últimos precios** (§8.1): ya hay un ejemplo; falta el caso sin compras y el efecto de `Cantidad`. **Proveedores** (§8.2): ya hay un ejemplo; falta saber si `Buscar` encuentra por RUC, el catálogo de `TipoDocumento` y si existe `TipoPersona=Natural`.
 - [ ] **Quitar un repuesto de una OT:** `Activo: false` se ignora y no hay endpoint de eliminación.
 - [ ] Response exitosa de Modificar OT. (La de generar pedido ya se tiene, §7.)
