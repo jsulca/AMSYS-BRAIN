@@ -137,6 +137,7 @@ OSIS genera `NumeroOrden` = `AAAAMM` + correlativo de 4 dígitos (p. ej. `202612
 | UsuarioModificacion | código de usuario |
 | **AprobadoPor** | `tusersol`. `{ "Codigo": "00001121" }`. **Verificado 2026-12-12**: crear lo guarda y vuelve con su nombre. No está en la colección de OSIS, pero sin él no se genera el pedido |
 | **EsOverhaul** | Booleano. Las respuestas de OT ya lo traen (`false` en los fixtures). AMSYS lo envía siempre al crear, desde el check «Es overhaul» de Datos OSIS de la OT (`ordentrabajo.osisesoverhaul`), y no se puede cambiar una vez creada la OT en OSIS. **Sin probar** con `true` (2026-12-18) |
+| **Moneda** | `{ "Codigo": "SO" }` (soles) o `{ "Codigo": "DO" }` (dólares); OSIS también muestra `Descripcion` (p. ej. `"USD"`), pero basta el código (indicado por el usuario el 2026-12-21). AMSYS lo envía siempre al crear, desde el select «Moneda» de Datos OSIS (`ordentrabajo.osismoneda`, soles por defecto), y no se puede cambiar una vez creada la OT en OSIS. Lista fija, sin catálogo en OSIS |
 
 Ejemplo de body:
 
@@ -535,6 +536,7 @@ Particularidades por tabla:
 | Crear OT | 400 | `Falta SolicitadoPor (Usuario Solicitante)` |
 | Modificar OT | 400 | `Falta AprobadoPor (Aprobador)` |
 | Solicitud de servicio | 400 | `Falta NumeroOrden (Número de Orden de Mantenimiento)` (verificado 2026-12-21; falta un dato obligatorio) |
+| Solicitud de servicio | 400 | Sin aprobador en la OT (verificado 2026-12-21; mensaje exacto sin registrar). AMSYS exige «Aprobado por» antes de pedir y de solicitar |
 | Solicitud de servicio | 400 | `El ítem 00001 ya tiene una Solicitud de Servicio (2026120008)` (verificado 2026-12-21; un ítem sólo admite una solicitud) |
 | Mostrar OT | 404 | `No se encontró la Orden de Mantenimiento 2026120054` |
 | Mostrar OT por uuid | 404 | `No se encontró la Orden de Mantenimiento con uuid <uuid>` |
@@ -548,7 +550,7 @@ Particularidades por tabla:
 **Bloqueantes para el flujo**
 
 - [x] **Aprobador de la OT:** se envía `AprobadoPor` (código de `tusersol`) al crear. Verificado el 2026-12-12.
-- [ ] **Solicitud de servicio:** probada en QA el 18/12/2026 (§7.1): response conocida y llena `NroSolServicio`. `Archivo` no es obligatorio; errores conocidos en §12. Falta: tamaño máximo de `Archivo`, si exige aprobador.
+- [ ] **Solicitud de servicio:** probada en QA el 18/12/2026 (§7.1): response conocida y llena `NroSolServicio`. `Archivo` no es obligatorio y **exige aprobador** en la OT (2026-12-21); errores conocidos en §12. Falta: tamaño máximo de `Archivo`.
 - [ ] **Últimos precios** (§8.1): ya hay un ejemplo; falta el caso sin compras y el efecto de `Cantidad`. **Proveedores** (§8.2): ya hay un ejemplo; falta saber si `Buscar` encuentra por RUC, el catálogo de `TipoDocumento` y si existe `TipoPersona=Natural`.
 - [ ] **Quitar un repuesto de una OT:** `Activo: false` se ignora y no hay endpoint de eliminación.
 - [ ] Response exitosa de Modificar OT. (La de generar pedido ya se tiene, §7.)
