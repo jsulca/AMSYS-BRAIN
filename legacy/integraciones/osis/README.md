@@ -367,6 +367,7 @@ Body = ítem con `Item`, `Material` (`Codigo`, `Descripcion`, `UnidadMedida`), `
   ```
 
 - En el ítem, `CantidadPedida` sigue en 0 tras la solicitud (a diferencia del pedido de material).
+- **Errores (verificado en QA el 2026-12-21):** 400 con `message`. Si falta un dato obligatorio: `Falta NumeroOrden (Número de Orden de Mantenimiento)`. Si un ítem ya tiene solicitud: `El ítem 00001 ya tiene una Solicitud de Servicio (2026120008)`: **un ítem admite una sola solicitud**. AMSYS, ante ese error o en un reintento, lee los `NroSolServicio` de los repuestos de la OT y los guarda como número de la solicitud en vez de quedar en error (commit `5c522ca`).
 
 ## 8. Maestro de materiales y servicios
 
@@ -533,6 +534,8 @@ Particularidades por tabla:
 | Login | ? | `Credenciales Incorrectas` |
 | Crear OT | 400 | `Falta SolicitadoPor (Usuario Solicitante)` |
 | Modificar OT | 400 | `Falta AprobadoPor (Aprobador)` |
+| Solicitud de servicio | 400 | `Falta NumeroOrden (Número de Orden de Mantenimiento)` (verificado 2026-12-21; falta un dato obligatorio) |
+| Solicitud de servicio | 400 | `El ítem 00001 ya tiene una Solicitud de Servicio (2026120008)` (verificado 2026-12-21; un ítem sólo admite una solicitud) |
 | Mostrar OT | 404 | `No se encontró la Orden de Mantenimiento 2026120054` |
 | Mostrar OT por uuid | 404 | `No se encontró la Orden de Mantenimiento con uuid <uuid>` |
 | Mostrar repuesto | 404 | `No se encontró el ítem 99999 de la orden 2017100067` |
@@ -545,7 +548,7 @@ Particularidades por tabla:
 **Bloqueantes para el flujo**
 
 - [x] **Aprobador de la OT:** se envía `AprobadoPor` (código de `tusersol`) al crear. Verificado el 2026-12-12.
-- [ ] **Solicitud de servicio:** probada en QA el 18/12/2026 (§7.1): response conocida y llena `NroSolServicio`. `Archivo` no es obligatorio. Falta: errores, tamaño máximo de `Archivo`, si exige aprobador.
+- [ ] **Solicitud de servicio:** probada en QA el 18/12/2026 (§7.1): response conocida y llena `NroSolServicio`. `Archivo` no es obligatorio; errores conocidos en §12. Falta: tamaño máximo de `Archivo`, si exige aprobador.
 - [ ] **Últimos precios** (§8.1): ya hay un ejemplo; falta el caso sin compras y el efecto de `Cantidad`. **Proveedores** (§8.2): ya hay un ejemplo; falta saber si `Buscar` encuentra por RUC, el catálogo de `TipoDocumento` y si existe `TipoPersona=Natural`.
 - [ ] **Quitar un repuesto de una OT:** `Activo: false` se ignora y no hay endpoint de eliminación.
 - [ ] Response exitosa de Modificar OT. (La de generar pedido ya se tiene, §7.)
