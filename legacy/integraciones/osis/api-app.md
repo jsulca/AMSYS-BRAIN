@@ -7,15 +7,15 @@
 
 ## 1. Compatibilidad: la app actual sigue funcionando
 
-Todos los cambios son **aditivos**. Una app hecha para `main` funciona igual contra `akdrilling` sin tocar nada:
+Los cambios son **aditivos**, con una excepción: desde el 2026-12-27 `editar` responde 400 si se cambia lo que ya se envió a OSIS (ver §6). Por lo demás, una app hecha para `main` funciona igual contra `akdrilling`:
 
 - Los campos nuevos de `guardar` y `editar` son **opcionales**.
-- `buscar` devuelve **tres campos más**; si la app no los lee, no pasa nada.
+- `buscar` devuelve **campos más** (3.2); si la app no los lee, no pasa nada.
 - Los endpoints de OSIS son **nuevos** (`api/OrdenTrabajo/osis/...`); ninguno existente cambia de ruta ni de forma.
 
 Lo que la app gana si se adapta:
 
-1. Elegir la **moneda** y marcar **«Es overhaul»** al crear o editar una OT.
+1. Llenar **todos los datos de OSIS** (moneda, «Es overhaul», causa de falla, almacén, solicitante, aprobador…) al crear o editar una OT.
 2. Ver el **stock en OSIS** de los materiales mientras arma la OT.
 3. **Pedir materiales** y **solicitar servicios** a OSIS desde la OT, **ver esos pedidos**, su **avance** y **reintentar** los que se detuvieron.
 
@@ -34,17 +34,20 @@ Lo que la app gana si se adapta:
 
 ### 3.1 `POST api/OrdenTrabajo/guardar` y `POST api/OrdenTrabajo/editar`
 
-Dos campos nuevos, **opcionales**, al final del body:
+Campos nuevos, **opcionales**, al final del body:
 
 | Campo | Tipo | Valores | Si no se envía |
 |---|---|---|---|
-| `osisMoneda` | string | `"SO"` soles, `"DO"` dólares | `guardar`: soles. `editar`: no cambia |
+| `osisMoneda` | string | un `codigo` de `monedas` (4.1) | `guardar`: soles. `editar`: no cambia |
 | `osisEsOverhaul` | bool | `true` / `false` | `guardar`: `false`. `editar`: no cambia |
+| `osisCausaFalla`, `osisAlmacen`, `osisSolicitadoPor`, `osisAprobadoPor` | string | un `codigo` de `campos` (4.1) o de `buscar` (4.11). **OSIS los exige para pedir** | `guardar`: vacío. `editar`: no cambia |
+| `osisClaseOt`, `osisNaturalezaFalla`, `osisClasificacionNivel`, `osisUbicacion`, `osisEquipoTrabajo`, `osisGrupoPlaneamiento` | string | un `codigo` de `campos` (4.1) | igual |
 
-- Un código de moneda desconocido se guarda como soles.
-- Los demás datos de OSIS de la OT (solicitante, aprobador, almacén, causa de falla, etc.) **se mantienen siempre**: la app no
-  los envía ni los puede borrar. Se llenan en la web.
-- La moneda y «Es overhaul» viajan a OSIS **al crear la OT en OSIS** (al primer pedido). Cambiarlos después no cambia lo que ya está en OSIS.
+- Al editar: campo ausente o `null` = **se conserva**; `""` = **se borra**. La moneda no se puede borrar (vacía = soles).
+- Un código que no está en OSIS o está inactivo responde 400. El que ya tenía la OT se acepta aunque OSIS lo haya desactivado.
+
+- Un código de moneda que no está en OSIS responde 400 con el mensaje (hasta el 2026-12-27 se guardaba como soles).
+- Todos viajan a OSIS **al crear la OT en OSIS** (al primer pedido). Después ya no se pueden cambiar (§6).
 
 ```json
 {
@@ -52,25 +55,38 @@ Dos campos nuevos, **opcionales**, al final del body:
   "descripcion": "Cambio de tricono",
   "...": "el resto igual que en main",
   "osisMoneda": "DO",
-  "osisEsOverhaul": false
+  "osisEsOverhaul": false,
+  "osisCausaFalla": "004",
+  "osisAlmacen": "1002",
+  "osisSolicitadoPor": "00002597",
+  "osisAprobadoPor": "00001121"
 }
+```
+
+**Respuesta de `guardar`** (desde el 2026-12-27; antes venía vacía): el `id` y el código de la OT creada. Con el `id` se puede pedir
+materiales o servicios enseguida, sin buscarla. `editar` sigue respondiendo 200 sin contenido.
+
+```json
+{ "id": 1234, "codigo": "OT-2026-00012" }
 ```
 
 ### 3.2 `GET api/OrdenTrabajo/buscar?id=...`
 
-Tres campos nuevos en la respuesta:
+Campos nuevos en la respuesta:
 
 | Campo | Tipo | Para qué |
 |---|---|---|
 | `osisAlmacen` | string (puede no venir) | Código del almacén de OSIS de la OT. Se usa para mostrar el stock de ese almacén |
-| `osisMoneda` | string | `"SO"` o `"DO"` (siempre viene) |
+| `osisMoneda` | string | código de moneda de OSIS, p. ej. `"SO"` (siempre viene) |
 | `osisEsOverhaul` | bool | Siempre viene |
+| los otros 9 `osis…` de 3.1 | string (pueden no venir) | Código elegido |
+| `osisDescripciones` | objeto | Nombre de cada código por campo: `{ "osisCausaFalla": "DEFORMACION" }`. Si falta uno, mostrar el código |
 
 ## 4. Endpoints nuevos: `api/OrdenTrabajo/osis`
 
 | # | Método y ruta | Para qué |
 |---|---|---|
-| 4.1 | `GET parametros` | Si la empresa usa OSIS y las monedas |
+| 4.1 | `GET parametros` | Si la empresa usa OSIS, las monedas y los campos de OSIS con sus opciones |
 | 4.2 | `GET stock?codigos=...&almacen=...` | Stock de materiales (también al crear una OT) |
 | 4.3 | `GET materiales/{ordenTrabajoId}` | Datos para la pantalla «Pedir materiales» |
 | 4.4 | `POST pedir` | Pedir materiales a OSIS |
@@ -80,6 +96,7 @@ Tres campos nuevos en la respuesta:
 | 4.8 | `POST reintentar/{pedidoId}` | Continuar un pedido o una solicitud detenidos |
 | 4.9 | `GET pedidos/{ordenTrabajoId}` | Lista «Pedidos OSIS» de la OT |
 | 4.10 | `GET seguimiento/{ordenTrabajoId}` | Avance en OSIS de cada pedido |
+| 4.11 | `GET buscar?campo=...&q=...` | Buscador de «Solicitado por» |
 
 > Los endpoints que consultan OSIS en el momento (`stock`, `materiales`, `proveedores`, `seguimiento`) pueden tardar
 > **varios segundos** (OSIS es lento, sobre todo el stock). Mostrar un indicador de carga y no bloquear la pantalla.
@@ -89,11 +106,20 @@ Tres campos nuevos en la respuesta:
 ```json
 {
   "disponible": true,
-  "monedas": [ { "codigo": "SO", "nombre": "SOLES" }, { "codigo": "DO", "nombre": "DÓLARES" } ],
-  "monedaPorDefecto": "SO"
+  "monedas": [ { "codigo": "SO", "nombre": "SOLES" }, { "codigo": "DO", "nombre": "DOLARES AMERICANOS" }, { "codigo": "EU", "nombre": "EUROS" } ],
+  "monedaPorDefecto": "SO",
+  "campos": [
+    { "campo": "osisCausaFalla", "etiqueta": "Causa de falla", "obligatorioParaPedir": true, "buscable": false,
+      "opciones": [ { "codigo": "004", "nombre": "DEFORMACION" } ] },
+    { "campo": "osisSolicitadoPor", "etiqueta": "Solicitado por", "obligatorioParaPedir": true, "buscable": true, "opciones": [] }
+  ]
 }
 ```
 
+`campos` trae los 10 campos de OSIS de la OT, en el orden de la web: `campo` es el nombre en `guardar`, `editar` y `buscar`.
+Con `buscable: true` las opciones no vienen: usar 4.11. Sin OSIS, `campos` viene vacío.
+
+La lista sale del maestro de OSIS (12 monedas el 2026-12-27) y puede cambiar: no fijarla en la app.
 Usar `monedas` para el selector de moneda de la OT, con `monedaPorDefecto` preseleccionada.
 
 ### 4.2 `GET stock?codigos=11000215&codigos=21001519&almacen=0001`
@@ -270,7 +296,14 @@ Avance en OSIS de cada pedido, consultado en el momento:
       "pedidoId": 15,
       "items": [
         { "item": "00001", "codigoMaterial": "11000215",
-          "pedidos": [ { "pedido": "2026120002", "cantidad": 3, "aprobada": 3, "ordenCompra": 0, "atendida": 0, "ordenesCompra": [] } ] }
+          "pedidos": [ { "pedido": "2026120002", "cantidad": 3, "aprobada": 3, "ordenCompra": 0, "atendida": 0, "ordenesCompra": [] } ], "solicitud": null }
+      ]
+    },
+    {
+      "pedidoId": 17,
+      "items": [
+        { "item": "00001", "codigoMaterial": "S0000132", "pedidos": [],
+          "solicitud": { "numero": "2026120012", "ordenesCompra": [] } }
       ]
     },
     { "pedidoId": 16, "items": [], "error": "No se pudo consultar OSIS: ..." }
@@ -279,10 +312,20 @@ Avance en OSIS de cada pedido, consultado en el momento:
 ```
 
 Unir con 4.9 por `pedidoId` e `item` (= `items[].itemOsis` del pedido). Pedido → aprobado → en orden de compra → atendido.
+Desde el 2026-12-27 también vienen las solicitudes de servicio: `pedidos` vacío y `solicitud` con su número y órdenes de compra.
+
+### 4.11 `GET buscar?campo=osisSolicitadoPor&q=acevedo`
+
+Busca por nombre o código en un campo `buscable` (hoy sólo `osisSolicitadoPor`). `q`: mínimo 2 caracteres. Hasta 30 resultados.
+Usa la copia local de AMSYS: es rápido.
+
+```json
+[ { "codigo": "00002597", "nombre": "ACEVEDO VILLANUEVA, JUAN" } ]
+```
 
 ## 5. Pantallas sugeridas
 
-1. **Crear / editar OT:** selector «Moneda» (de `parametros`, SOLES por defecto) y check «Es overhaul». Columna de stock
+1. **Crear / editar OT:** selector «Moneda» (de `parametros`, SOLES por defecto) check «Es overhaul» y los `campos` de `parametros`. Columna de stock
    por material (4.2) con el `osisAlmacen` de la OT.
 2. **Detalle de OT → «Pedir materiales a OSIS»:** lista de 4.3 con cantidad (hasta `pendiente`) y precio editables → 4.4.
 3. **Detalle de OT → «Solicitar servicios a OSIS»:** lista de 4.5, buscador de proveedor (4.6), cantidad y precio → 4.7.
@@ -292,10 +335,12 @@ Todo esto sólo si `parametros.disponible` es `true`.
 
 ## 6. Reglas que conviene saber
 
-- **No hay bloqueo al editar desde la app:** la app puede editar o quitar materiales de una OT que ya tiene pedidos en OSIS.
-  Lo pedido sigue en OSIS como antecedente (decisión del cliente, 2026-12-21). La web sí lo bloquea.
+- **`editar` bloquea lo ya enviado a OSIS, igual que la web** (desde el 2026-12-27, pedido por el usuario; reemplaza la decisión del
+  cliente del 2026-12-21 de no bloquear desde la app). Si la OT ya tiene una OT en OSIS, responde 400 al cambiar descripción, equipo,
+  prioridad, centro de costo, tipo de mantenimiento o cualquier dato de OSIS. Tampoco deja quitar un material pedido, bajarlo de lo
+  pedido, ni quitar un servicio solicitado: **enviar siempre el `id` de los materiales y servicios existentes**.
 - **Una OT de AMSYS puede tener varios pedidos.** Cada pedido crea su propia OT en OSIS.
 - **Un servicio se solicita una sola vez** (`puedeSolicitar`).
 - **El stock sólo informa:** se puede pedir aunque no haya stock.
-- Para pedir o solicitar, la OT necesita en la web: Solicitado por, Aprobado por, Almacén, Causa de falla, Prioridad, Centro de
+- Para pedir o solicitar, la OT necesita: Solicitado por, Aprobado por, Almacén, Causa de falla, Prioridad, Centro de
   costo y un equipo con código. Si falta algo, el 400 lo dice.

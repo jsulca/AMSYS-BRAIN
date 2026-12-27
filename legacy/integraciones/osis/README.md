@@ -135,9 +135,9 @@ OSIS genera `NumeroOrden` = `AAAAMM` + correlativo de 4 dígitos (p. ej. `202612
 | Observacion | texto |
 | CostoEstimado / CostoReal | `{ ManoObra, OtraManoObra, Materiales, Terceros, Otros, Varios, Total }` numéricos |
 | UsuarioModificacion | código de usuario |
-| **AprobadoPor** | `tusersol`. `{ "Codigo": "00001121" }`. **Verificado 2026-12-12**: crear lo guarda y vuelve con su nombre. No está en la colección de OSIS, pero sin él no se genera el pedido |
+| **AprobadoPor** | `tusersol/{idCia}?VerAprobadores=true`. `{ "Codigo": "00001121" }`. **Verificado 2026-12-12**: crear lo guarda y vuelve con su nombre. No está en la colección de OSIS, pero sin él no se genera el pedido |
 | **EsOverhaul** | Booleano. Las respuestas de OT ya lo traen (`false` en los fixtures). AMSYS lo envía siempre al crear, desde el check «Es overhaul» de Datos OSIS de la OT (`ordentrabajo.osisesoverhaul`), y no se puede cambiar una vez creada la OT en OSIS. **Sin probar** con `true` (2026-12-18) |
-| **Moneda** | `{ "Codigo": "SO" }` (soles) o `{ "Codigo": "DO" }` (dólares); OSIS también muestra `Descripcion` (p. ej. `"USD"`), pero basta el código (indicado por el usuario el 2026-12-21). AMSYS lo envía siempre al crear, desde el select «Moneda» de Datos OSIS (`ordentrabajo.osismoneda`, soles por defecto), y no se puede cambiar una vez creada la OT en OSIS. Lista fija, sin catálogo en OSIS |
+| **Moneda** | Código de `sistema/moneda/listar` (§10), p. ej. `{ "Codigo": "SO" }` (soles) o `{ "Codigo": "DO" }` (dólares); OSIS también muestra `Descripcion` (p. ej. `"USD"`), pero basta el código (indicado por el usuario el 2026-12-21). AMSYS lo envía siempre al crear, desde el select «Moneda» de Datos OSIS (`ordentrabajo.osismoneda`, soles por defecto), y no se puede cambiar una vez creada la OT en OSIS. Desde el 2026-12-27 se elige y valida contra el catálogo `MONEDA` (antes era una lista fija). Sólo se ha probado crear OT en `SO` y `DO` |
 
 Ejemplo de body:
 
@@ -195,6 +195,7 @@ Ejemplo de body:
   | `Kardex[]` | Movimientos de almacén del ítem (salidas a la OT). Estructura de sus elementos aún no vista |
 
   Con esto, una sola llamada a `mostrar-uuid` basta para mostrar en AMSYS el estado de cada repuesto (pedido, aprobado, comprado, entregado). Hoy AMSYS no llama a este servicio: sólo guarda el `Uuid`.
+- **Cambio (verificado en QA el 2026-12-27):** cada ítem, en `mostrar-uuid` y en el listado de repuestos, trae `"SolicitudServicio": { "Numero": "2026120012", "OrdenesCompra": [] }`. En los materiales `Numero` es `null`. **El listado de repuestos ya no trae `NroSolServicio`** (AMSYS lee el nuevo y, si falta, el anterior). No hay cantidades aprobadas ni atendidas de servicios. `OrdenesCompra[]` aún no se ha visto con datos.
 - Si no se envía `Ubicacion`, vuelve `{ "Codigo": "000", "Descripcion": "" }`. OSIS completa `ClasificacionNivel` desde el nivel de máquina aunque no se envíe. Tras el pedido, `CostoEstimado.Materiales` = suma de los `Total` de los repuestos.
 - OT inexistente → HTTP **404**:
   - `{ "message": "No se encontró la Orden de Mantenimiento 2026120054" }`
@@ -256,7 +257,7 @@ Materiales cargados a una OT. Todos identifican la OT con `IdCia`, `Anio`, `Mes`
 | Descripcion | Texto libre del ítem; puede diferir del maestro |
 | NumeroParte | `""` o `null` (enviado `""` puede volver `null`) |
 | CantidadSolicitada / Pedida / Atendida / Reservada | Pedida empieza en 0; Atendida `null` hasta que almacén entrega |
-| NroSolServicio | Nº de solicitud de servicio (sugiere que los servicios también van como ítems; por confirmar) |
+| NroSolServicio (hasta 2026-12-21; ahora `SolicitudServicio.Numero`, ver §5.2) | Nº de solicitud de servicio (sugiere que los servicios también van como ítems; por confirmar) |
 | CostoEstimado | Ver reglas de `Total` abajo |
 | Activo | Siempre `true` en las pruebas |
 
@@ -492,7 +493,9 @@ Todas `GET`, con token, arreglo plano sin paginación.
 | Equipo de trabajo | `mantto/tequipotrab` | `idEquipotrabajo` | `descriEquipotrabajoES` | sí | 4 | EquipoTrabajo |
 | Grupo de planeamiento | `mantto/tgrupoplan` | `idGrupoplaneamiento` | `descriGrupoplaneamientoES` | sí | 2 | GrupoPlaneamiento |
 | Almacén | `mantto/talmacen/{idCia}` | `idAlmacen` | `descriAlmacen` | no | 105 | Almacen (oblig.) |
-| Usuarios solicitantes | `mantto/tusersol` | `idUsersol` | `descriUsersol` | no | 5,272 | SolicitadoPor (oblig.) |
+| Usuarios solicitantes | `mantto/tusersol/{idCia}` (sin compañía da 400 desde 2026-12-27) | `idUsersol` | `descriUsersol` | no | 3,839 | SolicitadoPor (oblig.) |
+| Monedas | `sistema/moneda/listar` (verificado 2026-12-27; trae además `CodigoISO`) | `Codigo` | `Descripcion` | no | 12 | Moneda |
+| Aprobadores | `mantto/tusersol/{idCia}?VerAprobadores=true` (verificado 2026-12-27; con `false` también filtra: para la lista completa no enviar el parámetro) | `idUsersol` | `descriUsersol` | no | 8 | AprobadoPor |
 | Nivel de máquina | `mantto/maquinasnivel/{idCia}` | `idMaqNivel` | `descri` | no | 216 | NivelMaquina (oblig.) |
 | Máquinas (equipos) | `mantto/maquinas/{idCia}` | `idMaqpri` | `descriMaqpri` | no | 216 | — (lista de equipos) |
 

@@ -121,10 +121,10 @@
                 "guardar"
               ]
             },
-            "description": "Igual que en main. NUEVO (opcionales): `osisMoneda` (SO/DO; sin valor = SO) y `osisEsOverhaul` (sin valor = false). Los demás campos: los mismos que la app ya envía.",
+            "description": "Igual que en main. NUEVO (opcionales): `osisMoneda`, `osisEsOverhaul` y los campos de `osis/parametros`. Si no se envían, quedan vacíos. Devuelve `{ \"id\", \"codigo\" }` de la OT creada.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"prioridadId\": 1,\n  \"descripcion\": \"Cambio de tricono\",\n  \"ubicacionId\": 10,\n  \"equipoId\": 20,\n  \"centroCostoId\": 3,\n  \"tipoMantenimientoId\": 2,\n  \"estado\": null,\n  \"inicioProgramado\": null,\n  \"finProgramado\": null,\n  \"puedeEjecutar\": true,\n  \"tareas\": [],\n  \"materiales\": [\n    {\n      \"id\": null,\n      \"materialId\": 90,\n      \"seccionId\": null,\n      \"cantidad\": 4\n    }\n  ],\n  \"empleados\": [],\n  \"sociosNegocio\": [],\n  \"servicios\": [],\n  \"avisoId\": null,\n  \"osisMoneda\": \"DO\",\n  \"osisEsOverhaul\": false\n}",
+              "raw": "{\n  \"prioridadId\": 1,\n  \"descripcion\": \"Cambio de tricono\",\n  \"ubicacionId\": 10,\n  \"equipoId\": 20,\n  \"centroCostoId\": 3,\n  \"tipoMantenimientoId\": 2,\n  \"estado\": null,\n  \"inicioProgramado\": null,\n  \"finProgramado\": null,\n  \"puedeEjecutar\": true,\n  \"tareas\": [],\n  \"materiales\": [\n    {\n      \"id\": null,\n      \"materialId\": 90,\n      \"seccionId\": null,\n      \"cantidad\": 4\n    }\n  ],\n  \"empleados\": [],\n  \"sociosNegocio\": [],\n  \"servicios\": [],\n  \"avisoId\": null,\n  \"osisMoneda\": \"DO\",\n  \"osisEsOverhaul\": false,\n  \"osisCausaFalla\": \"004\",\n  \"osisAlmacen\": \"1002\",\n  \"osisSolicitadoPor\": \"00002597\",\n  \"osisAprobadoPor\": \"00001121\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -155,10 +155,10 @@
                 "editar"
               ]
             },
-            "description": "Igual que en main. NUEVO (opcionales): `osisMoneda` y `osisEsOverhaul`; si no se envían, no cambian. Los demás datos de OSIS de la OT siempre se conservan.",
+            "description": "Igual que en main. NUEVO (opcionales): `osisMoneda`, `osisEsOverhaul` y los campos de `osis/parametros`. Los que no se envían se conservan; \"\" los borra. 400 si se cambia lo ya enviado a OSIS.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"id\": \"{{ordenTrabajoId}}\",\n  \"prioridadId\": 1,\n  \"descripcion\": \"Cambio de tricono\",\n  \"ubicacionId\": 10,\n  \"equipoId\": 20,\n  \"puedeEjecutar\": true,\n  \"tareas\": [],\n  \"materiales\": [\n    {\n      \"id\": 5678,\n      \"materialId\": 90,\n      \"seccionId\": null,\n      \"cantidad\": 4\n    }\n  ],\n  \"empleados\": [],\n  \"sociosNegocio\": [],\n  \"servicios\": [],\n  \"osisMoneda\": \"SO\",\n  \"osisEsOverhaul\": true\n}",
+              "raw": "{\n  \"id\": \"{{ordenTrabajoId}}\",\n  \"prioridadId\": 1,\n  \"descripcion\": \"Cambio de tricono\",\n  \"ubicacionId\": 10,\n  \"equipoId\": 20,\n  \"puedeEjecutar\": true,\n  \"tareas\": [],\n  \"materiales\": [\n    {\n      \"id\": 5678,\n      \"materialId\": 90,\n      \"seccionId\": null,\n      \"cantidad\": 4\n    }\n  ],\n  \"empleados\": [],\n  \"sociosNegocio\": [],\n  \"servicios\": [],\n  \"osisMoneda\": \"SO\",\n  \"osisEsOverhaul\": true,\n  \"osisCausaFalla\": \"004\",\n  \"osisAlmacen\": \"1002\",\n  \"osisSolicitadoPor\": \"00002597\",\n  \"osisAprobadoPor\": \"00001121\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1049,6 +1049,38 @@
               "body": "{\n  \"consultado\": \"2026-12-21 10:30\",\n  \"pedidos\": [\n    {\n      \"pedidoId\": 15,\n      \"items\": [\n        {\n          \"item\": \"00001\",\n          \"codigoMaterial\": \"11000215\",\n          \"pedidos\": [\n            {\n              \"pedido\": \"2026120002\",\n              \"cantidad\": 3,\n              \"aprobada\": 3,\n              \"ordenCompra\": 0,\n              \"atendida\": 0,\n              \"ordenesCompra\": []\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"pedidoId\": 16,\n      \"items\": [],\n      \"error\": \"No se pudo consultar OSIS: tiempo de espera agotado\"\n    }\n  ]\n}"
             }
           ]
+        },
+        {
+          "name": "Buscar solicitante",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/OrdenTrabajo/osis/buscar?campo=osisSolicitadoPor&q=acevedo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "OrdenTrabajo",
+                "osis",
+                "buscar"
+              ],
+              "query": [
+                {
+                  "key": "campo",
+                  "value": "osisSolicitadoPor"
+                },
+                {
+                  "key": "q",
+                  "value": "acevedo",
+                  "description": "Nombre o código (mín. 2 letras)"
+                }
+              ]
+            },
+            "description": "Busca en los campos `buscable` de `parametros`. Hasta 30 resultados."
+          },
+          "response": []
         }
       ]
     }
