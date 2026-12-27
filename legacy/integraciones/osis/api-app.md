@@ -335,8 +335,8 @@ Todo esto sólo si `parametros.disponible` es `true`.
 
 ## 6. Reglas que conviene saber
 
-- **`editar` bloquea lo ya enviado a OSIS, igual que la web** (desde el 2026-12-27, pedido por el usuario; reemplaza la decisión del
-  cliente del 2026-12-21 de no bloquear desde la app). Si la OT ya tiene una OT en OSIS, responde 400 al cambiar descripción, equipo,
+- **`editar` bloquea lo ya enviado a OSIS, igual que la web** (desde el 2026-12-27, decisión del usuario; reemplaza su decisión del
+  2026-12-21 de no bloquear desde la app). Si la OT ya tiene una OT en OSIS, responde 400 al cambiar descripción, equipo,
   prioridad, centro de costo, tipo de mantenimiento o cualquier dato de OSIS. Tampoco deja quitar un material pedido, bajarlo de lo
   pedido, ni quitar un servicio solicitado: **enviar siempre el `id` de los materiales y servicios existentes**.
 - **Una OT de AMSYS puede tener varios pedidos.** Cada pedido crea su propia OT en OSIS.

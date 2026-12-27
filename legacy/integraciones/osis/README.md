@@ -516,7 +516,7 @@ Particularidades por tabla:
 
 ## 11. Recomendaciones de diseño para AMSYS
 
-1. **Catálogos replicados en PostgreSQL** (esquema `osis`), sincronizados a diario a las 02:00 por una **app de consola .NET + Programador de tareas de Windows**, con sincronización a demanda y reintento único si llega un código desconocido. Detalle completo en `PROMPT_SYNC_CATALOGOS.md`:
+1. **Catálogos replicados en PostgreSQL** (esquema `osis`), sincronizados a diario a las 05:00 por el **servicio de Windows `AmsysAKDSincronizarOsis`** (`AMSYS.OsisSync`, ver su README), con sincronización a demanda y reintento único si llega un código desconocido. Detalle completo en `PROMPT_SYNC_CATALOGOS.md`:
    - `osis.catalogo_definicion` (catálogos, rutas y mapeo de campos; agregar uno = insertar fila),
    - `osis.catalogo_valor` (PK `tipo`,`codigo`; nunca borrar, marcar `activo = false`),
    - `osis.sync_log`.
