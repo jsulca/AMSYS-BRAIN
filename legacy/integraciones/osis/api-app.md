@@ -81,6 +81,15 @@ Campos nuevos en la respuesta:
 | `osisEsOverhaul` | bool | Siempre viene |
 | los otros 9 `osis…` de 3.1 | string (pueden no venir) | Código elegido |
 | `osisDescripciones` | objeto | Nombre de cada código por campo: `{ "osisCausaFalla": "DEFORMACION" }`. Si falta uno, mostrar el código |
+| `contadores` | lista (siempre viene; vacía si no hay) | No es de OSIS. Foto de los contadores del equipo **al crear la OT**, sólo lectura (desde el 2026-12-30) |
+
+```json
+"contadores": [
+  { "contadorId": 1, "equipoId": 15, "equipoCodigo": "EQ-015", "unidadMedidaServicioNombre": "HORAS", "unidadMedidaServicioAbreviatura": "HRS", "valor": 400.5 }
+]
+```
+
+`equipoId` y `equipoCodigo` son los del equipo del contador: si después se cambió el equipo de la OT, no coinciden con los de la cabecera. Las OT anteriores al cambio vienen con la lista vacía. No se envía en `guardar` ni `editar`.
 
 ## 4. Endpoints nuevos: `api/OrdenTrabajo/osis`
 

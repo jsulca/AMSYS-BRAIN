@@ -1,5 +1,5 @@
 -- akdrilling: foto de los contadores del equipo al crear la OT (migración OrdenTrabajo_FotoContadores). Idempotente.
--- Requiere akdrilling-Osis_CatalogoMonedas.sql. Aplicar ANTES de publicar el código: sin la tabla falla crear OT de equipos con contadores.
+-- Requiere akdrilling-Osis_CatalogoMonedas.sql. Aplicar ANTES de publicar el código: sin la tabla falla abrir una OT (Ver, Editar, Ejecutar y API buscar) y crear OT de equipos con contadores.
 START TRANSACTION;
 
 
